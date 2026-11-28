@@ -2,8 +2,8 @@
  "date_iso": "2026-11-27",
  "date_disp": "27-11-2026",
  "trading_day": true,
- "generated_at": "2026-11-28T03:09:13.127633+05:30",
- "mode": "schedule",
+ "generated_at": "2026-11-28T21:45:50.223068+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2783,
   "adv": 1566,
@@ -15,132 +15,289 @@
   "turnover_lakh_cr": 1.14
  },
  "week52": {
-  "highs_count": 0,
-  "lows_count": 0,
-  "top_highs": [],
-  "top_lows": []
+  "ok": true,
+  "source": "archive",
+  "highs_count": 76,
+  "lows_count": 75,
+  "top_highs": [
+   {
+    "symbol": "BALKRISHNA",
+    "pChange": 17.68
+   },
+   {
+    "symbol": "JLHL",
+    "pChange": 15.87
+   },
+   {
+    "symbol": "BEML",
+    "pChange": 14.99
+   },
+   {
+    "symbol": "BRACEPORT",
+    "pChange": 8.71
+   },
+   {
+    "symbol": "SPORTKING",
+    "pChange": 7.91
+   }
+  ],
+  "top_lows": [
+   {
+    "symbol": "VPFL",
+    "pChange": -9.93
+   },
+   {
+    "symbol": "HEADSUP",
+    "pChange": -6.65
+   },
+   {
+    "symbol": "IEML-RE1",
+    "pChange": -6.12
+   },
+   {
+    "symbol": "MOPVTBANK",
+    "pChange": -5.4
+   },
+   {
+    "symbol": "CRYSTALCP",
+    "pChange": -5.2
+   }
+  ],
+  "effective_for": "27-Nov-2026",
+  "prev_day": {
+   "date_iso": "2026-11-26",
+   "highs_count": 69,
+   "lows_count": 114
+  }
  },
  "bulk_deals": {
-  "ok": false,
-  "count": 0,
-  "items": []
+  "ok": true,
+  "source": "archive",
+  "count": 115,
+  "cross_count": 90,
+  "items": [
+   {
+    "symbol": "IGIL",
+    "value_cr": 140.03,
+    "client": "BCP ASIA II TOPCO PTE. LTD.",
+    "side": "SELL",
+    "qty": 3358016,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 140.03,
+    "client": "BCP ASIA II TOPCO PTE . LTD .",
+    "side": "SELL",
+    "qty": 3358015,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 100.08,
+    "client": "OLD BRIDGE MUTUAL FUND",
+    "side": "BUY",
+    "qty": 2400000,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "AGIIL",
+    "value_cr": 35.39,
+    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
+    "side": "BUY",
+    "qty": 1150000,
+    "price": 307.77,
+    "cross": false
+   },
+   {
+    "symbol": "AGIIL",
+    "value_cr": 33.49,
+    "client": "CRAFT EMERGING MARKET FUND PCC- ELITE CAPITAL FUND",
+    "side": "SELL",
+    "qty": 1094339,
+    "price": 306.0,
+    "cross": false
+   },
+   {
+    "symbol": "RATNAVEER",
+    "value_cr": 25.41,
+    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
+    "side": "SELL",
+    "qty": 600000,
+    "price": 423.57,
+    "cross": false
+   },
+   {
+    "symbol": "MARSONS",
+    "value_cr": 15.25,
+    "client": "ANUPRIYA CONSULTANTS PVT LTD",
+    "side": "SELL",
+    "qty": 1000000,
+    "price": 152.51,
+    "cross": false
+   },
+   {
+    "symbol": "SHALPAINTS",
+    "value_cr": 11.88,
+    "client": "TIGER STRATEGIES FUND -I",
+    "side": "SELL",
+    "qty": 1100000,
+    "price": 108.01,
+    "cross": false
+   },
+   {
+    "symbol": "MIIL",
+    "value_cr": 7.93,
+    "client": "BAAHUBALI ENTERPRISE",
+    "side": "SELL",
+    "qty": 120000,
+    "price": 661.25,
+    "cross": false
+   },
+   {
+    "symbol": "JAGRAN",
+    "value_cr": 7.61,
+    "client": "AEGIS INVESTMENT FUND",
+    "side": "BUY",
+    "qty": 1100000,
+    "price": 69.19,
+    "cross": false
+   },
+   {
+    "symbol": "WATRANA",
+    "value_cr": 4.05,
+    "client": "ASSATRA CAPITAL VENTURES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 165600,
+    "price": 244.68,
+    "cross": false
+   },
+   {
+    "symbol": "RFBL",
+    "value_cr": 2.78,
+    "client": "L7 HITECH PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 216000,
+    "price": 128.54,
+    "cross": false
+   }
+  ]
  },
  "block_deals": {
-  "ok": false,
-  "count": 0,
-  "items": []
+  "ok": true,
+  "source": "archive",
+  "count": 11,
+  "cross_count": 0,
+  "items": [
+   {
+    "symbol": "IGIL",
+    "value_cr": 140.03,
+    "client": "BCP ASIA II TOPCO PTE . LTD .",
+    "side": "SELL",
+    "qty": 3358015,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 140.03,
+    "client": "BCP ASIA II TOPCO PTE. LTD.",
+    "side": "SELL",
+    "qty": 3358016,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 100.08,
+    "client": "OLD BRIDGE MUTUAL FUND",
+    "side": "BUY",
+    "qty": 2400000,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 49.98,
+    "client": "STALLION ASSET PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 1198522,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 30.0,
+    "client": "CITIGROUP GLOBAL MARKETS SINGAPORE PTE LIMITED",
+    "side": "BUY",
+    "qty": 719425,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 25.0,
+    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "side": "BUY",
+    "qty": 599521,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 25.0,
+    "client": "SUSQUEHANNA PACIFIC PTY LTD",
+    "side": "BUY",
+    "qty": 599521,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 25.0,
+    "client": "ASHOKA INDIA EQUITY INVESTMENT TRUST PLC",
+    "side": "BUY",
+    "qty": 599521,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "IGIL",
+    "value_cr": 25.0,
+    "client": "WHITEOAK CAPITAL MUTUAL FUND",
+    "side": "BUY",
+    "qty": 599521,
+    "price": 417.0,
+    "cross": false
+   },
+   {
+    "symbol": "INDGN",
+    "value_cr": 25.0,
+    "client": "RAJESH BHASKARAN NAIR",
+    "side": "BUY",
+    "qty": 373150,
+    "price": 670.0,
+    "cross": false
+   },
+   {
+    "symbol": "INDGN",
+    "value_cr": 25.0,
+    "client": "AARABHI PARTNERS CONSULTANTS LLP",
+    "side": "SELL",
+    "qty": 373150,
+    "price": 670.0,
+    "cross": false
+   }
+  ]
  },
  "price_band": {
   "ok": true,
-  "count": 21,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "BRACEPORT",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "CUBEXTUB",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "ICDSLTD",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "TERASOFT",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "VALIANTLAB",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "VPFL",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "BALKRISHNA",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "EEPL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "KOTARISUG",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "KRONOX",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "MINALIND",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "MPDL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "MYSORPETRO",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SIGIND",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SUPTANERY",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "VELJAN",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "AKSHARCHEM",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "FRESHARA",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "METALIC",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "SWARAJ",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "WOMANCART",
-    "old": "5",
-    "new": "20"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
