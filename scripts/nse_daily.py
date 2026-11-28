@@ -192,47 +192,141 @@ def compute_breadth(eq_rows):
     }
 
 
-# ---------- live NSE APIs ----------
-def fetch_52wk():
-    ref = "https://www.nseindia.com/market-data/52-week-high-low"
-    th = curl_get("https://www.nseindia.com/api/live-analysis-data-52weekhighstock", ref)
-    tl = curl_get("https://www.nseindia.com/api/live-analysis-data-52weeklowstock", ref)
-    try:
-        highs = json.loads(th).get("data", []) if th else []
-        lows = json.loads(tl).get("data", []) if tl else []
-    except Exception:
-        highs, lows = [], []
+# ---------- 52-week highs / lows (NSE archive files) ----------
+# NOTE (28-11-2026): this used to read the live-analysis APIs
+#   /api/live-analysis-data-52weekhighstock  and  ...-52weeklowstock
+# Those stopped returning usable data from 13-11-2026 onwards: curl_get kept
+# coming back empty, so highs_count/lows_count were silently logged as 0/0
+# every single day and the morning analysis had nothing to report. The archive
+# files below are published reliably, so they are now the source of truth.
+def fetch_52wk(d, rows, prev_date=None):
+    """New 52-week highs / lows made ON day d, from NSE archive files.
 
-    def pchg(r):
-        try: return abs(float(r.get("pChange", 0)))
-        except Exception: return 0
+    CM_52_wk_High_low_<DDMMYYYY>.csv published *for* day d carries the 52-week
+    high/low levels valid through the PREVIOUS trading day (its own
+    "Effective for" line names d, and no row inside it is dated d). So a stock
+    whose HIGH on d reaches that level has made a new 52-week high on d, and a
+    stock whose LOW on d reaches the low level has made a new 52-week low.
 
-    def top(lst):
-        return [{"symbol": r.get("symbol", ""), "pChange": r.get("pChange")}
-                for r in sorted(lst, key=lambda r: -pchg(r))[:5]]
+    The same file's 52_Week_High_Date / 52_Week_Low_DT columns also give the
+    previous trading day's counts on exactly this method, returned as
+    "prev_day" so a day-on-day comparison is possible even with no prior log.
 
-    return {"highs_count": len(highs), "lows_count": len(lows),
-            "top_highs": top(highs), "top_lows": top(lows)}
+    Levels are corporate-action adjusted while bhavcopy prices are not, so a
+    stock that went ex-bonus/split inside the last year can be off by one; that
+    is a handful of names a year, not a systematic bias.
+    """
+    out = {"ok": False, "source": "archive", "highs_count": 0, "lows_count": 0,
+           "top_highs": [], "top_lows": [], "effective_for": None, "prev_day": None}
+    t = curl_get(f"{ARCHIVE}/content/CM_52_wk_High_low_{d.strftime('%d%m%Y')}.csv", retries=4)
+    if not t:
+        log("52wk: level file not available for", d)
+        return out
+
+    def num(x):
+        try:
+            v = Decimal(str(x).replace(",", "").strip())
+            return float(v) if v > 0 else None
+        except Exception:
+            return None
+
+    levels, hi_dates, lo_dates = {}, {}, {}
+    for r in csv.reader(io.StringIO(t)):
+        if len(r) < 6:
+            if len(r) == 1 and r[0].strip().lower().startswith("effective for"):
+                out["effective_for"] = r[0].split("for", 1)[1].strip()
+            continue
+        sym, ser = r[0].strip(), r[1].strip()
+        if not sym or sym.upper() == "SYMBOL":
+            continue
+        hi, lo = num(r[2]), num(r[4])
+        if hi is None and lo is None:
+            continue
+        levels[(sym, ser)] = (hi, lo)
+        hi_dates[(sym, ser)], lo_dates[(sym, ser)] = r[3].strip().upper(), r[5].strip().upper()
+
+    if not levels:
+        log("52wk: level file parsed to 0 rows for", d)
+        return out
+
+    highs, lows = [], []
+    for r in rows:
+        key = (r.get("SYMBOL", ""), r.get("SERIES", ""))
+        if key not in levels:
+            continue
+        hi, lo = levels[key]
+        try:
+            high, low = float(D(r["HIGH_PRICE"])), float(D(r["LOW_PRICE"]))
+            prev, close = float(D(r["PREV_CLOSE"])), float(D(r["CLOSE_PRICE"]))
+        except Exception:
+            continue
+        pch = round((close - prev) / prev * 100.0, 2) if prev else 0.0
+        item = {"symbol": key[0], "pChange": pch}
+        if hi is not None and high >= hi:
+            highs.append(item)
+        if lo is not None and low <= lo:
+            lows.append(item)
+
+    def top(lst, sign):
+        return sorted(lst, key=lambda x: -sign * x["pChange"])[:5]
+
+    out.update({"ok": True, "highs_count": len(highs), "lows_count": len(lows),
+                "top_highs": top(highs, 1), "top_lows": top(lows, -1)})
+
+    if prev_date is not None:
+        pd_key = prev_date.strftime("%d-%b-%Y").upper()
+        out["prev_day"] = {
+            "date_iso": prev_date.strftime("%Y-%m-%d"),
+            "highs_count": sum(1 for v in hi_dates.values() if v == pd_key),
+            "lows_count": sum(1 for v in lo_dates.values() if v == pd_key),
+        }
+    return out
 
 
-def fetch_deals(date_disp, kind):
-    url = (f"https://www.nseindia.com/api/historicalOR/bulk-block-short-deals"
-           f"?optionType={kind}&from={date_disp}&to={date_disp}")
-    t = curl_get(url, "https://www.nseindia.com/report-detail/display-bulk-and-block-deals")
-    try:
-        data = json.loads(t).get("data", []) if t else []
-    except Exception:
-        data = []
+# ---------- bulk / block deals (NSE archive files) ----------
+# NOTE (28-11-2026): this used to read
+#   /api/historicalOR/bulk-block-short-deals
+# which began returning nothing (ok:false, count:0) from 13-11-2026, so the
+# analysis reported "deal data not available" every day. The rolling archive
+# CSVs below carry the same disclosures and are published reliably.
+#
+# Most rows on any given day are prop/arbitrage crosses: the SAME client both
+# buys and sells the same stock that day, which is noise, not a position. Those
+# rows are flagged cross=True and kept out of "items", so the morning analysis
+# only ever sees genuinely one-sided disclosures.
+def fetch_deals(d, kind):
+    fname = "bulk.csv" if kind == "bulk" else "block.csv"
+    t = curl_get(f"{ARCHIVE}/content/equities/{fname}", retries=4)
+    if not t:
+        return {"ok": False, "source": "archive", "count": 0, "cross_count": 0, "items": []}
+    want = d.strftime("%d-%b-%Y").upper()
+    rows = []
+    for r in parse_csv(t):
+        if (r.get("Date", "") or "").upper() != want:
+            continue
+        try:
+            qty = float(D(r.get("Quantity Traded", 0)))
+            px = float(D(r.get("Trade Price / Wght. Avg. Price", 0)))
+        except Exception:
+            continue
+        rows.append({"symbol": r.get("Symbol", ""), "value_cr": round(qty * px / 1e7, 2),
+                     "client": (r.get("Client Name") or "")[:60],
+                     "side": (r.get("Buy/Sell") or "").upper(),
+                     "qty": int(qty), "price": px})
 
-    def val(r):
-        try: return float(r.get("BD_QTY_TRD", 0)) * float(r.get("BD_TP_WATP", 0))
-        except Exception: return 0
+    # a client that is on BOTH sides of the same stock that day is an intraday
+    # cross, not a position being taken
+    sides = {}
+    for r in rows:
+        sides.setdefault((r["symbol"], r["client"]), set()).add(r["side"])
+    for r in rows:
+        r["cross"] = len(sides[(r["symbol"], r["client"])]) > 1
 
-    items = sorted(data, key=lambda r: -val(r))[:10]
-    return {"ok": t is not None, "count": len(data),
-            "items": [{"symbol": r.get("BD_SYMBOL", ""), "value_cr": round(val(r) / 1e7, 2),
-                       "client": (r.get("BD_CLIENT_NAME") or "")[:60],
-                       "side": r.get("BD_BUY_SELL", "")} for r in items]}
+    one_sided = [r for r in rows if not r["cross"]]
+    one_sided.sort(key=lambda r: -r["value_cr"])
+    return {"ok": True, "source": "archive", "count": len(rows),
+            "cross_count": sum(1 for r in rows if r["cross"]),
+            "items": one_sided[:12]}
 
 
 def fetch_indices():
@@ -380,13 +474,14 @@ def main():
 
     eq_today = [r for r in rows if r.get("SERIES") == "EQ"]
     date_disp = d.strftime("%d-%m-%Y")
+    prev_date = days[1][0] if len(days) > 1 else None
     res = {
         "date_iso": d.strftime("%Y-%m-%d"), "date_disp": date_disp,
         "trading_day": True, "generated_at": now.isoformat(), "mode": MODE,
         "breadth": compute_breadth(eq_today),
-        "week52": fetch_52wk(),
-        "bulk_deals": fetch_deals(date_disp, "bulk_deals"),
-        "block_deals": fetch_deals(date_disp, "block_deals"),
+        "week52": fetch_52wk(d, rows, prev_date),
+        "bulk_deals": fetch_deals(d, "bulk"),
+        "block_deals": fetch_deals(d, "block"),
         "price_band": price_band_changes(update_snapshot=STRICT),
         "sector_moves": fetch_indices(),
         "lcuc": lc_uc_screen(days),
@@ -394,7 +489,12 @@ def main():
     json.dump(res, open(out_path, "w"), indent=1)
     log("Done. breadth:", res["breadth"]["total"], "EQ stocks;",
         "LC-UC matches:", len(res["lcuc"]["matches"]),
-        "; 52wk highs/lows:", res["week52"]["highs_count"], res["week52"]["lows_count"])
+        "; 52wk highs/lows:", res["week52"]["highs_count"], res["week52"]["lows_count"],
+        "(ok=%s)" % res["week52"]["ok"],
+        "; bulk:", res["bulk_deals"]["count"], "rows /",
+        len(res["bulk_deals"]["items"]), "one-sided",
+        "; block:", res["block_deals"]["count"], "rows /",
+        len(res["block_deals"]["items"]), "one-sided")
 
 
 if __name__ == "__main__":
