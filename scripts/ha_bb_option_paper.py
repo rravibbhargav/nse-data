@@ -83,6 +83,19 @@ def tg(msg):
         log("tg fail", e)
 
 
+AUTH_FAIL = False
+
+
+def _reset_auth_flag():
+    global AUTH_FAIL
+    AUTH_FAIL = False
+
+
+def _mark_auth_fail():
+    global AUTH_FAIL
+    AUTH_FAIL = True
+
+
 def dhan(path, body, retries=3):
     data = json.dumps(body)
     for i in range(retries):
@@ -99,6 +112,8 @@ def dhan(path, body, retries=3):
             d = json.loads(r.stdout)
             if isinstance(d, dict) and d.get("status") == "failed":
                 log("api failed", path, str(d)[:140])
+                if "808" in str(d.get("data", "")) or "Authentication Failed" in str(d):
+                    _mark_auth_fail()
                 time.sleep(4)
                 continue
             return d
@@ -288,21 +303,42 @@ def main():
         sys.exit(1)
 
     day = now().date().isoformat()
-    state = {}
-    for sym in SYMBOLS:
-        exp = nearest_expiry(sym)
-        time.sleep(POLL_GAP)
-        if not exp:
-            log("no expiry for", sym)
-            continue
-        state[sym] = dict(expiry=exp, strike=None, keys={}, spot=None,
-                          series={}, trades=[], open={}, sl_hits=set(), stopped=False,
-                          armed={})
-        log(sym, "expiry", exp)
 
-    # ---- wait for pre-market spot capture time
+    # ---- wait for the pre-market spot capture time BEFORE touching the API.
+    # The job starts around 08:20-08:40. On 30 Nov the Dhan access token was
+    # refreshed after the run had already started, so the 08:21 expiry fetch
+    # failed with 808 and the whole day was lost. Fetching near 09:07 instead
+    # picks up a token refreshed any time that morning, and the retry loop
+    # below keeps trying right up to the open.
     while now().hour * 60 + now().minute < SPOT_T[0] * 60 + SPOT_T[1]:
         time.sleep(20)
+
+    state = {}
+    warned = False
+    while True:
+        _reset_auth_flag()
+        for sym in SYMBOLS:
+            if sym in state:
+                continue
+            exp = nearest_expiry(sym)
+            time.sleep(POLL_GAP)
+            if not exp:
+                log("no expiry for", sym)
+                continue
+            state[sym] = dict(expiry=exp, strike=None, keys={}, spot=None,
+                              series={}, trades=[], open={}, sl_hits=set(),
+                              stopped=False, armed={})
+            log(sym, "expiry", exp)
+        if state:
+            break
+        if AUTH_FAIL and not warned:
+            warned = True
+            tg("⚠️ HA-BB paper: Dhan token rejected (808 — token/client id invalid).\n"
+               "Update the DHAN_ACCESS_TOKEN secret now — this run keeps retrying until "
+               f"{OPEN_T[0]:02d}:{OPEN_T[1]:02d}.")
+        if now().hour * 60 + now().minute >= OPEN_T[0] * 60 + OPEN_T[1] - 1:
+            break
+        time.sleep(30)
 
     lines = []
     for sym, st in state.items():
@@ -324,7 +360,9 @@ def main():
         lines.append(f"{sym}: spot {spot} -> <b>{int(strike)}</b> CE &amp; PE (exp {st['expiry']})")
 
     if not lines:
-        tg("⚠️ HA-BB paper: could not build watchlist today.")
+        why = (" Dhan token rejected (808) — update the DHAN_ACCESS_TOKEN secret."
+               if AUTH_FAIL else " Dhan option-chain data unavailable.")
+        tg("⚠️ HA-BB paper: could not build watchlist today." + why)
         sys.exit(1)
 
     late = ""
