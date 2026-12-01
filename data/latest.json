@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-11-27",
- "date_disp": "27-11-2026",
+ "date_iso": "2026-11-30",
+ "date_disp": "30-11-2026",
  "trading_day": true,
- "generated_at": "2026-11-30T09:12:08.171412+05:30",
- "mode": "push",
+ "generated_at": "2026-12-01T08:43:14.729590+05:30",
+ "mode": "schedule",
  "breadth": {
-  "total": 2783,
-  "adv": 1566,
-  "dec": 1181,
-  "unch": 36,
+  "total": 2795,
+  "adv": 1586,
+  "dec": 1170,
+  "unch": 39,
   "avg_move": 0.53,
-  "pct_red": 42.4,
-  "ad_ratio": 1.33,
-  "turnover_lakh_cr": 1.14
+  "pct_red": 41.9,
+  "ad_ratio": 1.36,
+  "turnover_lakh_cr": 1.92
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 76,
-  "lows_count": 75,
+  "highs_count": 117,
+  "lows_count": 86,
   "top_highs": [
    {
-    "symbol": "BALKRISHNA",
-    "pChange": 17.68
+    "symbol": "PRAXIS-RE3",
+    "pChange": 50.0
    },
    {
-    "symbol": "JLHL",
-    "pChange": 15.87
+    "symbol": "HALEOSLABS",
+    "pChange": 18.41
    },
    {
-    "symbol": "BEML",
-    "pChange": 14.99
+    "symbol": "PDSL",
+    "pChange": 13.82
    },
    {
-    "symbol": "BRACEPORT",
-    "pChange": 8.71
+    "symbol": "MOMSBELIEF",
+    "pChange": 12.12
    },
    {
-    "symbol": "SPORTKING",
-    "pChange": 7.91
+    "symbol": "SHUKRAMED",
+    "pChange": 11.1
    }
   ],
   "top_lows": [
    {
-    "symbol": "VPFL",
-    "pChange": -9.93
+    "symbol": "INTENTECH",
+    "pChange": -14.69
    },
    {
-    "symbol": "HEADSUP",
-    "pChange": -6.65
+    "symbol": "DCCL",
+    "pChange": -12.24
    },
    {
-    "symbol": "IEML-RE1",
-    "pChange": -6.12
+    "symbol": "TRUST",
+    "pChange": -9.42
    },
    {
-    "symbol": "MOPVTBANK",
-    "pChange": -5.4
+    "symbol": "SUBAHOTELS",
+    "pChange": -9.21
    },
    {
-    "symbol": "CRYSTALCP",
-    "pChange": -5.2
+    "symbol": "SECURKLOUD",
+    "pChange": -8.2
    }
   ],
-  "effective_for": "27-Nov-2026",
+  "effective_for": "30-Nov-2026",
   "prev_day": {
-   "date_iso": "2026-11-26",
-   "highs_count": 69,
-   "lows_count": 114
+   "date_iso": "2026-11-27",
+   "highs_count": 80,
+   "lows_count": 79
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 115,
-  "cross_count": 90,
+  "count": 154,
+  "cross_count": 98,
   "items": [
    {
-    "symbol": "IGIL",
-    "value_cr": 140.03,
-    "client": "BCP ASIA II TOPCO PTE. LTD.",
+    "symbol": "ITCHOTELS",
+    "value_cr": 2367.05,
+    "client": "TOBACCO MANUFACTURERS INDIA LIMITED",
     "side": "SELL",
-    "qty": 3358016,
-    "price": 417.0,
+    "qty": 130776269,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 140.03,
-    "client": "BCP ASIA II TOPCO PTE . LTD .",
+    "symbol": "COFORGE",
+    "value_cr": 1350.11,
+    "client": "INTEGRATED CORE STRATEGIES (ASIA) PTE. LTD",
     "side": "SELL",
-    "qty": 3358015,
-    "price": 417.0,
+    "qty": 6429397,
+    "price": 2099.9,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 100.08,
-    "client": "OLD BRIDGE MUTUAL FUND",
+    "symbol": "COFORGE",
+    "value_cr": 1148.72,
+    "client": "BNP PARIBAS FINANCIAL MARKETS",
+    "side": "SELL",
+    "qty": 5484203,
+    "price": 2094.59,
+    "cross": false
+   },
+   {
+    "symbol": "MEESHO",
+    "value_cr": 976.21,
+    "client": "INTEGRATED CORE STRATEGIES (ASIA) PTE. LTD.",
+    "side": "SELL",
+    "qty": 37414238,
+    "price": 260.92,
+    "cross": false
+   },
+   {
+    "symbol": "ABCAPITAL",
+    "value_cr": 799.07,
+    "client": "GRASIM INDUSTRIES LIMITED",
     "side": "BUY",
-    "qty": 2400000,
-    "price": 417.0,
+    "qty": 19395000,
+    "price": 412.0,
     "cross": false
    },
    {
-    "symbol": "AGIIL",
-    "value_cr": 35.39,
-    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
+    "symbol": "ABCAPITAL",
+    "value_cr": 799.07,
+    "client": "CITIGROUP GLOBAL MARKETS MAURITIUS PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 19395000,
+    "price": 412.0,
+    "cross": false
+   },
+   {
+    "symbol": "ITCHOTELS",
+    "value_cr": 400.0,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 1150000,
-    "price": 307.77,
+    "qty": 22099447,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "AGIIL",
-    "value_cr": 33.49,
-    "client": "CRAFT EMERGING MARKET FUND PCC- ELITE CAPITAL FUND",
-    "side": "SELL",
-    "qty": 1094339,
-    "price": 306.0,
-    "cross": false
-   },
-   {
-    "symbol": "RATNAVEER",
-    "value_cr": 25.41,
-    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
-    "side": "SELL",
-    "qty": 600000,
-    "price": 423.57,
-    "cross": false
-   },
-   {
-    "symbol": "MARSONS",
-    "value_cr": 15.25,
-    "client": "ANUPRIYA CONSULTANTS PVT LTD",
-    "side": "SELL",
-    "qty": 1000000,
-    "price": 152.51,
-    "cross": false
-   },
-   {
-    "symbol": "SHALPAINTS",
-    "value_cr": 11.88,
-    "client": "TIGER STRATEGIES FUND -I",
-    "side": "SELL",
-    "qty": 1100000,
-    "price": 108.01,
-    "cross": false
-   },
-   {
-    "symbol": "MIIL",
-    "value_cr": 7.93,
-    "client": "BAAHUBALI ENTERPRISE",
-    "side": "SELL",
-    "qty": 120000,
-    "price": 661.25,
-    "cross": false
-   },
-   {
-    "symbol": "JAGRAN",
-    "value_cr": 7.61,
-    "client": "AEGIS INVESTMENT FUND",
+    "symbol": "ITCHOTELS",
+    "value_cr": 375.0,
+    "client": "MOTILAL OSWAL MUTUAL FUND",
     "side": "BUY",
-    "qty": 1100000,
-    "price": 69.19,
+    "qty": 20718232,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "WATRANA",
-    "value_cr": 4.05,
-    "client": "ASSATRA CAPITAL VENTURES PRIVATE LIMITED",
+    "symbol": "PIIND",
+    "value_cr": 356.91,
+    "client": "INTEGRATED CORE STRATEGIES (ASIA) PTE. LTD.",
     "side": "BUY",
-    "qty": 165600,
-    "price": 244.68,
+    "qty": 2191000,
+    "price": 1629.0,
     "cross": false
    },
    {
-    "symbol": "RFBL",
-    "value_cr": 2.78,
-    "client": "L7 HITECH PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 216000,
-    "price": 128.54,
+    "symbol": "ITCHOTELS",
+    "value_cr": 229.17,
+    "client": "SBI MUTUAL FUND",
+    "side": "BUY",
+    "qty": 12661141,
+    "price": 181.0,
+    "cross": false
+   },
+   {
+    "symbol": "ITCHOTELS",
+    "value_cr": 229.17,
+    "client": "GOVERNMENT OF SINGAPORE",
+    "side": "BUY",
+    "qty": 12661141,
+    "price": 181.0,
+    "cross": false
+   },
+   {
+    "symbol": "PIIND",
+    "value_cr": 139.6,
+    "client": "SOCIETE GENERALE",
+    "side": "BUY",
+    "qty": 856909,
+    "price": 1629.09,
     "cross": false
    }
   ]
@@ -189,214 +189,274 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 11,
+  "count": 36,
   "cross_count": 0,
   "items": [
    {
-    "symbol": "IGIL",
-    "value_cr": 140.03,
-    "client": "BCP ASIA II TOPCO PTE . LTD .",
+    "symbol": "ITCHOTELS",
+    "value_cr": 2367.05,
+    "client": "TOBACCO MANUFACTURERS INDIA LIMITED",
     "side": "SELL",
-    "qty": 3358015,
-    "price": 417.0,
+    "qty": 130776269,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 140.03,
-    "client": "BCP ASIA II TOPCO PTE. LTD.",
+    "symbol": "ABCAPITAL",
+    "value_cr": 799.07,
+    "client": "GRASIM INDUSTRIES LIMITED",
+    "side": "BUY",
+    "qty": 19395000,
+    "price": 412.0,
+    "cross": false
+   },
+   {
+    "symbol": "ABCAPITAL",
+    "value_cr": 799.07,
+    "client": "CITIGROUP GLOBAL MARKETS MAURITIUS PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 3358016,
-    "price": 417.0,
+    "qty": 19395000,
+    "price": 412.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 100.08,
-    "client": "OLD BRIDGE MUTUAL FUND",
+    "symbol": "ITCHOTELS",
+    "value_cr": 400.0,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 2400000,
-    "price": 417.0,
+    "qty": 22099447,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 49.98,
-    "client": "STALLION ASSET PRIVATE LIMITED",
+    "symbol": "ITCHOTELS",
+    "value_cr": 375.0,
+    "client": "MOTILAL OSWAL MUTUAL FUND",
     "side": "BUY",
-    "qty": 1198522,
-    "price": 417.0,
+    "qty": 20718232,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 30.0,
-    "client": "CITIGROUP GLOBAL MARKETS SINGAPORE PTE LIMITED",
+    "symbol": "ITCHOTELS",
+    "value_cr": 229.17,
+    "client": "SBI MUTUAL FUND",
     "side": "BUY",
-    "qty": 719425,
-    "price": 417.0,
+    "qty": 12661141,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 25.0,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "symbol": "ITCHOTELS",
+    "value_cr": 229.17,
+    "client": "GOVERNMENT OF SINGAPORE",
     "side": "BUY",
-    "qty": 599521,
-    "price": 417.0,
+    "qty": 12661141,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 25.0,
-    "client": "SUSQUEHANNA PACIFIC PTY LTD",
+    "symbol": "ITCHOTELS",
+    "value_cr": 125.0,
+    "client": "SUNDARAM MUTUAL FUND",
     "side": "BUY",
-    "qty": 599521,
-    "price": 417.0,
+    "qty": 6906077,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 25.0,
-    "client": "ASHOKA INDIA EQUITY INVESTMENT TRUST PLC",
+    "symbol": "ITCHOTELS",
+    "value_cr": 125.0,
+    "client": "EDELWEISS MUTUAL FUND",
     "side": "BUY",
-    "qty": 599521,
-    "price": 417.0,
+    "qty": 6906077,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "IGIL",
-    "value_cr": 25.0,
-    "client": "WHITEOAK CAPITAL MUTUAL FUND",
+    "symbol": "ITCHOTELS",
+    "value_cr": 116.67,
+    "client": "TT ASIA-PACIFIC EQUITY FUND",
     "side": "BUY",
-    "qty": 599521,
-    "price": 417.0,
+    "qty": 6445671,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "INDGN",
-    "value_cr": 25.0,
-    "client": "RAJESH BHASKARAN NAIR",
+    "symbol": "ITCHOTELS",
+    "value_cr": 70.0,
+    "client": "TATA MUTUAL FUND",
     "side": "BUY",
-    "qty": 373150,
-    "price": 670.0,
+    "qty": 3867403,
+    "price": 181.0,
     "cross": false
    },
    {
-    "symbol": "INDGN",
-    "value_cr": 25.0,
-    "client": "AARABHI PARTNERS CONSULTANTS LLP",
-    "side": "SELL",
-    "qty": 373150,
-    "price": 670.0,
+    "symbol": "ITCHOTELS",
+    "value_cr": 70.0,
+    "client": "MAX LIFE INSURANCE COMPANY LIMITED",
+    "side": "BUY",
+    "qty": 3867403,
+    "price": 181.0,
     "cross": false
    }
   ]
  },
  "price_band": {
   "ok": true,
-  "count": 0,
+  "count": 10,
   "first_run": false,
-  "changed": []
+  "changed": [
+   {
+    "symbol": "COREIN",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "ABAN",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "ANKITMETAL",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "OLIL",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "RELINFRA",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "SIMBHALS",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "SONAL",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "VIVIMEDLAB",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "GOYALALUM",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "GREAVESCOT",
+    "old": "20",
+    "new": "10"
+   }
+  ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "17 Nov\u201326 Nov",
+  "window": "18 Nov\u201327 Nov",
   "matches": [
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
+    "cat": "a",
+    "symbol": "DEEDEV",
+    "band": 5.0,
+    "prev_close": 436.75,
+    "open": 439.1,
+    "high": 458.55,
+    "low": 439.1,
+    "close": 458.55,
+    "uc": 458.55,
+    "dist_pct": 0.0,
+    "deliv_pct": 60.97,
+    "qty": 168117,
+    "turnover_lacs": 762.35,
+    "lc_days": "25 Nov",
+    "lc_count": 1,
+    "window": "18 Nov\u201327 Nov"
+   },
+   {
+    "date": "2026-11-30",
+    "cat": "a",
+    "symbol": "E2E",
+    "band": 5.0,
+    "prev_close": 498.75,
+    "open": 519.0,
+    "high": 523.65,
+    "low": 510.0,
+    "close": 523.65,
+    "uc": 523.65,
+    "dist_pct": 0.0,
+    "deliv_pct": 46.31,
+    "qty": 2093852,
+    "turnover_lacs": 10921.01,
+    "lc_days": "19 Nov, 20 Nov, 23 Nov (lock)",
+    "lc_count": 3,
+    "window": "18 Nov\u201327 Nov"
+   },
+   {
+    "date": "2026-11-30",
     "cat": "a",
     "symbol": "TIL",
     "band": 5.0,
-    "prev_close": 202.36,
-    "open": 205.0,
-    "high": 212.47,
-    "low": 203.5,
-    "close": 212.47,
-    "uc": 212.47,
+    "prev_close": 212.47,
+    "open": 219.0,
+    "high": 223.09,
+    "low": 217.05,
+    "close": 223.09,
+    "uc": 223.09,
     "dist_pct": 0.0,
-    "deliv_pct": 84.65,
-    "qty": 104054,
-    "turnover_lacs": 219.92,
+    "deliv_pct": 78.99,
+    "qty": 185544,
+    "turnover_lacs": 411.67,
     "lc_days": "25 Nov",
     "lc_count": 1,
-    "window": "17 Nov\u201326 Nov"
+    "window": "18 Nov\u201327 Nov"
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "cat": "b",
-    "symbol": "E2E",
-    "band": 5.0,
-    "prev_close": 475.9,
-    "open": 477.0,
-    "high": 499.65,
-    "low": 472.55,
-    "close": 498.75,
-    "uc": 499.65,
-    "dist_pct": 0.18,
-    "deliv_pct": 46.63,
-    "qty": 1690406,
-    "turnover_lacs": 8292.65,
-    "lc_days": "17 Nov, 19 Nov, 20 Nov, 23 Nov (lock)",
-    "lc_count": 4,
-    "window": "17 Nov\u201326 Nov"
-   },
-   {
-    "date": "2026-11-27",
-    "cat": "b",
-    "symbol": "ESDS",
-    "band": 5.0,
-    "prev_close": 1107.2,
-    "open": 1130.0,
-    "high": 1162.5,
-    "low": 1098.1,
-    "close": 1152.1,
-    "uc": 1162.5,
-    "dist_pct": 0.89,
-    "deliv_pct": 34.31,
-    "qty": 834626,
-    "turnover_lacs": 9493.05,
-    "lc_days": "19 Nov, 23 Nov (lock)",
-    "lc_count": 2,
-    "window": "17 Nov\u201326 Nov"
-   },
-   {
-    "date": "2026-11-27",
-    "cat": "c",
     "symbol": "LALITHAA",
     "band": 5.0,
-    "prev_close": 286.8,
-    "open": 286.85,
-    "high": 298.8,
-    "low": 285.4,
-    "close": 296.25,
-    "uc": 301.1,
-    "dist_pct": 1.61,
-    "deliv_pct": 42.12,
-    "qty": 2800286,
-    "turnover_lacs": 8201.65,
+    "prev_close": 296.25,
+    "open": 300.45,
+    "high": 311.05,
+    "low": 300.45,
+    "close": 305.25,
+    "uc": 311.05,
+    "dist_pct": 1.86,
+    "deliv_pct": 57.04,
+    "qty": 3510524,
+    "turnover_lacs": 10786.27,
     "lc_days": "18 Nov, 25 Nov (lock)",
     "lc_count": 2,
-    "window": "17 Nov\u201326 Nov"
+    "window": "18 Nov\u201327 Nov"
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "cat": "c",
-    "symbol": "DIACABS",
+    "symbol": "BIRLACABLE",
     "band": 5.0,
-    "prev_close": 351.6,
-    "open": 351.6,
-    "high": 368.0,
-    "low": 350.05,
-    "close": 362.95,
-    "uc": 369.15,
-    "dist_pct": 1.68,
-    "deliv_pct": 51.0,
-    "qty": 1575917,
-    "turnover_lacs": 5708.14,
-    "lc_days": "25 Nov",
+    "prev_close": 289.75,
+    "open": 291.45,
+    "high": 304.0,
+    "low": 289.05,
+    "close": 299.85,
+    "uc": 304.2,
+    "dist_pct": 1.43,
+    "deliv_pct": 43.8,
+    "qty": 165447,
+    "turnover_lacs": 492.53,
+    "lc_days": "23 Nov",
     "lc_count": 1,
-    "window": "17 Nov\u201326 Nov"
+    "window": "18 Nov\u201327 Nov"
    }
   ]
  }
