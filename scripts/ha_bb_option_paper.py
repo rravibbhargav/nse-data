@@ -297,21 +297,140 @@ def strike_key(oc, strike):
     return None
 
 
-def main():
-    if not DHAN_TOKEN:
-        tg("⚠️ HA-BB paper engine: DHAN_ACCESS_TOKEN missing, not starting.")
+# ------------------------------------------------------------------ handoff
+# GitHub Actions kills any single job at a hard 6 hours, whatever
+# timeout-minutes says. The engine must be alive at 09:07 for the pre-open
+# strike, so one job could never reach 15:30 - on 02 Dec the run was killed at
+# 14:26 with a position still open: no SL alert, and because the log was only
+# written at the very end, the whole day's 11 trades were lost too.
+# So the day is split across two jobs of the same workflow run:
+#   capture  09:05 -> ~09:36  pre-open strike + Bollinger warm-up, hands over a
+#                             state file (bars, open positions, finished trades)
+#   engine   ~09:36 -> 15:30  trades off that state; its own 6h clock ends 15:36
+# Every finished trade is appended to the CSV the moment it closes, so a kill
+# can never swallow more than the single trade still open.
+STATE_JSON = os.environ.get("HABB_STATE", "habb_state.json")
+WARM_T = (9, 36)
+WARM_CAP_MIN = 70       # late/manual start: give up warming after this long
+DAY = None
+MODE = "engine"
+
+
+def hm(t):
+    return t[0] * 60 + t[1]
+
+
+def mins_now():
+    return now().hour * 60 + now().minute
+
+
+def wait_until(t, step=5):
+    while mins_now() < hm(t):
+        time.sleep(step)
+
+
+def ser_dump(s):
+    return [dict(t=b["t"].isoformat(), o=b["o"], h=b["h"], l=b["l"], c=b["c"]) for b in s.bars]
+
+
+def ser_load(name, raw):
+    s = Series(name)
+    s.bars = [dict(t=datetime.fromisoformat(b["t"]), o=b["o"], h=b["h"], l=b["l"], c=b["c"])
+              for b in raw]
+    return s
+
+
+TRADE_F = ("sym", "strike", "opt", "entry", "sl", "lot", "risk", "t1", "t2", "lot2_sl",
+           "filled", "lot1_exit", "lot2_exit", "signal_time", "fill_time", "outcome")
+
+
+def trade_dump(tr):
+    return {k: getattr(tr, k) for k in TRADE_F}
+
+
+def trade_load(d):
+    tr = Trade(d["sym"], d["strike"], d["opt"], d["entry"], d["sl"], d["lot"])
+    for k in TRADE_F:
+        setattr(tr, k, d[k])
+    return tr
+
+
+def state_dump(state, path):
+    out = {"day": DAY, "syms": {}}
+    for sym, st in state.items():
+        if not st.get("strike"):
+            continue
+        out["syms"][sym] = dict(
+            expiry=st["expiry"], strike=st["strike"], key=st["key"], spot=st["spot"],
+            stopped=st["stopped"], sl_hits=sorted(st["sl_hits"]), armed=st["armed"],
+            bars={opt: ser_dump(s) for opt, s in st["series"].items()},
+            trades=[trade_dump(t) for t in st["trades"]],
+            open={opt: trade_dump(t) for opt, t in st["open"].items()})
+    with open(path, "w") as f:
+        json.dump(out, f)
+    log("state ->", path, {s: len(v["bars"]["CE"]) for s, v in out["syms"].items()}, "CE bars")
+
+
+def state_load(path):
+    with open(path) as f:
+        d = json.load(f)
+    if d.get("day") != DAY:
+        tg(f"⚠️ HA-BB paper: handoff state {d.get('day')} ki hai, aaj {DAY} hai — engine band.")
         sys.exit(1)
+    state = {}
+    for sym, v in d["syms"].items():
+        state[sym] = dict(
+            expiry=v["expiry"], strike=v["strike"], key=v["key"], spot=v["spot"],
+            series={opt: ser_load(f"{sym} {v['strike']} {opt}", raw)
+                    for opt, raw in v["bars"].items()},
+            trades=[trade_load(t) for t in v["trades"]],
+            open={opt: trade_load(t) for opt, t in v["open"].items()},
+            sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"])
+    return state
 
-    day = now().date().isoformat()
 
-    # ---- wait for the pre-market spot capture time BEFORE touching the API.
-    # The job starts around 08:20-08:40. On 30 Nov the Dhan access token was
-    # refreshed after the run had already started, so the 08:21 expiry fetch
-    # failed with 808 and the whole day was lost. Fetching near 09:07 instead
-    # picks up a token refreshed any time that morning, and the retry loop
-    # below keeps trying right up to the open.
-    while now().hour * 60 + now().minute < SPOT_T[0] * 60 + SPOT_T[1]:
-        time.sleep(20)
+def log_trade(tr):
+    """Append one finished trade right away - never hold the day's log in memory."""
+    if MODE == "capture":
+        return          # the capture runner's file is thrown away; engine logs these
+    write_log([tr.row(DAY)])
+
+
+# ------------------------------------------------------------------ polling
+def poll_once(state, last_px):
+    """One sweep over every watched leg. Returns how many candles completed."""
+    done = 0
+    for sym, st in state.items():
+        if not st.get("strike"):
+            continue
+        c = chain(sym, st["expiry"])
+        time.sleep(POLL_GAP)
+        if not c or not c.get("data"):
+            continue
+        node = c["data"].get("oc", {}).get(st["key"], {})
+        ts = now()
+        for opt in ("CE", "PE"):
+            leg = node.get(opt.lower()) or {}
+            px = leg.get("last_price")
+            if not px:
+                continue
+            last_px[(sym, opt)] = px
+            ser = st["series"][opt]
+            if ser.sample(float(px), ts):
+                done += 1
+                handle_bar(st, sym, opt, ser)
+    return done
+
+
+def all_series(state):
+    return [s for st in state.values() for s in st.get("series", {}).values()]
+
+
+# ------------------------------------------------------------------ capture job
+def capture():
+    # Fetch near 09:07 rather than at job start: on 30 Nov the Dhan token was
+    # refreshed after the run had begun and the 08:21 expiry call died with 808.
+    wait_until(SPOT_T, 20)
 
     state = {}
     warned = False
@@ -325,7 +444,7 @@ def main():
             if not exp:
                 log("no expiry for", sym)
                 continue
-            state[sym] = dict(expiry=exp, strike=None, keys={}, spot=None,
+            state[sym] = dict(expiry=exp, strike=None, key=None, spot=None,
                               series={}, trades=[], open={}, sl_hits=set(),
                               stopped=False, armed={})
             log(sym, "expiry", exp)
@@ -336,7 +455,7 @@ def main():
             tg("⚠️ HA-BB paper: Dhan token rejected (808 — token/client id invalid).\n"
                "Update the DHAN_ACCESS_TOKEN secret now — this run keeps retrying until "
                f"{OPEN_T[0]:02d}:{OPEN_T[1]:02d}.")
-        if now().hour * 60 + now().minute >= OPEN_T[0] * 60 + OPEN_T[1] - 1:
+        if mins_now() >= hm(OPEN_T) - 1:
             break
         time.sleep(30)
 
@@ -366,19 +485,17 @@ def main():
         sys.exit(1)
 
     late = ""
-    if now().hour * 60 + now().minute > SPOT_T[0] * 60 + SPOT_T[1] + 3:
+    if mins_now() > hm(SPOT_T) + 3:
         late = f"\n⚠️ Late start — spot taken at {now():%H:%M}, not pre-market."
     tg("\U0001f514 <b>HA + Bollinger paper test</b>\n" + "\n".join(lines) + late +
        f"\n\n1-min Heikin Ashi, BB({BB_N},{int(BB_K)})\nLower band touch → first green HA candle → buy above its high"
        f"\nSL = swing low − {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost"
        "\n\n<i>Paper only. No orders placed.</i>")
 
-    # ---- wait for the open
-    while now().hour * 60 + now().minute < OPEN_T[0] * 60 + OPEN_T[1]:
-        time.sleep(5)
+    wait_until(OPEN_T)
 
-    # sanity check: compare the pre-open spot we used against the spot just after open.
-    # If the pre-open figure was stale (previous close), this is how we find out.
+    # sanity check: pre-open spot vs spot just after the open, in case the
+    # pre-open figure was a stale previous close.
     time.sleep(45)
     checks = []
     for sym, st in state.items():
@@ -395,60 +512,67 @@ def main():
         tg("\U0001f50e <b>Spot check</b>\n" + "\n".join(checks) +
            "\n<i>Strike pre-open price se hi fix rakha gaya hai.</i>")
 
-    log("engine running")
-    engine_start = now()
-    feed_ok = False
+    # ---- warm-up: build the Bollinger window, and trade it, until handover.
+    # Signals here are real trades; they travel to the engine inside the state.
+    log("warm-up sampling")
+    started = now()
     last_px = {}
-    while now().hour * 60 + now().minute < CLOSE_T[0] * 60 + CLOSE_T[1]:
-        for sym, st in state.items():
-            if not st.get("strike"):
-                continue
-            c = chain(sym, st["expiry"])
-            time.sleep(POLL_GAP)
-            if not c or not c.get("data"):
-                continue
-            node = c["data"].get("oc", {}).get(st["key"], {})
-            ts = now()
-            for opt in ("CE", "PE"):
-                leg = node.get(opt.lower()) or {}
-                px = leg.get("last_price")
-                if not px:
-                    continue
-                last_px[(sym, opt)] = px
-                ser = st["series"][opt]
-                completed = ser.sample(float(px), ts)
-                if completed:
-                    handle_bar(st, sym, opt, ser)
-        # dead-feed guard. Judged on how long THIS engine has been polling, not on
-        # the wall clock: a late start (manual run) has no bars yet, and an earlier
-        # version read that emptiness as a frozen feed and quit within a minute.
-        if not feed_ok:
-            mins = (now() - engine_start).total_seconds() / 60.0
-            series = [s for st in state.values() for s in st.get("series", {}).values()]
-            ready = [s for s in series if len(s.bars) >= 6]
-            if mins >= 12 and ready:
-                if any(s.is_live() for s in ready):
-                    feed_ok = True
-                    log("feed verified live")
-                else:
-                    tg("⏸️ HA-BB paper: premium feed bilkul nahi hil raha "
-                       f"({int(mins)} min dekha) — lagta hai non-trading day hai. "
-                       "Koi trade nahi liya, engine band.")
-                    log("feed frozen, exiting")
-                    return
-            elif mins >= 30 and not ready:
-                tg("⚠️ HA-BB paper: 30 min me Dhan se candles nahi bani. "
-                   "Engine band — data feed check karni padegi.")
-                log("no candles after 30 min, exiting")
-                return
+    while True:
+        poll_once(state, last_px)
+        if mins_now() < hm(WARM_T):
+            continue
+        ready = [s for s in all_series(state) if len(s.bars) >= BB_N]
+        if len(ready) == len(all_series(state)):
+            break
+        if (now() - started).total_seconds() / 60.0 >= WARM_CAP_MIN:
+            log("warm-up cap reached with", len(ready), "ready series")
+            break
+        if mins_now() >= hm(CLOSE_T):
+            tg("⚠️ HA-BB paper: warm-up poora nahi hua, din khatam. Koi trade nahi.")
+            sys.exit(1)
 
-        # end-of-day guard
+    # holiday / frozen-feed guard: a stale chain repeats one last_price, every
+    # candle then sits on a zero-width band and the engine invents signals.
+    ready = [s for s in all_series(state) if len(s.bars) >= 6]
+    if ready and not any(s.is_live() for s in ready):
+        tg("⏸️ HA-BB paper: premium feed bilkul nahi hil raha — lagta hai non-trading "
+           "day hai. Koi trade nahi liya, engine start nahi hoga.")
+        log("feed frozen, no handover")
+        sys.exit(1)
+
+    state_dump(state, STATE_JSON)
+    log("handover ready")
+
+
+# ------------------------------------------------------------------ engine job
+def engine():
+    if not os.path.exists(STATE_JSON):
+        tg("⚠️ HA-BB paper: handoff state file nahi mili — engine start nahi hua.")
+        sys.exit(1)
+    state = state_load(STATE_JSON)
+
+    # trades already finished during warm-up: log them now, in the runner that
+    # actually commits the CSV.
+    for st in state.values():
+        for tr in st["trades"]:
+            log_trade(tr)
+
+    log("engine running", {s: st["strike"] for s, st in state.items()})
+    last_px = {}
+    last_bar = now()
+    while mins_now() < hm(CLOSE_T):
+        if poll_once(state, last_px):
+            last_bar = now()
+        elif (now() - last_bar).total_seconds() / 60.0 >= 30:
+            tg("⚠️ HA-BB paper: 30 min se Dhan se nayi candle nahi aayi. "
+               "Engine band — data feed check karni padegi.")
+            log("no candles for 30 min, exiting")
+            break
         if st_all_stopped(state):
             log("all symbols stopped for the day")
             break
 
     # ---- square off and report
-    rows = []
     for sym, st in state.items():
         for opt, tr in list(st.get("open", {}).items()):
             px = last_px.get((sym, opt))
@@ -456,11 +580,21 @@ def main():
                 tg(f"\U0001f534 EOD square-off (paper)\n{tr.head()} @ {px}")
             st["trades"].append(tr)
             st["open"].pop(opt, None)
-        rows += [tr.row(day) for tr in st["trades"]]
+            log_trade(tr)
+    report(state, DAY)
 
-    write_log(rows)
-    report(state, day)
 
+def main():
+    global DAY, MODE
+    MODE = sys.argv[1] if len(sys.argv) > 1 else "engine"
+    DAY = now().date().isoformat()
+    if MODE not in ("capture", "engine"):
+        sys.exit(f"usage: {sys.argv[0]} capture|engine")
+    if not DHAN_TOKEN:
+        tg("⚠️ HA-BB paper engine: DHAN_ACCESS_TOKEN missing, not starting.")
+        sys.exit(1)
+    log("mode", MODE, "day", DAY)
+    capture() if MODE == "capture" else engine()
 
 def st_all_stopped(state):
     live = [st for st in state.values() if st.get("strike")]
@@ -481,6 +615,7 @@ def handle_bar(st, sym, opt, ser):
         if tr.on_bar(bar):
             st["trades"].append(tr)
             st["open"].pop(opt, None)
+            log_trade(tr)
             if tr.outcome == "SL hit":
                 st["sl_hits"].add(opt)
                 if {"CE", "PE"} <= st["sl_hits"]:

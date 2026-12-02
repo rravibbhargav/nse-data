@@ -2,15 +2,20 @@ name: SKT HA-BB option paper
 
 on:
   schedule:
-    # GitHub's scheduler is best-effort and has skipped these slots entirely,
-    # so fire several attempts well before the 09:07 pre-open spot capture.
-    # The concurrency group keeps at most one extra run queued, and that one
-    # exits on the "started too late" guard below, so duplicates cost nothing.
-    - cron: '10 3 * * 1-5'   # 08:40 IST
-    - cron: '17 3 * * 1-5'   # 08:47 IST
-    - cron: '24 3 * * 1-5'   # 08:54 IST
-    - cron: '30 3 * * 1-5'   # 09:00 IST
-    - cron: '40 3 * * 1-5'   # 09:10 IST (late, but still a trading session)
+    # GitHub kills any single job at a hard 6 hours (timeout-minutes cannot
+    # raise it), and the engine must be alive at 09:07 IST for the pre-open
+    # strike - so one job can never reach 15:30. The day therefore runs as two
+    # jobs of the SAME run: `capture` (pre-open strike + Bollinger warm-up,
+    # ~09:05-09:36) hands a state file to `engine`, whose own 6h clock starts
+    # around 09:36 and so comfortably covers the 15:30 close.
+    #
+    # The DHAN_ACCESS_TOKEN secret is now refreshed the night before, so the
+    # run no longer has to start an hour early to survive a morning refresh
+    # (that was the 30 Nov 808 failure). A few attempts remain because
+    # GitHub's scheduler is best-effort and has skipped slots entirely.
+    - cron: '25 3 * * 1-5'   # 08:55 IST
+    - cron: '31 3 * * 1-5'   # 09:01 IST
+    - cron: '35 3 * * 1-5'   # 09:05 IST
   push:
     paths:
       - '.github/kick-habb'   # daily kick: fires at once even when GitHub's cron skips
@@ -24,9 +29,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  paper:
+  capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 420
+    timeout-minutes: 120
+    outputs:
+      skip: ${{ steps.window.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,16 +58,54 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Run HA-BB paper engine
+      - name: Pre-open strike and warm-up
         if: steps.window.outputs.skip != 'true'
         env:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/ha_bb_option_paper.py
+        run: python3 scripts/ha_bb_option_paper.py capture
 
+      - name: Hand the session over to the engine job
+        if: steps.window.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: habb-state
+          path: habb_state.json
+          retention-days: 2
+          if-no-files-found: error
+
+  engine:
+    needs: capture
+    if: needs.capture.result == 'success' && needs.capture.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    # Under GitHub's 6h job cap. This job starts ~09:36 IST, so it runs past the
+    # 15:30 close; the engine stops itself at 15:30 either way.
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: habb-state
+
+      - name: Run HA-BB paper engine
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/ha_bb_option_paper.py engine
+
+      # always(): the engine appends each trade to the CSV as it closes, so even
+      # a killed or crashed run still has the day's rows to commit.
       - name: Save paper log
-        if: always() && steps.window.outputs.skip != 'true'
+        if: always()
         run: |
           git config user.name "nse-bot"
           git config user.email "nse-bot@users.noreply.github.com"
