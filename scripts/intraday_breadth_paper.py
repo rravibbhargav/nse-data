@@ -26,7 +26,9 @@ CAPITAL = float(os.environ.get("CAPITAL", "100000"))      # intraday capital
 LEVERAGE = float(os.environ.get("LEVERAGE", "5"))          # MIS equity leverage
 MAX_POS_VALUE = CAPITAL * LEVERAGE / MAX_TRADES             # per trade cap
 MAX_MOVE_PCT = 5.0
-ORDER_VALID_CANDLES = 1   # order sirf agle 1 candle tak; uske baad cancel ya shift
+# Order tab tak live rehta hai jab tak koi candle signal candle ke ulte sire ke
+# paar CLOSE na kar de: SHORT me signal candle ke high ke upar close, LONG me
+# signal candle ke low ke neeche close -> setup invalid, order cancel.
 EMA_LEN = 10
 BREADTH_MIN_EDGE_PCT = 2.0     # advances/declines ka difference isse kam -> no trade
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -339,7 +341,7 @@ class Trade:
         self.state = "WATCH"      # WATCH -> PENDING -> OPEN -> CLOSED
         self.min_vol = None
         self.sig = None           # signal candle
-        self.sig_expiry = None    # candle time after which order cancels
+        self.sig_expiry = None    # purana field, ab use nahi hota
         self.entry = self.sl = self.t1 = None
         self.qty = self.qty_open = 0
         self.t1_done = False
@@ -411,8 +413,9 @@ def resolve_pending(tr, c, min_before, can_signal):
         tr.expired = False
         tr.entry = tr.sl = tr.t1 = None
         tr.qty = tr.qty_open = 0
-        msgs.append(f"\u274c {tr.symbol}: entry trigger nahi hui aur naya setup bhi nahi "
-                    f"-> order cancel, wait.")
+        edge = "high" if tr.side == "SHORT" else "low"
+        msgs.append(f"\u274c {tr.symbol}: candle signal candle ke {edge} ke paar "
+                    f"close hui -> setup invalid, order cancel.")
     return msgs
 
 
@@ -426,9 +429,10 @@ def step(tr, c, ema_val):
             msgs.append(f"✅ <b>{tr.symbol}</b> {tr.side} ENTRY {tr.entry:.2f} "
                         f"x{tr.qty} | SL {tr.sl:.2f} | T1 {tr.t1:.2f}")
         else:
-            tr.sig_expiry = (tr.sig_expiry or 0) + 1
-            if tr.sig_expiry >= ORDER_VALID_CANDLES:
-                tr.expired = True        # resolve_pending(): shift ya cancel decide karega
+            # setup tabhi marta hai jab candle signal candle ke paar close kare
+            dead = (c["c"] > tr.sig["h"]) if tr.side == "SHORT" else (c["c"] < tr.sig["l"])
+            if dead:
+                tr.expired = True    # resolve_pending(): shift ya cancel decide karega
             return msgs
     if tr.state != "OPEN":
         return msgs

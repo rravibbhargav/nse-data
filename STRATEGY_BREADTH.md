@@ -31,13 +31,14 @@ Us sector ke constituents me se:
 - LONG entry signal: ek RED candle (close < open) same volume condition ke saath.
 - Order: SHORT -> signal candle ke LOW pe sell stop, SL = signal candle ka HIGH
          LONG  -> signal candle ke HIGH pe buy stop, SL = signal candle ka LOW
-- Order sirf AGLE 1 candle tak valid. Us candle me:
-  - entry trigger ho gayi -> trade live
-  - trigger nahi hui, par yeh candle khud naya valid setup hai
-    (SHORT me green + volume aaj ke sabhi pehle candles ke minimum se bhi kam)
-    -> purana order cancel, order is naye candle pe SHIFT (naya entry/SL/qty)
-  - trigger nahi hui aur volume condition bhi pass nahi -> purana order CANCEL,
-    wapas wait. Trade sirf tab jab poora setup mile.
+- Order ki koi time limit nahi. Wo tab tak live rehta hai jab tak koi candle
+  signal candle ke ulte sire ke paar CLOSE na kar de:
+  - SHORT: koi candle signal candle ke HIGH ke upar close kare -> setup invalid, cancel
+  - LONG : koi candle signal candle ke LOW ke neeche close kare -> setup invalid, cancel
+  (sirf high/low ko touch karna cancel nahi hai; CLOSE paar hona zaroori hai)
+- Beech me koi candle khud naya valid setup ban jaye (SHORT me green + volume aaj ke
+  sabhi pehle candles ke minimum se bhi kam) -> purana order cancel, order us naye
+  candle pe SHIFT (naya entry/SL/qty)
 - Min-volume har candle ke saath update hota rehta hai, isliye har naye signal ka
   volume pehle wale signal candle se bhi kam hona chahiye.
 - Ek stock me ek hi trade per day.
