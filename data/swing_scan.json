@@ -1,9 +1,9 @@
 {
- "date_iso": "2026-12-01",
- "date_disp": "01 Dec 2026",
- "generated_at": "2026-12-01T09:29:25+05:30",
+ "date_iso": "2026-12-02",
+ "date_disp": "02 Dec 2026",
+ "generated_at": "2026-12-02T17:23:38+05:30",
  "scanned": 493,
- "index_ret_1m": 10.88,
+ "index_ret_1m": 9.86,
  "params": {
   "MIN_PRICE": 50,
   "MIN_TURNOVER_CR": 10,
@@ -18,6 +18,31 @@
   "MAX_EXT_FROM_EMA20": 8.0,
   "TOP_N": 15
  },
- "picks": [],
- "all_passed": 0
+ "picks": [
+  {
+   "symbol": "TRENT",
+   "industry": "Consumer Services",
+   "score": 55.4,
+   "close": 3450.0,
+   "chg_pct": 3.76,
+   "entry": 3450.0,
+   "sl": 3146.5,
+   "risk_pct": 8.8,
+   "t1": 3905.25,
+   "t2": 4208.75,
+   "vol_ratio": 2.56,
+   "rsi": 73.7,
+   "adx": 42.2,
+   "ret_1m": 14.3,
+   "ret_3m": 19.0,
+   "rs_excess": 4.5,
+   "tight_range_pct": 6.7,
+   "ext_ema20_pct": 7.6,
+   "pct_from_52w": -20.5,
+   "turnover_cr": 311.0,
+   "breakout_20d": true,
+   "reasons": "20D breakout, tight base 6.7%, vol 2.6x, RS +4.5%"
+  }
+ ],
+ "all_passed": 1
 }

@@ -1,1 +1,2 @@
 date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,adx,ret_1m,rs_excess,tight_range_pct,pct_from_52w,turnover_cr,breakout_20d,reasons
+2026-12-02,TRENT,Consumer Services,55.4,3450.0,3.76,3450.0,3146.5,8.8,3905.25,4208.75,2.56,73.7,42.2,14.3,4.5,6.7,-20.5,311.0,True,"20D breakout, tight base 6.7%, vol 2.6x, RS +4.5%"
