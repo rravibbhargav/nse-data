@@ -1,7 +1,397 @@
 {
- "date_iso": "2026-12-02",
- "date_disp": "02-12-2026",
- "trading_day": false,
- "generated_at": "2026-12-02T16:50:35.120166+05:30",
- "mode": "schedule"
+ "date_iso": "2026-12-03",
+ "date_disp": "03-12-2026",
+ "trading_day": true,
+ "generated_at": "2026-12-03T20:49:09.299907+05:30",
+ "mode": "schedule",
+ "breadth": {
+  "total": 2792,
+  "adv": 1245,
+  "dec": 1495,
+  "unch": 52,
+  "avg_move": 0.03,
+  "pct_red": 53.5,
+  "ad_ratio": 0.83,
+  "turnover_lakh_cr": 1.12
+ },
+ "week52": {
+  "ok": true,
+  "source": "archive",
+  "highs_count": 93,
+  "lows_count": 71,
+  "top_highs": [
+   {
+    "symbol": "MARSONS",
+    "pChange": 14.36
+   },
+   {
+    "symbol": "IRBIT",
+    "pChange": 13.42
+   },
+   {
+    "symbol": "SUNREST",
+    "pChange": 9.93
+   },
+   {
+    "symbol": "MOMSBELIEF",
+    "pChange": 9.59
+   },
+   {
+    "symbol": "HALEOSLABS",
+    "pChange": 8.62
+   }
+  ],
+  "top_lows": [
+   {
+    "symbol": "BONLON-RE",
+    "pChange": -28.42
+   },
+   {
+    "symbol": "SILKY",
+    "pChange": -19.95
+   },
+   {
+    "symbol": "SECURKLOUD",
+    "pChange": -9.11
+   },
+   {
+    "symbol": "SAFEENTP",
+    "pChange": -5.62
+   },
+   {
+    "symbol": "MAXPOSURE",
+    "pChange": -5.45
+   }
+  ],
+  "effective_for": "03-Dec-2026",
+  "prev_day": {
+   "date_iso": "2026-12-02",
+   "highs_count": 96,
+   "lows_count": 69
+  }
+ },
+ "bulk_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 175,
+  "cross_count": 150,
+  "items": [
+   {
+    "symbol": "SURAKSHA",
+    "value_cr": 191.99,
+    "client": "ORBIMED ASIA II MAURITIUS LIMITED",
+    "side": "SELL",
+    "qty": 6706711,
+    "price": 286.26,
+    "cross": false
+   },
+   {
+    "symbol": "SHRINGARMS",
+    "value_cr": 35.29,
+    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
+    "side": "SELL",
+    "qty": 1293875,
+    "price": 272.78,
+    "cross": false
+   },
+   {
+    "symbol": "SURAKSHA",
+    "value_cr": 22.8,
+    "client": "ADITYA BIRLA SUN LIFE ELSS TAX SAVER FUND",
+    "side": "BUY",
+    "qty": 800000,
+    "price": 285.0,
+    "cross": false
+   },
+   {
+    "symbol": "MCLOUD",
+    "value_cr": 10.84,
+    "client": "KYZER SHIPPING AND LOGISTICS PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 4484771,
+    "price": 24.17,
+    "cross": false
+   },
+   {
+    "symbol": "SURAKSHA",
+    "value_cr": 10.8,
+    "client": "AAGAM INVESTMENTS",
+    "side": "BUY",
+    "qty": 360000,
+    "price": 300.12,
+    "cross": false
+   },
+   {
+    "symbol": "FROG",
+    "value_cr": 8.93,
+    "client": "STAR PRIVATE TRUST",
+    "side": "SELL",
+    "qty": 297600,
+    "price": 300.0,
+    "cross": false
+   },
+   {
+    "symbol": "SURAKSHA",
+    "value_cr": 8.02,
+    "client": "SEVEN RIVERS INVESTMENTS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 281000,
+    "price": 285.55,
+    "cross": false
+   },
+   {
+    "symbol": "MOMSBELIEF",
+    "value_cr": 3.11,
+    "client": "31 DEGREES NORTH FUND I",
+    "side": "SELL",
+    "qty": 104625,
+    "price": 296.98,
+    "cross": false
+   },
+   {
+    "symbol": "FROG",
+    "value_cr": 3.0,
+    "client": "NARESH  SARAAF",
+    "side": "BUY",
+    "qty": 100000,
+    "price": 300.0,
+    "cross": false
+   },
+   {
+    "symbol": "ATALREAL",
+    "value_cr": 1.89,
+    "client": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 1350000,
+    "price": 14.0,
+    "cross": false
+   },
+   {
+    "symbol": "INTENTECH",
+    "value_cr": 1.1,
+    "client": "VISHAL KARWA",
+    "side": "BUY",
+    "qty": 196000,
+    "price": 55.91,
+    "cross": false
+   },
+   {
+    "symbol": "LAMOSAIC",
+    "value_cr": 0.97,
+    "client": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 205800,
+    "price": 47.0,
+    "cross": false
+   }
+  ]
+ },
+ "block_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 4,
+  "cross_count": 0,
+  "items": [
+   {
+    "symbol": "IKS",
+    "value_cr": 113.96,
+    "client": "ABU DHABI INVESTMENT AUTHORITY",
+    "side": "BUY",
+    "qty": 700000,
+    "price": 1628.0,
+    "cross": false
+   },
+   {
+    "symbol": "IKS",
+    "value_cr": 113.96,
+    "client": "BERJIS M DESAI",
+    "side": "SELL",
+    "qty": 700000,
+    "price": 1628.0,
+    "cross": false
+   },
+   {
+    "symbol": "HATSUN",
+    "value_cr": 27.64,
+    "client": "CHANDRAMOGAN R G",
+    "side": "BUY",
+    "qty": 249000,
+    "price": 1110.0,
+    "cross": false
+   },
+   {
+    "symbol": "HATSUN",
+    "value_cr": 27.64,
+    "client": "MALABAR SELECT FUND",
+    "side": "SELL",
+    "qty": 249000,
+    "price": 1110.0,
+    "cross": false
+   }
+  ]
+ },
+ "price_band": {
+  "ok": true,
+  "count": 15,
+  "first_run": false,
+  "changed": [
+   {
+    "symbol": "BAFNAPH",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "NATCAPSUQ",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "BALKRISHNA",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "BIOPOL",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "HARDWYN",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "IEML-RE1",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "TOKYOPLAST",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "VIJAYPD",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "HALEOSLABS",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "HEGAM",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "INTENTECH",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "KITEX",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "SUNREST",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "SUVIDHAA",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "JKSHAH",
+    "old": "5",
+    "new": "20"
+   }
+  ]
+ },
+ "sector_moves": {},
+ "lcuc": {
+  "window": "23 Nov\u201302 Dec",
+  "matches": [
+   {
+    "date": "2026-12-03",
+    "cat": "a",
+    "symbol": "DIACABS",
+    "band": 5.0,
+    "prev_close": 346.7,
+    "open": 351.7,
+    "high": 364.0,
+    "low": 351.0,
+    "close": 364.0,
+    "uc": 364.0,
+    "dist_pct": 0.0,
+    "deliv_pct": 56.72,
+    "qty": 1788395,
+    "turnover_lacs": 6463.53,
+    "lc_days": "25 Nov",
+    "lc_count": 1,
+    "window": "23 Nov\u201302 Dec"
+   },
+   {
+    "date": "2026-12-03",
+    "cat": "a",
+    "symbol": "UTLSOLAR",
+    "band": 5.0,
+    "prev_close": 296.1,
+    "open": 284.1,
+    "high": 310.9,
+    "low": 282.95,
+    "close": 310.9,
+    "uc": 310.9,
+    "dist_pct": 0.0,
+    "deliv_pct": 59.16,
+    "qty": 767857,
+    "turnover_lacs": 2304.32,
+    "lc_days": "02 Dec (lock)",
+    "lc_count": 1,
+    "window": "23 Nov\u201302 Dec"
+   },
+   {
+    "date": "2026-12-03",
+    "cat": "b",
+    "symbol": "DEEDEV",
+    "band": 5.0,
+    "prev_close": 505.5,
+    "open": 530.75,
+    "high": 530.75,
+    "low": 496.1,
+    "close": 500.55,
+    "uc": 530.75,
+    "dist_pct": 5.69,
+    "deliv_pct": 46.51,
+    "qty": 632624,
+    "turnover_lacs": 3280.32,
+    "lc_days": "25 Nov",
+    "lc_count": 1,
+    "window": "23 Nov\u201302 Dec"
+   },
+   {
+    "date": "2026-12-03",
+    "cat": "c",
+    "symbol": "RUNWALENTR",
+    "band": 5.0,
+    "prev_close": 250.53,
+    "open": 250.72,
+    "high": 262.0,
+    "low": 247.59,
+    "close": 261.48,
+    "uc": 263.05,
+    "dist_pct": 0.6,
+    "deliv_pct": 63.28,
+    "qty": 122340,
+    "turnover_lacs": 315.97,
+    "lc_days": "26 Nov",
+    "lc_count": 1,
+    "window": "23 Nov\u201302 Dec"
+   }
+  ]
+ }
 }
