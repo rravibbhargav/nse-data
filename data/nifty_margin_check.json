@@ -1,0 +1,246 @@
+{
+ "expiry": "2026-12-08",
+ "spot": 25648.5,
+ "atm": 25650,
+ "lot": 65,
+ "rows": [
+  {
+   "setup": "1. Sirf 1 ATM CE sell (naked)",
+   "legs": [
+    "SELL 25650 CE @193.2"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 188003.53,
+    "spanMargin": 154545.95,
+    "exposure": 33457.58,
+    "equityMargin": 0.0,
+    "foMargin": 188003.53,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 188003.53,
+    "spanMargin": 154545.95,
+    "exposure": 33457.58,
+    "equityMargin": 0.0,
+    "foMargin": 188003.53,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "2. ATM CE+PE sell (straddle, naked)",
+   "legs": [
+    "SELL 25650 CE @193.2",
+    "SELL 25650 PE @151.0"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 221461.11,
+    "spanMargin": 154545.95,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 221461.11,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 221461.11,
+    "spanMargin": 154545.95,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 221461.11,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "3. ATM\u00b1250 strangle sell (naked) - aapka Wed rule jaisa",
+   "legs": [
+    "SELL 25900 CE @87.5",
+    "SELL 25400 PE @65.9"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 205955.36,
+    "spanMargin": 139040.2,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 205955.36,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 205955.36,
+    "spanMargin": 139040.2,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 205955.36,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "4. #3 + hedge 250 door (ATM\u00b1500 buy)",
+   "legs": [
+    "SELL 25900 CE @87.5",
+    "SELL 25400 PE @65.9",
+    "BUY 26150 CE @31.75",
+    "BUY 25150 PE @24.25"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 86657.61,
+    "spanMargin": 16102.45,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 86657.61,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 86657.61,
+    "spanMargin": 16102.45,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 86657.61,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "5. Strategy A: ATM straddle + hedge ATM\u00b1100",
+   "legs": [
+    "SELL 25650 CE @193.2",
+    "SELL 25650 PE @151.0",
+    "BUY 25750 CE @143.5",
+    "BUY 25550 PE @111.85"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 90129.91,
+    "spanMargin": 6617.0,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 90129.91,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 90129.91,
+    "spanMargin": 6617.0,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 90129.91,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "6. ATM straddle + hedge ATM\u00b1200",
+   "legs": [
+    "SELL 25650 CE @193.2",
+    "SELL 25650 PE @151.0",
+    "BUY 25850 CE @104.1",
+    "BUY 25450 PE @79.0"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 92027.91,
+    "spanMargin": 13211.25,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 92027.91,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 92027.91,
+    "spanMargin": 13211.25,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 92027.91,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  },
+  {
+   "setup": "7. ATM\u00b1300 sell + hedge ATM\u00b1500",
+   "legs": [
+    "SELL 25950 CE @72.4",
+    "SELL 25350 PE @54.0",
+    "BUY 26150 CE @31.75",
+    "BUY 25150 PE @24.25"
+   ],
+   "carry_NRML": {
+    "clientId": "1102504691",
+    "totalMargin": 83427.76,
+    "spanMargin": 12872.6,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 83427.76,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   },
+   "intraday_MIS": {
+    "clientId": "1102504691",
+    "totalMargin": 83427.76,
+    "spanMargin": 12872.6,
+    "exposure": 66915.16,
+    "equityMargin": 0.0,
+    "foMargin": 83427.76,
+    "commodity": 0.0,
+    "currency": 0.0,
+    "hedgeBenefit": 0.0,
+    "userFundLimit": 0.0,
+    "insufficientFund": 0.0
+   }
+  }
+ ]
+}
