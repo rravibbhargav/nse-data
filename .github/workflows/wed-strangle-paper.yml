@@ -1,0 +1,64 @@
+name: SKT Wed strangle paper
+
+# Paper only. Fired by the same daily 08:20 push-kick as HA-BB (.github/kick-habb),
+# so no extra scheduled task is needed. Non-Wednesday days with no open position
+# finish in seconds. Two jobs because GitHub kills a job at 6h.
+on:
+  push:
+    paths:
+      - '.github/kick-habb'
+      - '.github/kick-wedstr'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wed-strangle-paper
+  cancel-in-progress: false
+
+jobs:
+  part1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Morning (entry on Wednesday, monitor till 12:25)
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/wed_strangle_paper.py part1
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "nse-bot"; git config user.email "nse-bot@users.noreply.github.com"
+          git add data/wed_strangle_* || true
+          git commit -m "Wed strangle paper state $(TZ=Asia/Kolkata date '+%F %H:%M')" || true
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done || true
+  part2:
+    needs: part1
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Afternoon (monitor till close, expiry exit)
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/wed_strangle_paper.py part2
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "nse-bot"; git config user.email "nse-bot@users.noreply.github.com"
+          git add data/wed_strangle_* || true
+          git commit -m "Wed strangle paper state $(TZ=Asia/Kolkata date '+%F %H:%M')" || true
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done || true
