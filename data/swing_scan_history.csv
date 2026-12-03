@@ -41,3 +41,7 @@ date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,a
 2026-11-30,GLAND,Healthcare,45.7,3468.8,3.18,3468.8,3208.7,7.5,3858.95,4119.05,1.52,69.0,36.1,13.8,1.5,6.9,-0.8,140.7,True,"20D breakout, near 52W high, tight base 6.9%, vol 1.5x, RS +1.5%"
 2026-11-30,GLAXO,Healthcare,40.6,2831.8,2.22,2831.8,2595.9,8.33,3185.65,3421.55,2.07,65.6,21.8,13.4,1.1,8.6,-9.3,38.0,True,"20D breakout, vol 2.1x, RS +1.1%"
 2026-12-02,TRENT,Consumer Services,55.4,3450.0,3.76,3450.0,3146.5,8.8,3905.25,4208.75,2.56,73.7,42.2,14.3,4.5,6.7,-20.5,311.0,True,"20D breakout, tight base 6.7%, vol 2.6x, RS +4.5%"
+2026-12-03,UNOMINDA,Automobile and Auto Components,76.7,1430.0,3.62,1430.0,1340.66,6.25,1564.01,1653.35,2.17,67.9,41.8,27.8,19.7,4.2,-1.1,209.9,True,"20D breakout, near 52W high, tight base 4.2%, vol 2.2x, RS +19.7%"
+2026-12-03,BEL,Capital Goods,41.4,424.2,1.6,424.2,395.8,6.69,466.8,495.2,1.53,70.2,26.9,12.7,4.5,7.9,-10.4,487.6,True,"20D breakout, tight base 7.9%, vol 1.5x, RS +4.5%"
+2026-12-03,ABBOTINDIA,Healthcare,36.0,28470.0,4.06,28470.0,25430.0,10.68,33030.0,36070.0,1.51,65.4,21.2,10.3,2.1,10.0,-4.2,26.8,True,"20D breakout, vol 1.5x, RS +2.1%"
+2026-12-03,NH,Healthcare,33.3,2051.5,3.53,2051.5,1848.5,9.9,2356.0,2559.0,1.67,69.4,31.8,11.8,3.7,11.9,-2.0,39.7,False,"near 52W high, vol 1.7x, RS +3.7%"
