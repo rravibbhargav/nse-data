@@ -2,8 +2,8 @@
  "date_iso": "2026-12-03",
  "date_disp": "03-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-03T20:49:09.299907+05:30",
- "mode": "schedule",
+ "generated_at": "2026-12-04T00:08:12.145999+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2792,
   "adv": 1245,
@@ -232,85 +232,9 @@
  },
  "price_band": {
   "ok": true,
-  "count": 15,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "BAFNAPH",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "NATCAPSUQ",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "BALKRISHNA",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "BIOPOL",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "HARDWYN",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "IEML-RE1",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "TOKYOPLAST",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "VIJAYPD",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "HALEOSLABS",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "HEGAM",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "INTENTECH",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "KITEX",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "SUNREST",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "SUVIDHAA",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "JKSHAH",
-    "old": "5",
-    "new": "20"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
