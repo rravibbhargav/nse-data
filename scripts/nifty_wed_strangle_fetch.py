@@ -25,14 +25,11 @@ def post(body):
         return {"raw": r.stdout[:300]}
 
 def body(opt, rel, f, t, variant=0):
-    b = {"exchangeSegment": "NSE_FNO", "interval": "1", "securityId": 13,
-         "instrument": "OPTIDX", "expiryFlag": "WEEK", "expiryCode": 1,
+    b = {"exchangeSegment": "NSE_FNO", "interval": "1", "securityId": "13",
+         "instrument": "OPTIDX", "expiryFlag": "WEEK", "expiryCode": "1",
          "strike": rel, "drvOptionType": opt,
          "requiredData": ["open", "high", "low", "close", "strike", "spot"],
          "fromDate": f, "toDate": t}
-    if variant == 1: b["securityId"] = "13"
-    if variant == 2: b["expiryCode"] = 0
-    if variant == 3: b["securityId"] = "13"; b["expiryCode"] = 0
     return b
 
 def ok(d):
@@ -40,45 +37,50 @@ def ok(d):
 
 # --- probe which body format Dhan accepts
 VAR = None
-for v in range(4):
-    d = post(body("CALL", "ATM", "2025-09-03", "2025-09-10", v))
+for v in range(1):
+    d = post(body("CALL", "ATM", "2025-09-03", "2025-09-04", v))
     print("probe variant", v, "->", str(d)[:300], flush=True)
     if ok(d):
         VAR = v; break
 if VAR is None:
     raise SystemExit("rollingoption rejected all variants")
 
-# month chunks (<=30 days)
-start = dt.date(2025, 9, 1); end = dt.date.today() + dt.timedelta(days=1)
-chunks = []
-a = start
-while a < end:
-    b = min(a + dt.timedelta(days=28), end)
-    chunks.append((a.isoformat(), b.isoformat())); a = b
-
+# one call = one day; all weekdays 1 Sep 2025 -> today
+from concurrent.futures import ThreadPoolExecutor
+days = []
+a = dt.date(2025, 9, 1)
+while a <= dt.date.today():
+    if a.weekday() < 5: days.append(a)
+    a += dt.timedelta(days=1)
 rels = {"CALL": ["ATM"] + [f"ATM+{k}" for k in range(1, 11)],
         "PUT": ["ATM"] + [f"ATM-{k}" for k in range(1, 11)]}
+jobs = [(d, o, r) for d in days for o, rl in rels.items() for r in rl]
+def run(job):
+    d, opt, rel = job
+    res = None
+    for attempt in range(4):
+        res = post(body(opt, rel, d.isoformat(), (d + dt.timedelta(days=1)).isoformat(), VAR))
+        if ok(res): return job, res
+        if isinstance(res, dict) and isinstance(res.get("data"), dict): return job, res  # empty (holiday)
+        time.sleep(2 + attempt * 3)
+    return job, res
 os.makedirs("data", exist_ok=True)
 out = gzip.open("data/nifty_rolling_1m.csv.gz", "wt", newline="")
 w = csv.writer(out); w.writerow(["ts", "type", "rel", "strike", "spot", "o", "h", "l", "c"])
-n = 0; fails = []
-for f, t in chunks:
-    for opt, rl in rels.items():
-        for rel in rl:
-            d = None
-            for attempt in range(4):
-                d = post(body(opt, rel, f, t, VAR))
-                if ok(d): break
-                time.sleep(2 + attempt * 3)
-            if not ok(d):
-                fails.append((f, opt, rel, str(d)[:150])); print("FAIL", f, opt, rel, str(d)[:150], flush=True); continue
-            s = d["data"]["ce"] if opt == "CALL" else d["data"]["pe"]
-            ts = s.get("timestamp", [])
-            for i in range(len(ts)):
-                w.writerow([ts[i], "CE" if opt == "CALL" else "PE", rel, s["strike"][i], s["spot"][i],
-                            s["open"][i], s["high"][i], s["low"][i], s["close"][i]]); n += 1
-            time.sleep(0.25)
-    print("chunk", f, t, "rows so far", n, flush=True)
+n = 0; fails = []; k = 0
+with ThreadPoolExecutor(4) as ex:
+    for (d, opt, rel), res in ex.map(run, jobs):
+        k += 1
+        if not ok(res):
+            if not (isinstance(res, dict) and isinstance(res.get("data"), dict)):
+                fails.append((d.isoformat(), opt, rel, str(res)[:150]))
+            continue
+        s = res["data"]["ce"] if opt == "CALL" else res["data"]["pe"]
+        ts = s.get("timestamp", [])
+        for i in range(len(ts)):
+            w.writerow([ts[i], "CE" if opt == "CALL" else "PE", rel, s["strike"][i], s["spot"][i],
+                        s["open"][i], s["high"][i], s["low"][i], s["close"][i]]); n += 1
+        if k % 500 == 0: print(k, "/", len(jobs), "rows", n, "fails", len(fails), flush=True)
 out.close()
 json.dump({"rows": n, "fails": fails, "variant": VAR}, open("data/nifty_rolling_fetch_log.json", "w"), indent=1)
 print("done rows", n, "fails", len(fails))
