@@ -2,19 +2,24 @@
 
 Nothing here is a recommendation. Research + personal-trading system only.
 
-## 1. Direction (one time, 9:25 IST)
-- NSE market breadth dekho (NIFTY 500 ke advances vs declines).
-- Advances > Declines  -> LONG day  (sirf buy trades)
-- Declines > Advances  -> SHORT day (sirf sell trades)
-- Barabar / difference < 2%  -> NO TRADE, din band.
+## 1. Direction (9:20 se har 5 min check, 10:00 tak)
+- NIFTY 500 ka advance/decline har 5 min pe dekho: 9:20, 9:25, 9:30 ... 10:00
+- ADR = advances / declines
+- ADR < 0.80  -> SHORT day, direction confirm
+- ADR > 1.25  -> LONG day, direction confirm
+- 0.80 se 1.25 ke beech -> reading "real" nahi, agle 5 min pe phir check
+- 10:00 tak band ke bahar na nikle -> aaj NO TRADE
+- Jis waqt confirm hui, usi waqt sector aur stock chune jaate hain. Us waqt se
+  pehle band hui candles sirf volume history me ginti hain, unpe order nahi banta.
 
-## 2. Sector (9:25 IST)
+
+## 2. Sector (direction confirm hone ke waqt)
 - Saare NSE sectoral indices ka % change (equal-weighted: index ke
   constituents ke % change ka average).
 - LONG day  -> sabse top performer sector
 - SHORT day -> sabse jyada gira hua sector
 
-## 3. Stock selection (9:25 IST)
+## 3. Stock selection (direction confirm hone ke waqt)
 Us sector ke constituents me se:
 - sirf F&O (SECURITIES IN F&O list) stocks
 - LONG day : pChange > 0 aur pChange <= +5.0%

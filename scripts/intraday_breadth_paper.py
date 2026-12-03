@@ -30,7 +30,12 @@ MAX_MOVE_PCT = 5.0
 # paar CLOSE na kar de: SHORT me signal candle ke high ke upar close, LONG me
 # signal candle ke low ke neeche close -> setup invalid, order cancel.
 EMA_LEN = 10
-BREADTH_MIN_EDGE_PCT = 2.0     # advances/declines ka difference isse kam -> no trade
+# Breadth ADR (advances / declines) band. 9:20 se har 5 min check hota hai;
+# reading tabhi "real" maani jaati hai jab ADR band ke bahar ho.
+ADR_SHORT_MAX = 0.80           # ADR isse kam -> SHORT day
+ADR_LONG_MIN = 1.25            # ADR isse zyada -> LONG day
+BREADTH_POLL_START = (9, 20)   # pehla check
+BREADTH_POLL_END = (10, 0)     # iske baad bhi confirm na ho -> aaj NO TRADE
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 DHAN_TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "")
@@ -224,19 +229,21 @@ def market_breadth():
     uq = [q[s] for s in universe if s in q] or list(q.values())
     adv = sum(1 for x in uq if x["pchg"] > 0)
     dec = sum(1 for x in uq if x["pchg"] < 0)
-    tot = max(adv + dec, 1)
-    edge = abs(adv - dec) / tot * 100
-    side = "LONG" if adv > dec else "SHORT"
-    if edge < BREADTH_MIN_EDGE_PCT:
-        side = "NONE"
+    adr = adv / max(dec, 1)
+    if adr < ADR_SHORT_MAX:
+        side = "SHORT"
+    elif adr > ADR_LONG_MIN:
+        side = "LONG"
+    else:
+        side = "NONE"          # band ke andar -> abhi confirm nahi, aage check karo
     spct = {}
     for name, mem in sectors.items():
         vals = [q[s]["pchg"] for s in mem if s in q]
         if len(vals) >= 3:                    # equal-weighted sector move
             spct[name] = round(sum(vals) / len(vals), 2)
-    log(f"breadth adv {adv} / dec {dec} edge {edge:.2f}% side {side} | "
+    log(f"breadth adv {adv} / dec {dec} ADR {adr:.3f} side {side} | "
         f"quotes {len(q)}/{len(want)} | sectors {len(spct)}")
-    return dict(advances=adv, declines=dec, edge_pct=round(edge, 2), side=side,
+    return dict(advances=adv, declines=dec, adr=round(adr, 3), side=side,
                 index="NIFTY 500", quotes=q, sector_pchg=spct)
 
 
@@ -484,8 +491,11 @@ def force_close(tr, px):
 
 
 # ------------------------------------------------------------- 5. engine
-def run_day(trades, bar_feed, today):
-    """bar_feed(symbol) -> list of completed 5-min candles for today + history."""
+def run_day(trades, bar_feed, today, confirmed_at=None):
+    """bar_feed(symbol) -> list of completed 5-min candles for today + history.
+
+    confirmed_at: jis waqt ADR ne direction confirm ki. Usse pehle band hui
+    candles sirf volume history me ginti hain, unpe order nahi banta."""
     seen = {t.symbol: 0 for t in trades}
     while True:
         now = datetime.now(IST)
@@ -511,7 +521,11 @@ def run_day(trades, bar_feed, today):
                 for m in step(tr, c, ema_val):
                     tg(m)
                 if tr.state in ("WATCH", "PENDING"):
-                    for m in resolve_pending(tr, c, min_before, i >= 3):
+                    # signal tabhi jab candle pehle 3 ke baad ki ho AUR
+                    # direction confirm hone ke baad band hui ho
+                    after_confirm = (confirmed_at is None
+                                     or c["t"] + timedelta(minutes=5) >= confirmed_at)
+                    for m in resolve_pending(tr, c, min_before, i >= 3 and after_confirm):
                         tg(m)
         if now.hour > 15 or (now.hour == 15 and now.minute >= 15):
             break
@@ -559,29 +573,46 @@ def main():
         return replay_mode(replay)
 
     today = datetime.now(IST).date()
-    # 9:25 tak wait
+    # pehle check (9:20) tak wait
     while True:
         now = datetime.now(IST)
-        if (now.hour, now.minute) >= (9, 25):
+        if (now.hour, now.minute) >= BREADTH_POLL_START:
             break
         time.sleep(20)
 
-    b = market_breadth()
-    if not b:
-        why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
-               if (DHAN_TOKEN and not DHAN_CLIENT) else
-               "Dhan quote / NSE index list nahi mili")
-        tg(f"⚠️ Breadth data nahi mila ({why}), aaj paper run skip. "
-           f"Log me detail hai.")
-        return
-    if b["side"] == "NONE":
-        tg(f"⚖️ Breadth barabar (adv {b['advances']} / dec {b['declines']}, "
-           f"edge {b['edge_pct']}%) -> aaj NO TRADE.")
-        return
+    # 9:20 se har 5 min ADR check; band ke bahar jaane par hi direction pakki
+    b = None
+    readings = []
+    while True:
+        now = datetime.now(IST)
+        b = market_breadth()
+        if not b:
+            why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
+                   if (DHAN_TOKEN and not DHAN_CLIENT) else
+                   "Dhan quote / NSE index list nahi mili")
+            tg(f"⚠️ Breadth data nahi mila ({why}), aaj paper run skip. "
+               f"Log me detail hai.")
+            return
+        readings.append(f"{now:%H:%M} ADR {b['adr']}")
+        log(f"breadth check {now:%H:%M}: adv {b['advances']} dec {b['declines']} "
+            f"ADR {b['adr']} -> {b['side']}")
+        if b["side"] != "NONE":
+            break
+        if (now.hour, now.minute) >= BREADTH_POLL_END:
+            tg("⚖️ ADR band ({}-{}) ke bahar nahi nikla 10:00 tak -> aaj NO TRADE.\n"
+               .format(ADR_SHORT_MAX, ADR_LONG_MIN) + " | ".join(readings))
+            return
+        # agle 5-min slot tak so jao
+        nxt = (now + timedelta(minutes=5)).replace(second=5, microsecond=0)
+        nxt -= timedelta(minutes=nxt.minute % 5)
+        time.sleep(max((nxt - datetime.now(IST)).total_seconds(), 10))
+
+    confirmed_at = datetime.now(IST)
     sector, spct = pick_sector(b["sector_pchg"], b["side"])
     picks = select_stocks(sector, b["side"], b["quotes"]) if sector else []
     head = (f"\U0001f514 <b>{today} paper plan</b>\n"
-            f"Breadth: adv {b['advances']} / dec {b['declines']} -> <b>{b['side']}</b>\n"
+            f"Breadth {confirmed_at:%H:%M}: adv {b['advances']} / dec {b['declines']} "
+            f"| ADR {b['adr']} -> <b>{b['side']}</b>\n"
             f"Sector: {sector} ({spct:+.2f}% eq-wt)\n"
             f"Stocks: " + (", ".join(f"{p['symbol']} {p['pchg']:+.2f}%" for p in picks) or "koi eligible nahi"))
     tg(head)
@@ -600,7 +631,7 @@ def main():
         return bars
 
     trades = [Trade(p["symbol"], b["side"]) for p in picks]
-    run_day(trades, feed, today)
+    run_day(trades, feed, today, confirmed_at)
     for tr in trades:
         if tr.state == "OPEN":
             bars = feed(tr.symbol)
