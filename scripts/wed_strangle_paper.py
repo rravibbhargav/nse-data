@@ -74,7 +74,7 @@ def enter(s):
     exp = hb.nearest_expiry("NIFTY")
     if not exp or exp == now().date().isoformat():
         tg(f"{TAG}\nAaj Wednesday hai par expiry aaj hi hai/nahi mili — entry skip."); return
-    until(9, 20)
+    if PART != "dry": until(9, 20)
     oc = get_chain(exp)
     if not oc: tg(f"{TAG}\n⚠️ 9:20 par Dhan option chain nahi mili — aaj entry nahi hui."); return
     spot = float(oc["last_price"]); atm = round(spot / 50) * 50
@@ -85,6 +85,9 @@ def enter(s):
             dict(typ="CE", k=hc[0], side="B", entry=hc[1]), dict(typ="PE", k=hp[0], side="B", entry=hp[1])]
     credit = sc[1] + sp[1] - hc[1] - hp[1]
     maxloss = max(hc[0] - sc[0], sp[0] - hp[0]) - credit
+    if PART == "dry":
+        tg(f"{TAG} — TEST (market band, kuch save nahi)\nSELL {sc[0]} CE @{sc[1]} | SELL {sp[0]} PE @{sp[1]}\nBUY {hc[0]} CE @{hc[1]} | BUY {hp[0]} PE @{hp[1]}\nCredit {credit:.1f} pt | Max loss ~₹{maxloss*QTY:,.0f} | Target ₹{TARGET:,.0f}")
+        pos = dict(legs=legs); net, px = mtm(pos, oc); log("dry mtm", net, px); return
     s["open"] = dict(date=now().date().isoformat(), expiry=exp, spot=spot, ref_ce=rc, ref_pe=rp, legs=legs, last_mtm=0)
     save(s)
     tg(f"{TAG} — ENTRY {now():%d-%b %H:%M}\nNifty {spot:.0f} | Expiry {exp}\nRef OTM: CE {atm+50} @{rc} / PE {atm-50} @{rp}\n"
@@ -141,4 +144,5 @@ def main():
 if __name__ == "__main__":
     if not hb.DHAN_TOKEN:
         tg(f"{TAG}: DHAN_ACCESS_TOKEN missing."); sys.exit(0)
-    main()
+    if PART == "dry": enter({"open": None})
+    else: main()

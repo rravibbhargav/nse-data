@@ -31,7 +31,7 @@ jobs:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/wed_strangle_paper.py part1
+        run: python3 scripts/wed_strangle_paper.py ${{ startsWith(github.event.head_commit.message, 'wedstr dry test') && 'dry' || 'part1' }}
       - name: Save state
         if: always()
         run: |
