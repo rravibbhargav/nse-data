@@ -1,8 +1,11 @@
 name: SKT intraday breadth paper
 on:
   schedule:
-    - cron: '25 3 * * 1-5'   # 08:55 IST
-    - cron: '35 3 * * 1-5'   # 09:05 IST (backup if the first run is delayed)
+    # GitHub ek job ko max 6 ghante deta hai. 15:15 IST ke force exit tak
+    # pahunchne ke liye start 09:15 ke baad hona chahiye (engine ka pehla
+    # breadth check 09:20 pe hai, to isse pehle shuru karne ka fayda nahi).
+    - cron: '46 3 * * 1-5'   # 09:16 IST
+    - cron: '51 3 * * 1-5'   # 09:21 IST (backup if the first run is delayed)
   push:
     paths:
       - '.github/kick-intraday'      # Claude ka daily kick: cron late ho to bhi turant chale
@@ -31,7 +34,9 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 420
+    # GitHub ka hard cap 360 min hai; usse pehle khud time out ho jao taaki
+    # `Save paper log` step saaf tareeke se chale.
+    timeout-minutes: 356
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,17 +45,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Skip if started too late
+      # Start window 09:10-09:40 IST. Dono taraf guard hai:
+      #  - 09:40 ke baad: engine ka 09:20 breadth check nikal gaya -> clean exit.
+      #  - 09:10 se pehle: GitHub job ko max 6 ghante deta hai, aur engine 15:15
+      #    tak chalta hai. 08:15 pe shuru hua run 14:15 pe kat jaata hai, isliye
+      #    jaldi shuru hua run bhi clean exit kare -- 09:14 ka push-kick (ya
+      #    09:16/09:21 cron) wala run hi din chalayega.
+      #    Lower bound 09:10 rakha hai (09:15 nahi) taaki 09:14 ka kick khud
+      #    skip na ho jaye. Kick jitna 09:15 ke baad hoga, utna hi din 15:15 ke
+      #    force exit tak pura niklega.
+      # Dono guard replay aur force=true pe lagu nahi hote.
+      - name: Skip if outside the start window
         id: window
         run: |
           H=$(TZ=Asia/Kolkata date +%H%M)
-          if [ -z "${{ inputs.replay_date }}" ] && [ "${{ inputs.force }}" != 'true' ] \
-               && [ "$H" -gt "0940" ]; then
-            echo "Started at $H IST, 9:25 window missed - skipping (clean exit)."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          SKIP=false
+          if [ -n "${{ inputs.replay_date }}" ] || [ "${{ inputs.force }}" = 'true' ]; then
+            echo "Replay / force run - window guard off."
+          elif [ "$((10#$H))" -gt 940 ]; then
+            echo "Started at $H IST, 09:20 breadth window missed - skipping (clean exit)."
+            SKIP=true
+          elif [ "$((10#$H))" -lt 910 ]; then
+            echo "Started at $H IST, 09:10 se pehle - 6-ghante job cap 15:15 tak nahi"
+            echo "pahunchega, isliye skip (clean exit). 09:14 ka kick wala run chalega."
+            SKIP=true
           fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
       - name: Run paper engine
         if: steps.window.outputs.skip != 'true'
         env:
@@ -60,6 +80,8 @@ jobs:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           RISK_RUPEES: '2500'
           MAX_TRADES: '3'
+          # job cap se pehle engine open trades band karke CSV likh deta hai
+          MAX_RUNTIME_MIN: '352'
           CAPITAL: ${{ vars.INTRADAY_CAPITAL || '100000' }}
           REPLAY_DATE: ${{ inputs.replay_date }}
           REPLAY_SYMBOLS: ${{ inputs.replay_symbols }}
