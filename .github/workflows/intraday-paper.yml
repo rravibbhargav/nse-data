@@ -45,17 +45,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Skip if started too late
+      # Start window 09:15-09:40 IST. Dono taraf guard hai:
+      #  - 09:40 ke baad: engine ka 09:20 breadth check nikal gaya -> clean exit.
+      #  - 09:15 se pehle: GitHub job ko max 6 ghante deta hai, aur engine 15:15
+      #    tak chalta hai. 08:15 pe shuru hua run 14:15 pe kat jaata hai, isliye
+      #    jaldi shuru hua run bhi clean exit kare -- 09:18 ka push-kick (ya
+      #    09:16/09:21 cron) wala run hi din chalayega.
+      # Dono guard replay aur force=true pe lagu nahi hote.
+      - name: Skip if outside the start window
         id: window
         run: |
           H=$(TZ=Asia/Kolkata date +%H%M)
-          if [ -z "${{ inputs.replay_date }}" ] && [ "${{ inputs.force }}" != 'true' ] \
-               && [ "$H" -gt "0940" ]; then
-            echo "Started at $H IST, 9:25 window missed - skipping (clean exit)."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          SKIP=false
+          if [ -n "${{ inputs.replay_date }}" ] || [ "${{ inputs.force }}" = 'true' ]; then
+            echo "Replay / force run - window guard off."
+          elif [ "$((10#$H))" -gt 940 ]; then
+            echo "Started at $H IST, 09:20 breadth window missed - skipping (clean exit)."
+            SKIP=true
+          elif [ "$((10#$H))" -lt 915 ]; then
+            echo "Started at $H IST, 09:15 se pehle - 6-ghante job cap 15:15 tak nahi"
+            echo "pahunchega, isliye skip (clean exit). 09:18 ka kick wala run chalega."
+            SKIP=true
           fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
       - name: Run paper engine
         if: steps.window.outputs.skip != 'true'
         env:
