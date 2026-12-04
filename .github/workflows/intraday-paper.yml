@@ -1,8 +1,11 @@
 name: SKT intraday breadth paper
 on:
   schedule:
-    - cron: '25 3 * * 1-5'   # 08:55 IST
-    - cron: '35 3 * * 1-5'   # 09:05 IST (backup if the first run is delayed)
+    # GitHub ek job ko max 6 ghante deta hai. 15:15 IST ke force exit tak
+    # pahunchne ke liye start 09:15 ke baad hona chahiye (engine ka pehla
+    # breadth check 09:20 pe hai, to isse pehle shuru karne ka fayda nahi).
+    - cron: '46 3 * * 1-5'   # 09:16 IST
+    - cron: '51 3 * * 1-5'   # 09:21 IST (backup if the first run is delayed)
   push:
     paths:
       - '.github/kick-intraday'      # Claude ka daily kick: cron late ho to bhi turant chale
@@ -31,7 +34,9 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 420
+    # GitHub ka hard cap 360 min hai; usse pehle khud time out ho jao taaki
+    # `Save paper log` step saaf tareeke se chale.
+    timeout-minutes: 356
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +65,8 @@ jobs:
           DHAN_CLIENT_ID: ${{ secrets.DHAN_CLIENT_ID }}
           RISK_RUPEES: '2500'
           MAX_TRADES: '3'
+          # job cap se pehle engine open trades band karke CSV likh deta hai
+          MAX_RUNTIME_MIN: '352'
           CAPITAL: ${{ vars.INTRADAY_CAPITAL || '100000' }}
           REPLAY_DATE: ${{ inputs.replay_date }}
           REPLAY_SYMBOLS: ${{ inputs.replay_symbols }}

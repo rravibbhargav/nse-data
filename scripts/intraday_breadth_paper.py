@@ -4,6 +4,8 @@ SKT Intraday Breadth-Sector Strategy  --  PAPER / DEMO engine
 See STRATEGY_BREADTH.md for the rules. No real orders are placed here.
 
 Live mode   : runs 09:15 -> 15:20 IST, polls every 60s.
+              CSV har tick pe flush hoti hai, aur SIGTERM / deadline pe
+              bhi -- GitHub ka 6-ghante job cap data nahi kha sakta.
 Replay mode : REPLAY_DATE=YYYY-MM-DD re-runs that day on 5-min history
               (sector/breadth picks must then be given via REPLAY_SYMBOLS).
 
@@ -13,9 +15,11 @@ Env:
                                           CLIENT_ID marketfeed quote ke liye zaroori)
   RISK_RUPEES   default 2500
   MAX_TRADES    default 3
+  MAX_RUNTIME_MIN  default 352 (0 = no deadline). Isse pehle open trades
+                   force-close hoke CSV likh di jaati hai.
   REPLAY_DATE, REPLAY_SYMBOLS, REPLAY_DIR
 """
-import csv, json, math, os, subprocess, sys, time
+import atexit, csv, json, math, os, signal, subprocess, sys, time
 from datetime import datetime, timedelta, timezone, date
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -26,6 +30,9 @@ CAPITAL = float(os.environ.get("CAPITAL", "100000"))      # intraday capital
 LEVERAGE = float(os.environ.get("LEVERAGE", "5"))          # MIS equity leverage
 MAX_POS_VALUE = CAPITAL * LEVERAGE / MAX_TRADES             # per trade cap
 MAX_MOVE_PCT = 5.0
+# GitHub Actions ek job ko max 6 ghante chalne deta hai aur phir kaat deta
+# hai. Us cap se pehle engine khud trades band karke CSV likh de.
+MAX_RUNTIME_MIN = float(os.environ.get("MAX_RUNTIME_MIN", "352"))
 # Order tab tak live rehta hai jab tak koi candle signal candle ke ulte sire ke
 # paar CLOSE na kar de: SHORT me signal candle ke high ke upar close, LONG me
 # signal candle ke low ke neeche close -> setup invalid, order cancel.
@@ -481,21 +488,26 @@ def step(tr, c, ema_val):
     return msgs
 
 
-def force_close(tr, px):
+def force_close(tr, px, reason="1515"):
     if tr.state == "OPEN" and tr.qty_open > 0:
         q = tr.qty_open
         tr.pnl += tr.rupee(px, q)
-        tr.exits.append(("1515", px, q))
+        tr.exits.append((reason, px, q))
         tr.qty_open = 0
     tr.state = "CLOSED"
 
 
 # ------------------------------------------------------------- 5. engine
-def run_day(trades, bar_feed, today, confirmed_at=None):
+def run_day(trades, bar_feed, today, confirmed_at=None,
+            on_tick=None, deadline=None):
     """bar_feed(symbol) -> list of completed 5-min candles for today + history.
 
     confirmed_at: jis waqt ADR ne direction confirm ki. Usse pehle band hui
-    candles sirf volume history me ginti hain, unpe order nahi banta."""
+    candles sirf volume history me ginti hain, unpe order nahi banta.
+
+    on_tick: har poll ke baad call hota hai (CSV flush ke liye).
+    deadline: is waqt ke baad loop ruk jaata hai (job cap se pehle safe exit).
+    Return: "1515" | "cutoff" | "done" -- loop kyun ruka."""
     seen = {t.symbol: 0 for t in trades}
     while True:
         now = datetime.now(IST)
@@ -527,12 +539,16 @@ def run_day(trades, bar_feed, today, confirmed_at=None):
                                      or c["t"] + timedelta(minutes=5) >= confirmed_at)
                     for m in resolve_pending(tr, c, min_before, i >= 3 and after_confirm):
                         tg(m)
+        if on_tick:
+            on_tick()
         if now.hour > 15 or (now.hour == 15 and now.minute >= 15):
-            break
+            return "1515"
         if all(t.state == "CLOSED" for t in trades):
-            break
+            return "done"
+        if deadline and datetime.now(IST) >= deadline:
+            log("runtime deadline", deadline.strftime("%H:%M"), "-> safe exit")
+            return "cutoff"
         time.sleep(60)
-    return trades
 
 
 def summary(trades, tag):
@@ -549,22 +565,58 @@ def summary(trades, tag):
     return "\n".join(lines)
 
 
+CSV_HEAD = ["date", "side", "sector", "symbol", "entry", "sl", "t1",
+            "qty", "exits", "pnl"]
+
+
 def log_csv(trades, day, side, sector):
+    """Aaj ki rows CSV me likho -- idempotent.
+
+    Engine din bhar me kai baar ye call karta hai, isliye same date ki purani
+    rows hata ke fresh likhi jaati hain. Pehle ye sirf EOD pe append hoti thi,
+    to job beech me kat jaane par pura din gum ho jaata tha."""
     os.makedirs(OUT_DIR, exist_ok=True)
     p = os.path.join(OUT_DIR, "paper_trades.csv")
-    new = not os.path.exists(p)
-    with open(p, "a", newline="") as f:
+    keep = []
+    if os.path.exists(p):
+        with open(p, newline="") as f:
+            rows = list(csv.reader(f))
+        keep = [r for r in rows[1:] if r and r[0] != str(day)]
+    fresh = [[day, side, sector, t.symbol,
+              f"{t.entry:.2f}" if t.entry else "",
+              f"{t.sl:.2f}" if t.sl else "",
+              f"{t.t1:.2f}" if t.t1 else "", t.qty,
+              "; ".join(f"{r}@{p_:.2f}x{q}" for r, p_, q in t.exits),
+              round(t.pnl, 2)] for t in trades]
+    tmp = p + ".tmp"
+    with open(tmp, "w", newline="") as f:
         w = csv.writer(f)
-        if new:
-            w.writerow(["date", "side", "sector", "symbol", "entry", "sl", "t1",
-                        "qty", "exits", "pnl"])
-        for t in trades:
-            w.writerow([day, side, sector, t.symbol,
-                        f"{t.entry:.2f}" if t.entry else "",
-                        f"{t.sl:.2f}" if t.sl else "",
-                        f"{t.t1:.2f}" if t.t1 else "", t.qty,
-                        "; ".join(f"{r}@{p_:.2f}x{q}" for r, p_, q in t.exits),
-                        round(t.pnl, 2)])
+        w.writerow(CSV_HEAD)
+        w.writerows(keep)
+        w.writerows(fresh)
+    os.replace(tmp, p)
+
+
+def install_flush(fn):
+    """CSV flush ko atexit + SIGTERM/SIGINT pe baandh do, taaki job cancel ya
+    6-ghante cap pe bhi aaj ka data disk pe aa jaaye (step `Save paper log`
+    always() hai, wo commit kar deta hai)."""
+    done = {"n": 0}
+
+    def flush(*_a):
+        try:
+            fn()
+        except Exception as e:                     # flush kabhi crash na kare
+            log("csv flush fail", e)
+        done["n"] += 1
+
+    atexit.register(flush)
+    for sg in (signal.SIGTERM, signal.SIGINT):
+        try:
+            signal.signal(sg, lambda *_a: (flush(), sys.exit(143)))
+        except (ValueError, OSError):
+            pass
+    return flush
 
 
 def main():
@@ -572,7 +624,8 @@ def main():
     if replay:
         return replay_mode(replay)
 
-    today = datetime.now(IST).date()
+    started = datetime.now(IST)
+    today = started.date()
     # pehle check (9:20) tak wait
     while True:
         now = datetime.now(IST)
@@ -631,12 +684,21 @@ def main():
         return bars
 
     trades = [Trade(p["symbol"], b["side"]) for p in picks]
-    run_day(trades, feed, today, confirmed_at)
+    flush = install_flush(lambda: log_csv(trades, today, b["side"], sector))
+    deadline = (started + timedelta(minutes=MAX_RUNTIME_MIN)
+                if MAX_RUNTIME_MIN > 0 else None)
+    why = run_day(trades, feed, today, confirmed_at,
+                  on_tick=flush, deadline=deadline)
+    tag = "cutoff" if why == "cutoff" else "1515"
     for tr in trades:
         if tr.state == "OPEN":
             bars = feed(tr.symbol)
-            force_close(tr, bars[-1]["c"] if bars else tr.entry)
-            tg(f"⏰ <b>{tr.symbol}</b> 15:15 force exit | trade PnL Rs {tr.pnl:.0f}")
+            force_close(tr, bars[-1]["c"] if bars else tr.entry, reason=tag)
+            when = ("runtime cutoff" if tag == "cutoff" else "15:15")
+            tg(f"⏰ <b>{tr.symbol}</b> {when} force exit | trade PnL Rs {tr.pnl:.0f}")
+    if why == "cutoff":
+        tg("⚠️ Job ka 6-ghante cap aa gaya, open trades cutoff pe band kar diye. "
+           "CSV likhi hui hai.")
     tg(summary(trades, str(today)))
     log_csv(trades, today, b["side"], sector)
 
