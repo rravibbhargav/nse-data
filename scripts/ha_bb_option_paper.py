@@ -637,12 +637,12 @@ def engine():
 
     # ---- square off and report
     for sym, st in state.items():
-        for opt, tr in list(st.get("open", {}).items()):
-            px = last_px.get((sym, opt))
+        for slot, tr in list(st.get("open", {}).items()):
+            px = last_px.get((sym, tr.opt))
             if px and tr.force_close(float(px)):
                 tg(f"\U0001f534 EOD square-off (paper)\n{tr.head()} @ {px}")
             st["trades"].append(tr)
-            st["open"].pop(opt, None)
+            st["open"].pop(slot, None)
             log_trade(tr)
     report(state, DAY)
 
@@ -664,61 +664,63 @@ def st_all_stopped(state):
     return bool(live) and all(st["stopped"] for st in live)
 
 
+def _close_trade(st, sym, slot, tr):
+    st["trades"].append(tr)
+    st["open"].pop(slot, None)
+    log_trade(tr)
+    if tr.outcome == "SL hit" and tr.side == "BUY":
+        st["sl_hits"].add(tr.opt)
+        if {"CE", "PE"} <= st["sl_hits"]:
+            st["stopped"] = True
+            tg(f"\U0001f6d1 <b>{sym} day stop</b>\nCE and PE both hit SL. "
+               f"No new BUY trade today (as per rules).")
+
+
 def handle_bar(st, sym, opt, ser):
-    """Called when a TF_MIN-minute candle has just completed."""
+    """Called when a TF_MIN-minute candle has just completed.
+
+    BUY and SELL are independent: a leg can carry one open BUY (slot = opt)
+    and one open SELL (slot = opt + '_S') at the same time.
+    """
     ha = ser.ha()
     if not ha:
         return
     i = len(ha) - 1
     bar = ha[i]
+    bslot, sslot = opt, opt + "_S"
 
-    # manage an open trade on this leg
-    tr = st["open"].get(opt)
-    if tr is not None:
-        if tr.on_bar(bar):
-            st["trades"].append(tr)
-            st["open"].pop(opt, None)
-            log_trade(tr)
-            if tr.outcome == "SL hit" and tr.side == "BUY":
-                st["sl_hits"].add(opt)
-                if {"CE", "PE"} <= st["sl_hits"]:
-                    st["stopped"] = True
-                    tg(f"\U0001f6d1 <b>{sym} day stop</b>\nCE and PE both hit SL. "
-                       f"No new trade today (as per rules).")
-        return
+    # manage open trades on this leg
+    for slot in (bslot, sslot):
+        tr = st["open"].get(slot)
+        if tr is not None and tr.on_bar(bar):
+            _close_trade(st, sym, slot, tr)
 
     if not ser.is_live():
         return
 
     # ---- BUY setup (day-stop applies only to buying)
-    if not st["stopped"]:
+    if bslot not in st["open"] and not st["stopped"]:
         lower = ser.lower_band(ha, i)
         if lower is not None:
             armed = st["armed"].get(opt)
-            # 1) lower band touched -> arm
-            if bar["hl"] <= lower:
+            if bar["hl"] <= lower:          # lower band touched -> arm
                 st["armed"][opt] = dict(since=i)
                 armed = st["armed"][opt]
-            # 2) first green HA candle after the touch -> entry above its high
-            if armed and bar["green"]:
-                # swing low = HA low of the preceding red candle
+            if armed and bar["green"]:      # first green HA candle -> entry above its high
                 k = i - 1
                 while k >= 0 and ha[k]["green"]:
                     k -= 1
                 if k >= 0:
                     entry = round(bar["hh"] + TICK, 2)
                     sl = round(ha[k]["hl"] - SL_BUFFER, 2)
-                    if entry - sl <= 0:
-                        st["armed"].pop(opt, None)
-                    else:
+                    st["armed"].pop(opt, None)
+                    if entry - sl > 0:
                         tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"], "BUY")
-                        st["open"][opt] = tr
-                        st["armed"].pop(opt, None)
+                        st["open"][bslot] = tr
                         tr.alert_signal()
-                        return
 
-    # ---- SELL setup (Nifty only): mirror image, upper band + first red HA candle
-    if sym in SELL_SYMS:
+    # ---- SELL setup (Nifty only): upper band + first red HA candle
+    if sym in SELL_SYMS and sslot not in st["open"]:
         upper = ser.upper_band(ha, i)
         if upper is None:
             return
@@ -728,7 +730,6 @@ def handle_bar(st, sym, opt, ser):
             st["armed"][skey] = dict(since=i)
             armed = st["armed"][skey]
         if armed and not bar["green"]:
-            # swing high = HA high of the preceding green candle
             k = i - 1
             while k >= 0 and not ha[k]["green"]:
                 k -= 1
@@ -736,13 +737,11 @@ def handle_bar(st, sym, opt, ser):
                 return
             entry = round(bar["hl"] - TICK, 2)
             sl = round(ha[k]["hh"] + SL_BUFFER, 2)
-            if sl - entry <= 0 or entry <= TICK:
-                st["armed"].pop(skey, None)
-                return
-            tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"], "SELL")
-            st["open"][opt] = tr
             st["armed"].pop(skey, None)
-            tr.alert_signal()
+            if sl - entry > 0 and entry > TICK:
+                tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"], "SELL")
+                st["open"][sslot] = tr
+                tr.alert_signal()
 
 
 def write_log(rows):
