@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""SKT HA + Bollinger option-buying PAPER engine (1-min Heikin Ashi).
+"""SKT HA + Bollinger option PAPER engine (3-min Heikin Ashi; BUY on Nifty+Sensex, SELL on Nifty only).
 
 Strategy (user's rules):
   Pre-market: note Nifty / Sensex spot -> nearest strike (Nifty 50, Sensex 100).
-  Watch that strike's CE and PE of the current expiry, 1-min Heikin Ashi chart.
+  Watch that strike's CE and PE of the current expiry, 3-min Heikin Ashi chart.
   Bollinger(20, 2). Premium touches the LOWER band, then the first GREEN HA candle
   forms -> buy above that candle's HIGH.
   SL = swing low (HA low of the preceding RED candle) - 1 point.
   2 lots: lot 1 exits at 1:2. Then lot 2 SL -> cost to cost, lot 2 exits at 1:3.
-  If SL hits in BOTH the CE and the PE on the same day -> no new trade that day.
+  If SL hits in BOTH the CE and the PE on the same day -> no new BUY trade that day.
+
+SELL side (NIFTY only, mirror image): premium touches the UPPER band, then the first
+RED HA candle forms -> sell below that candle's LOW. SL = swing high (HA high of the
+preceding green candle) + 1 point. Both lots exit together at 1:2 (no 1:3 leg).
+Timeframe changed from 1-min to 3-min on 05 Dec 2026 (1-min gave too many trades;
+charges ate the profit).
 
 PAPER ONLY. No orders are placed. Dhan option-chain is polled for spot + premiums
-and 1-min candles are built from those samples.
+and 3-min candles are built from those samples.
 
 Env: DHAN_ACCESS_TOKEN, DHAN_CLIENT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 """
@@ -45,6 +51,9 @@ TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 BB_N, BB_K = 20, 2.0
 RR1, RR2 = 2.0, 3.0
+TF_MIN = 3              # candle timeframe in minutes (was 1)
+SELL_SYMS = {"NIFTY"}   # selling allowed only on Nifty
+SELL_RR = 2.0           # sell target 1:2
 SL_BUFFER = 1.0
 TICK = 0.05
 POLL_GAP = 3.6          # seconds between any two option-chain calls (limit ~1 / 3s)
@@ -125,7 +134,7 @@ def dhan(path, body, retries=3):
 
 # ------------------------------------------------------------------ candles
 class Series:
-    """Builds 1-min OHLC from price samples, then HA + Bollinger."""
+    """Builds TF_MIN-minute OHLC from price samples, then HA + Bollinger."""
 
     def __init__(self, name):
         self.name = name
@@ -134,7 +143,7 @@ class Series:
         self.cur_min = None
 
     def sample(self, px, ts):
-        m = ts.replace(second=0, microsecond=0)
+        m = ts.replace(minute=(ts.minute // TF_MIN) * TF_MIN, second=0, microsecond=0)
         if self.cur_min != m:
             if self.cur:
                 self.bars.append(self.cur)
@@ -181,15 +190,29 @@ class Series:
         var = sum((x - m) ** 2 for x in w) / BB_N
         return m - BB_K * (var ** 0.5)
 
+    def upper_band(self, ha, i):
+        if i + 1 < BB_N:
+            return None
+        w = [x["hc"] for x in ha[i + 1 - BB_N:i + 1]]
+        m = sum(w) / BB_N
+        var = sum((x - m) ** 2 for x in w) / BB_N
+        return m + BB_K * (var ** 0.5)
+
 
 # ------------------------------------------------------------------ trades
 class Trade:
-    def __init__(self, sym, strike, opt, entry, sl, lot):
+    def __init__(self, sym, strike, opt, entry, sl, lot, side="BUY"):
         self.sym, self.strike, self.opt = sym, strike, opt
         self.entry, self.sl, self.lot = entry, sl, lot
-        self.risk = round(entry - sl, 2)
-        self.t1 = round(entry + RR1 * self.risk, 2)
-        self.t2 = round(entry + RR2 * self.risk, 2)
+        self.side = side
+        if side == "BUY":
+            self.risk = round(entry - sl, 2)
+            self.t1 = round(entry + RR1 * self.risk, 2)
+            self.t2 = round(entry + RR2 * self.risk, 2)
+        else:
+            self.risk = round(sl - entry, 2)
+            self.t1 = max(round(entry - SELL_RR * self.risk, 2), TICK)
+            self.t2 = self.t1       # sell: both lots exit at 1:2
         self.lot2_sl = sl
         self.filled = False
         self.lot1_exit = None
@@ -199,16 +222,27 @@ class Trade:
         self.outcome = None
 
     def head(self):
-        return f"<b>{self.sym} {self.strike} {self.opt}</b>"
+        return f"<b>{self.side} {self.sym} {self.strike} {self.opt}</b>"
 
     def alert_signal(self):
-        tg(f"\U0001f4e2 SIGNAL (paper)\n{self.head()}\n"
-           f"Buy above: {self.entry}\nSL: {self.sl}  (risk {self.risk})\n"
-           f"T1 1:2 = {self.t1}\nT2 1:3 = {self.t2}\n"
-           f"Qty: 2 x {self.lot} = {2*self.lot}")
+        if self.side == "BUY":
+            tg(f"\U0001f4e2 SIGNAL (paper)\n{self.head()}\n"
+               f"Buy above: {self.entry}\nSL: {self.sl}  (risk {self.risk})\n"
+               f"T1 1:2 = {self.t1}\nT2 1:3 = {self.t2}\n"
+               f"Qty: 2 x {self.lot} = {2*self.lot}")
+        else:
+            tg(f"\U0001f4e2 SIGNAL (paper)\n{self.head()}\n"
+               f"Sell below: {self.entry}\nSL: {self.sl}  (risk {self.risk})\n"
+               f"Target 1:2 = {self.t1}\n"
+               f"Qty: 2 x {self.lot} = {2*self.lot}")
+
+    def _pnl_pts(self, px):
+        return (px - self.entry) if self.side == "BUY" else (self.entry - px)
 
     def on_bar(self, bar):
         """Returns True when the trade is finished."""
+        if self.side == "SELL":
+            return self._on_bar_sell(bar)
         hi, lo, cl = bar["h"], bar["l"], bar["c"]
         if not self.filled:
             if hi >= self.entry:
@@ -245,6 +279,31 @@ class Trade:
             return True
         return False
 
+    def _on_bar_sell(self, bar):
+        hi, lo = bar["h"], bar["l"]
+        if not self.filled:
+            if lo <= self.entry:
+                self.filled = True
+                self.fill_time = bar["t"].strftime("%H:%M")
+                tg(f"✅ ENTRY filled (paper)\n{self.head()} @ {self.entry}\n"
+                   f"SL {self.sl} | Target {self.t1}")
+            else:
+                return False
+        # stop checked before target inside the same candle (conservative)
+        if hi >= self.sl:
+            self.lot1_exit = self.lot2_exit = self.sl
+            self.outcome = "SL hit"
+            tg(f"❌ SL HIT (paper)\n{self.head()} @ {self.sl}\n"
+               f"Loss: {round((self.entry-self.sl)*self.lot*2,2)}")
+            return True
+        if lo <= self.t1:
+            self.lot1_exit = self.lot2_exit = self.t1
+            self.outcome = "Target 1:2 hit"
+            tg(f"\U0001f3af TARGET 1:2 HIT (paper)\n{self.head()} @ {self.t1}\n"
+               f"Profit: {round((self.entry-self.t1)*self.lot*2,2)}")
+            return True
+        return False
+
     def force_close(self, px):
         if not self.filled:
             return False
@@ -258,14 +317,14 @@ class Trade:
     def gross(self):
         if self.lot1_exit is None:
             return 0.0
-        return round(((self.lot1_exit - self.entry) + (self.lot2_exit - self.entry)) * self.lot, 2)
+        return round((self._pnl_pts(self.lot1_exit) + self._pnl_pts(self.lot2_exit)) * self.lot, 2)
 
     def row(self, day):
         return [day, self.sym, self.strike, self.opt, self.signal_time, self.fill_time or "",
                 self.entry, self.sl, self.risk, self.t1, self.t2,
                 self.lot1_exit if self.lot1_exit is not None else "",
                 self.lot2_exit if self.lot2_exit is not None else "",
-                2 * self.lot, self.gross(), self.outcome or "no fill"]
+                2 * self.lot, self.gross(), self.outcome or "no fill", self.side]
 
 
 # ------------------------------------------------------------------ engine
@@ -311,7 +370,7 @@ def strike_key(oc, strike):
 # can never swallow more than the single trade still open.
 STATE_JSON = os.environ.get("HABB_STATE", "habb_state.json")
 WARM_T = (9, 36)
-WARM_CAP_MIN = 70       # late/manual start: give up warming after this long
+WARM_CAP_MIN = 110      # late/manual start: give up warming after this long
 DAY = None
 MODE = "engine"
 
@@ -341,7 +400,7 @@ def ser_load(name, raw):
 
 
 TRADE_F = ("sym", "strike", "opt", "entry", "sl", "lot", "risk", "t1", "t2", "lot2_sl",
-           "filled", "lot1_exit", "lot2_exit", "signal_time", "fill_time", "outcome")
+           "filled", "lot1_exit", "lot2_exit", "signal_time", "fill_time", "outcome", "side")
 
 
 def trade_dump(tr):
@@ -349,9 +408,10 @@ def trade_dump(tr):
 
 
 def trade_load(d):
-    tr = Trade(d["sym"], d["strike"], d["opt"], d["entry"], d["sl"], d["lot"])
+    tr = Trade(d["sym"], d["strike"], d["opt"], d["entry"], d["sl"], d["lot"],
+               d.get("side", "BUY"))
     for k in TRADE_F:
-        setattr(tr, k, d[k])
+        setattr(tr, k, d.get(k, "BUY") if k == "side" else d[k])
     return tr
 
 
@@ -488,8 +548,11 @@ def capture():
     if mins_now() > hm(SPOT_T) + 3:
         late = f"\n⚠️ Late start — spot taken at {now():%H:%M}, not pre-market."
     tg("\U0001f514 <b>HA + Bollinger paper test</b>\n" + "\n".join(lines) + late +
-       f"\n\n1-min Heikin Ashi, BB({BB_N},{int(BB_K)})\nLower band touch → first green HA candle → buy above its high"
+       f"\n\n{TF_MIN}-min Heikin Ashi, BB({BB_N},{int(BB_K)})  (Bollinger ~{BB_N*TF_MIN} min baad ready)"
+       f"\n<b>BUY</b>: lower band touch → first green HA candle → buy above its high"
        f"\nSL = swing low − {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost"
+       f"\n<b>SELL (sirf Nifty)</b>: upper band touch → first red HA candle → sell below its low"
+       f"\nSL = swing high + {int(SL_BUFFER)} | Target 1:2"
        "\n\n<i>Paper only. No orders placed.</i>")
 
     wait_until(OPEN_T)
@@ -602,7 +665,7 @@ def st_all_stopped(state):
 
 
 def handle_bar(st, sym, opt, ser):
-    """Called when a 1-min candle has just completed."""
+    """Called when a TF_MIN-minute candle has just completed."""
     ha = ser.ha()
     if not ha:
         return
@@ -616,7 +679,7 @@ def handle_bar(st, sym, opt, ser):
             st["trades"].append(tr)
             st["open"].pop(opt, None)
             log_trade(tr)
-            if tr.outcome == "SL hit":
+            if tr.outcome == "SL hit" and tr.side == "BUY":
                 st["sl_hits"].add(opt)
                 if {"CE", "PE"} <= st["sl_hits"]:
                     st["stopped"] = True
@@ -624,39 +687,62 @@ def handle_bar(st, sym, opt, ser):
                        f"No new trade today (as per rules).")
         return
 
-    if st["stopped"] or not ser.is_live():
+    if not ser.is_live():
         return
 
-    lower = ser.lower_band(ha, i)
-    if lower is None:
-        return
+    # ---- BUY setup (day-stop applies only to buying)
+    if not st["stopped"]:
+        lower = ser.lower_band(ha, i)
+        if lower is not None:
+            armed = st["armed"].get(opt)
+            # 1) lower band touched -> arm
+            if bar["hl"] <= lower:
+                st["armed"][opt] = dict(since=i)
+                armed = st["armed"][opt]
+            # 2) first green HA candle after the touch -> entry above its high
+            if armed and bar["green"]:
+                # swing low = HA low of the preceding red candle
+                k = i - 1
+                while k >= 0 and ha[k]["green"]:
+                    k -= 1
+                if k >= 0:
+                    entry = round(bar["hh"] + TICK, 2)
+                    sl = round(ha[k]["hl"] - SL_BUFFER, 2)
+                    if entry - sl <= 0:
+                        st["armed"].pop(opt, None)
+                    else:
+                        tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"], "BUY")
+                        st["open"][opt] = tr
+                        st["armed"].pop(opt, None)
+                        tr.alert_signal()
+                        return
 
-    armed = st["armed"].get(opt)
-    # 1) lower band touched -> arm
-    if bar["hl"] <= lower:
-        st["armed"][opt] = dict(since=i)
-        armed = st["armed"][opt]
-    if not armed:
-        return
-
-    # 2) first green HA candle after the touch -> entry above its high
-    if not bar["green"]:
-        return
-    # swing low = HA low of the preceding red candle
-    k = i - 1
-    while k >= 0 and ha[k]["green"]:
-        k -= 1
-    if k < 0:
-        return
-    entry = round(bar["hh"] + TICK, 2)
-    sl = round(ha[k]["hl"] - SL_BUFFER, 2)
-    if entry - sl <= 0:
-        st["armed"].pop(opt, None)
-        return
-    tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"])
-    st["open"][opt] = tr
-    st["armed"].pop(opt, None)
-    tr.alert_signal()
+    # ---- SELL setup (Nifty only): mirror image, upper band + first red HA candle
+    if sym in SELL_SYMS:
+        upper = ser.upper_band(ha, i)
+        if upper is None:
+            return
+        skey = opt + "_S"
+        armed = st["armed"].get(skey)
+        if bar["hh"] >= upper:
+            st["armed"][skey] = dict(since=i)
+            armed = st["armed"][skey]
+        if armed and not bar["green"]:
+            # swing high = HA high of the preceding green candle
+            k = i - 1
+            while k >= 0 and not ha[k]["green"]:
+                k -= 1
+            if k < 0:
+                return
+            entry = round(bar["hl"] - TICK, 2)
+            sl = round(ha[k]["hh"] + SL_BUFFER, 2)
+            if sl - entry <= 0 or entry <= TICK:
+                st["armed"].pop(skey, None)
+                return
+            tr = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"], "SELL")
+            st["open"][opt] = tr
+            st["armed"].pop(skey, None)
+            tr.alert_signal()
 
 
 def write_log(rows):
@@ -664,12 +750,22 @@ def write_log(rows):
         return
     os.makedirs("data", exist_ok=True)
     new = not os.path.exists(LOG_CSV)
+    if not new:
+        # one-time migration: older rows (all BUY, 1-min era) get a side column
+        with open(LOG_CSV, newline="") as f:
+            old = list(csv.reader(f))
+        if old and "side" not in old[0]:
+            old[0].append("side")
+            for r in old[1:]:
+                r.append("BUY")
+            with open(LOG_CSV, "w", newline="") as f:
+                csv.writer(f).writerows(old)
     with open(LOG_CSV, "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["date", "symbol", "strike", "opt", "signal_time", "fill_time",
                         "entry", "sl", "risk", "t1", "t2", "lot1_exit", "lot2_exit",
-                        "qty", "gross_pnl", "outcome"])
+                        "qty", "gross_pnl", "outcome", "side"])
         w.writerows(rows)
     log("wrote", len(rows), "rows to", LOG_CSV)
 
@@ -684,7 +780,7 @@ def report(state, day):
     lines = [f"\U0001f4ca <b>HA-BB paper {day}</b>",
              f"Trades: {len(filled)}   Gross: <b>{tot:,.0f}</b>", ""]
     for t in filled:
-        lines.append(f"{t.sym} {t.strike} {t.opt} @ {t.entry} → {t.gross():,.0f}  ({t.outcome})")
+        lines.append(f"{t.side} {t.sym} {t.strike} {t.opt} @ {t.entry} → {t.gross():,.0f}  ({t.outcome})")
     lines.append("\n<i>Gross, before charges. Paper only.</i>")
     tg("\n".join(lines))
 
