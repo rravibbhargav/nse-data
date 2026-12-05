@@ -1,0 +1,37 @@
+name: Nifty fetch specific days
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Comma separated dates, e.g. 2026-12-03,2026-12-04'
+        default: '2026-12-03,2026-12-04'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DAYS: ${{ github.event.inputs.days }}
+        run: python3 scripts/nifty_fetch_days.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/nifty_rolling_1m_extra.csv || true
+          git commit -m "Nifty extra-day rolling data" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
