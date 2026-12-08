@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-04",
- "date_disp": "04-12-2026",
+ "date_iso": "2026-12-07",
+ "date_disp": "07-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-05T16:15:00.058079+05:30",
- "mode": "push",
+ "generated_at": "2026-12-08T08:06:57.444737+05:30",
+ "mode": "schedule",
  "breadth": {
-  "total": 2787,
-  "adv": 1190,
-  "dec": 1559,
-  "unch": 38,
-  "avg_move": -0.11,
-  "pct_red": 55.9,
-  "ad_ratio": 0.76,
-  "turnover_lakh_cr": 1.14
+  "total": 2803,
+  "adv": 1423,
+  "dec": 1344,
+  "unch": 36,
+  "avg_move": 0.37,
+  "pct_red": 47.9,
+  "ad_ratio": 1.06,
+  "turnover_lakh_cr": 1.05
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 88,
-  "lows_count": 86,
+  "highs_count": 124,
+  "lows_count": 71,
   "top_highs": [
    {
-    "symbol": "MAXENGS",
-    "pChange": 12.83
+    "symbol": "DOLLEX",
+    "pChange": 19.99
    },
    {
-    "symbol": "SYNCOMF",
-    "pChange": 11.88
+    "symbol": "REGAAL",
+    "pChange": 11.26
    },
    {
-    "symbol": "SUNREST",
-    "pChange": 10.0
+    "symbol": "RACLGEAR",
+    "pChange": 10.96
    },
    {
-    "symbol": "PARAS",
-    "pChange": 7.1
+    "symbol": "DELTACORP",
+    "pChange": 10.9
    },
    {
-    "symbol": "TCPLPACK",
-    "pChange": 6.69
+    "symbol": "KAPSTON",
+    "pChange": 10.07
    }
   ],
   "top_lows": [
    {
     "symbol": "RBMINFRA",
-    "pChange": -19.99
-   },
-   {
-    "symbol": "ONIDA",
     "pChange": -9.98
    },
    {
-    "symbol": "HIMALAYAN",
-    "pChange": -7.25
+    "symbol": "DCCL",
+    "pChange": -9.26
+   },
+   {
+    "symbol": "DHARAN",
+    "pChange": -8.33
    },
    {
     "symbol": "INTENTECH",
-    "pChange": -6.78
+    "pChange": -7.8
    },
    {
-    "symbol": "PRITI",
-    "pChange": -6.55
+    "symbol": "SEPC",
+    "pChange": -6.52
    }
   ],
-  "effective_for": "04-Dec-2026",
+  "effective_for": "07-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-03",
-   "highs_count": 94,
-   "lows_count": 72
+   "date_iso": "2026-12-04",
+   "highs_count": 89,
+   "lows_count": 87
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 179,
-  "cross_count": 144,
+  "count": 159,
+  "cross_count": 138,
   "items": [
    {
-    "symbol": "CORONA",
-    "value_cr": 256.21,
-    "client": "HDFC MUTUAL FUND",
-    "side": "BUY",
-    "qty": 1155926,
-    "price": 2216.5,
-    "cross": false
-   },
-   {
-    "symbol": "CORONA",
-    "value_cr": 256.21,
-    "client": "SEPIA INVESTMENTS LIMITED",
-    "side": "SELL",
-    "qty": 1155926,
-    "price": 2216.5,
-    "cross": false
-   },
-   {
-    "symbol": "STYLEBAAZA",
-    "value_cr": 29.96,
-    "client": "AMRITVANI EXIM PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 535000,
-    "price": 560.0,
-    "cross": false
-   },
-   {
     "symbol": "IVALUE",
-    "value_cr": 16.26,
-    "client": "PERSISTENCE CAPITAL FUND I",
-    "side": "BUY",
-    "qty": 655000,
-    "price": 248.31,
-    "cross": false
-   },
-   {
-    "symbol": "IVALUE",
-    "value_cr": 12.31,
-    "client": "UNIFI CAPITAL PRIVATE LIMITED",
+    "value_cr": 8.26,
+    "client": "UNIFI BCAD FUND",
     "side": "SELL",
-    "qty": 500000,
-    "price": 246.26,
+    "qty": 322000,
+    "price": 256.55,
     "cross": false
    },
    {
-    "symbol": "DCXINDIA",
-    "value_cr": 10.65,
-    "client": "AJAY & BRINDA UPADHYAYA PRIVATE TRUST",
+    "symbol": "ENNATURE",
+    "value_cr": 4.9,
+    "client": "ZAKI ABBAS NASSER",
     "side": "BUY",
-    "qty": 700000,
-    "price": 152.16,
-    "cross": false
-   },
-   {
-    "symbol": "WALCHANNAG",
-    "value_cr": 9.4,
-    "client": "KIRAN ANIL SHAH",
-    "side": "BUY",
-    "qty": 523370,
-    "price": 179.52,
-    "cross": false
-   },
-   {
-    "symbol": "WALCHANNAG",
-    "value_cr": 9.35,
-    "client": "ANIL LAXMICHAND SHAH",
-    "side": "SELL",
-    "qty": 523370,
-    "price": 178.7,
-    "cross": false
-   },
-   {
-    "symbol": "NECCLTD",
-    "value_cr": 7.42,
-    "client": "N E C C AUTOMOBILES PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 2600000,
-    "price": 28.53,
+    "qty": 235000,
+    "price": 208.7,
     "cross": false
    },
    {
     "symbol": "ONIDA",
-    "value_cr": 6.88,
+    "value_cr": 4.89,
     "client": "SSPL SECURITIES PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 3100000,
-    "price": 22.19,
+    "qty": 2400000,
+    "price": 20.38,
     "cross": false
    },
    {
-    "symbol": "AIRPRO",
-    "value_cr": 5.0,
-    "client": "NAVRATANMAL JEETMAL GANNA",
-    "side": "BUY",
-    "qty": 500400,
-    "price": 99.9,
+    "symbol": "WATRANA",
+    "value_cr": 4.18,
+    "client": "ASSATRA CAPITAL VENTURES PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 165600,
+    "price": 252.35,
     "cross": false
    },
    {
-    "symbol": "MCCHRLS-B",
-    "value_cr": 4.95,
-    "client": "INDIANIVESH CAPITALS LIMITED",
+    "symbol": "GLOBAL",
+    "value_cr": 3.74,
+    "client": "PANKAJ PRASOON AND (HUF)",
     "side": "BUY",
-    "qty": 84000,
-    "price": 589.19,
+    "qty": 270000,
+    "price": 138.65,
+    "cross": false
+   },
+   {
+    "symbol": "ENNATURE",
+    "value_cr": 3.34,
+    "client": "360 ONE SPECIAL OPPORTUNITIES FUND - SERIES 12",
+    "side": "SELL",
+    "qty": 160290,
+    "price": 208.07,
+    "cross": false
+   },
+   {
+    "symbol": "TAC",
+    "value_cr": 2.72,
+    "client": "CHARANJIT SINGH",
+    "side": "SELL",
+    "qty": 110400,
+    "price": 246.28,
+    "cross": false
+   },
+   {
+    "symbol": "WATRANA",
+    "value_cr": 2.54,
+    "client": "SANJEEVKUMAR TAPARIA",
+    "side": "BUY",
+    "qty": 100800,
+    "price": 252.35,
+    "cross": false
+   },
+   {
+    "symbol": "WATRANA",
+    "value_cr": 2.54,
+    "client": "ASHUTOSH TAPARIA",
+    "side": "BUY",
+    "qty": 100800,
+    "price": 252.35,
+    "cross": false
+   },
+   {
+    "symbol": "NECCLTD",
+    "value_cr": 1.67,
+    "client": "RATHOD MANOJ CHHAGANLAL HUF",
+    "side": "BUY",
+    "qty": 586205,
+    "price": 28.55,
+    "cross": false
+   },
+   {
+    "symbol": "DOLLEX",
+    "value_cr": 0.94,
+    "client": "PIYUSH SECURITIES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 200000,
+    "price": 47.06,
+    "cross": false
+   },
+   {
+    "symbol": "COREIN",
+    "value_cr": 0.8,
+    "client": "PJS SECURITIES LLP",
+    "side": "SELL",
+    "qty": 52800,
+    "price": 152.0,
     "cross": false
    }
   ]
@@ -189,77 +189,50 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 2,
+  "count": 0,
   "cross_count": 0,
-  "items": [
-   {
-    "symbol": "CORONA",
-    "value_cr": 256.21,
-    "client": "HDFC MUTUAL FUND",
-    "side": "BUY",
-    "qty": 1155926,
-    "price": 2216.5,
-    "cross": false
-   },
-   {
-    "symbol": "CORONA",
-    "value_cr": 256.21,
-    "client": "SEPIA INVESTMENTS LIMITED",
-    "side": "SELL",
-    "qty": 1155926,
-    "price": 2216.5,
-    "cross": false
-   }
-  ]
+  "items": []
  },
  "price_band": {
   "ok": true,
-  "count": 0,
+  "count": 6,
   "first_run": false,
-  "changed": []
+  "changed": [
+   {
+    "symbol": "SALASAR",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "SOMATEX",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "C2C",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "DCCL",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "DIGIKORE",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "ENSER",
+    "old": "20",
+    "new": "10"
+   }
+  ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "25 Nov\u201303 Dec",
-  "matches": [
-   {
-    "date": "2026-12-04",
-    "cat": "a",
-    "symbol": "UTLSOLAR",
-    "band": 5.0,
-    "prev_close": 310.9,
-    "open": 310.5,
-    "high": 326.4,
-    "low": 308.4,
-    "close": 326.4,
-    "uc": 326.4,
-    "dist_pct": 0.0,
-    "deliv_pct": 61.55,
-    "qty": 1272213,
-    "turnover_lacs": 4127.16,
-    "lc_days": "02 Dec (lock)",
-    "lc_count": 1,
-    "window": "25 Nov\u201303 Dec"
-   },
-   {
-    "date": "2026-12-04",
-    "cat": "b",
-    "symbol": "DIACABS",
-    "band": 5.0,
-    "prev_close": 364.0,
-    "open": 370.0,
-    "high": 382.2,
-    "low": 366.3,
-    "close": 381.95,
-    "uc": 382.2,
-    "dist_pct": 0.07,
-    "deliv_pct": 48.35,
-    "qty": 4026143,
-    "turnover_lacs": 15228.96,
-    "lc_days": "25 Nov",
-    "lc_count": 1,
-    "window": "25 Nov\u201303 Dec"
-   }
-  ]
+  "window": "26 Nov\u201304 Dec",
+  "matches": []
  }
 }
