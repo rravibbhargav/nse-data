@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-07",
- "date_disp": "07-12-2026",
+ "date_iso": "2026-12-08",
+ "date_disp": "08-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-08T08:06:57.444737+05:30",
+ "generated_at": "2026-12-09T05:17:41.106159+05:30",
  "mode": "schedule",
  "breadth": {
-  "total": 2803,
-  "adv": 1423,
-  "dec": 1344,
-  "unch": 36,
-  "avg_move": 0.37,
-  "pct_red": 47.9,
-  "ad_ratio": 1.06,
-  "turnover_lakh_cr": 1.05
+  "total": 2800,
+  "adv": 1447,
+  "dec": 1305,
+  "unch": 48,
+  "avg_move": 0.2,
+  "pct_red": 46.6,
+  "ad_ratio": 1.11,
+  "turnover_lakh_cr": 1.42
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 124,
-  "lows_count": 71,
+  "highs_count": 117,
+  "lows_count": 73,
   "top_highs": [
    {
-    "symbol": "DOLLEX",
-    "pChange": 19.99
+    "symbol": "SGLRES",
+    "pChange": 19.74
    },
    {
-    "symbol": "REGAAL",
-    "pChange": 11.26
+    "symbol": "MANCREDIT",
+    "pChange": 15.2
    },
    {
-    "symbol": "RACLGEAR",
-    "pChange": 10.96
+    "symbol": "TPLPLASTEH",
+    "pChange": 10.94
    },
    {
-    "symbol": "DELTACORP",
-    "pChange": 10.9
+    "symbol": "ROSSTECH",
+    "pChange": 8.85
    },
    {
-    "symbol": "KAPSTON",
-    "pChange": 10.07
+    "symbol": "MLKFOOD",
+    "pChange": 6.52
    }
   ],
   "top_lows": [
    {
-    "symbol": "RBMINFRA",
-    "pChange": -9.98
+    "symbol": "TECILCHEM",
+    "pChange": -12.42
    },
    {
-    "symbol": "DCCL",
-    "pChange": -9.26
-   },
-   {
-    "symbol": "DHARAN",
-    "pChange": -8.33
+    "symbol": "ENSER",
+    "pChange": -7.98
    },
    {
     "symbol": "INTENTECH",
-    "pChange": -7.8
+    "pChange": -6.38
    },
    {
-    "symbol": "SEPC",
-    "pChange": -6.52
+    "symbol": "SHUBHSHREE",
+    "pChange": -5.02
+   },
+   {
+    "symbol": "VERANDA",
+    "pChange": -4.99
    }
   ],
-  "effective_for": "07-Dec-2026",
+  "effective_for": "08-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-04",
-   "highs_count": 89,
-   "lows_count": 87
+   "date_iso": "2026-12-07",
+   "highs_count": 124,
+   "lows_count": 73
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 159,
-  "cross_count": 138,
+  "count": 161,
+  "cross_count": 118,
   "items": [
    {
+    "symbol": "ADANIPOWER",
+    "value_cr": 8042.61,
+    "client": "GOLDMAN SACHS TRUST II GOLDMAN SACHS GQG PARTNERS INTL OPPOR",
+    "side": "SELL",
+    "qty": 444048884,
+    "price": 181.12,
+    "cross": false
+   },
+   {
+    "symbol": "ADANIPOWER",
+    "value_cr": 2110.76,
+    "client": "GQG PARTNERS EMERGING MARKETS EQUITY FUND",
+    "side": "SELL",
+    "qty": 116539501,
+    "price": 181.12,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 150.15,
+    "client": "HDFC MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1675818,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 87.62,
+    "client": "VISHNUKANTH CHATURBHUJ BHUTADA",
+    "side": "SELL",
+    "qty": 977909,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 87.62,
+    "client": "DHARMAVATI  BHUTADA",
+    "side": "SELL",
+    "qty": 977909,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "MKJEWELS",
+    "value_cr": 10.0,
+    "client": "A.T. TRADE OVERSEAS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 626219,
+    "price": 159.69,
+    "cross": false
+   },
+   {
     "symbol": "IVALUE",
-    "value_cr": 8.26,
-    "client": "UNIFI BCAD FUND",
+    "value_cr": 7.67,
+    "client": "UNIFI CAPITAL PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 322000,
-    "price": 256.55,
+    "qty": 300000,
+    "price": 255.62,
     "cross": false
    },
    {
-    "symbol": "ENNATURE",
-    "value_cr": 4.9,
-    "client": "ZAKI ABBAS NASSER",
+    "symbol": "AJPACK",
+    "value_cr": 4.99,
+    "client": "KEYA VIMAL SALOT",
     "side": "BUY",
-    "qty": 235000,
-    "price": 208.7,
+    "qty": 249600,
+    "price": 200.0,
     "cross": false
    },
    {
-    "symbol": "ONIDA",
-    "value_cr": 4.89,
-    "client": "SSPL SECURITIES PRIVATE LIMITED",
+    "symbol": "MKJEWELS",
+    "value_cr": 4.92,
+    "client": "TIGER STRATEGIES FUND -I",
     "side": "SELL",
-    "qty": 2400000,
-    "price": 20.38,
-    "cross": false
-   },
-   {
-    "symbol": "WATRANA",
-    "value_cr": 4.18,
-    "client": "ASSATRA CAPITAL VENTURES PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 165600,
-    "price": 252.35,
-    "cross": false
-   },
-   {
-    "symbol": "GLOBAL",
-    "value_cr": 3.74,
-    "client": "PANKAJ PRASOON AND (HUF)",
-    "side": "BUY",
-    "qty": 270000,
-    "price": 138.65,
-    "cross": false
-   },
-   {
-    "symbol": "ENNATURE",
-    "value_cr": 3.34,
-    "client": "360 ONE SPECIAL OPPORTUNITIES FUND - SERIES 12",
-    "side": "SELL",
-    "qty": 160290,
-    "price": 208.07,
+    "qty": 308672,
+    "price": 159.52,
     "cross": false
    },
    {
     "symbol": "TAC",
-    "value_cr": 2.72,
-    "client": "CHARANJIT SINGH",
+    "value_cr": 4.82,
+    "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+    "side": "BUY",
+    "qty": 205600,
+    "price": 234.45,
+    "cross": false
+   },
+   {
+    "symbol": "MATANGI",
+    "value_cr": 4.73,
+    "client": "ANUBHAV  PODDAR",
+    "side": "BUY",
+    "qty": 275000,
+    "price": 172.0,
+    "cross": false
+   },
+   {
+    "symbol": "ONIDA",
+    "value_cr": 4.25,
+    "client": "SSPL SECURITIES PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 110400,
-    "price": 246.28,
-    "cross": false
-   },
-   {
-    "symbol": "WATRANA",
-    "value_cr": 2.54,
-    "client": "SANJEEVKUMAR TAPARIA",
-    "side": "BUY",
-    "qty": 100800,
-    "price": 252.35,
-    "cross": false
-   },
-   {
-    "symbol": "WATRANA",
-    "value_cr": 2.54,
-    "client": "ASHUTOSH TAPARIA",
-    "side": "BUY",
-    "qty": 100800,
-    "price": 252.35,
-    "cross": false
-   },
-   {
-    "symbol": "NECCLTD",
-    "value_cr": 1.67,
-    "client": "RATHOD MANOJ CHHAGANLAL HUF",
-    "side": "BUY",
-    "qty": 586205,
-    "price": 28.55,
-    "cross": false
-   },
-   {
-    "symbol": "DOLLEX",
-    "value_cr": 0.94,
-    "client": "PIYUSH SECURITIES PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 200000,
-    "price": 47.06,
-    "cross": false
-   },
-   {
-    "symbol": "COREIN",
-    "value_cr": 0.8,
-    "client": "PJS SECURITIES LLP",
-    "side": "SELL",
-    "qty": 52800,
-    "price": 152.0,
+    "qty": 2000000,
+    "price": 21.27,
     "cross": false
    }
   ]
@@ -189,50 +189,119 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 0,
+  "count": 7,
   "cross_count": 0,
-  "items": []
+  "items": [
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 150.15,
+    "client": "HDFC MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1675818,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 87.62,
+    "client": "DHARMAVATI  BHUTADA",
+    "side": "SELL",
+    "qty": 977909,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 87.62,
+    "client": "VISHNUKANTH CHATURBHUJ BHUTADA",
+    "side": "SELL",
+    "qty": 977909,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 68.9,
+    "client": "SBI LIFE INSURANCE COMPANY LIMITED",
+    "side": "BUY",
+    "qty": 768955,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 43.81,
+    "client": "DEEPAK KUMAR INNANI",
+    "side": "SELL",
+    "qty": 488955,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 39.42,
+    "client": "ABU DHABI INVESTMENT AUTHORITY",
+    "side": "BUY",
+    "qty": 440000,
+    "price": 896.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHILPAMED",
+    "value_cr": 39.42,
+    "client": "RAMAKANT INNANI",
+    "side": "SELL",
+    "qty": 440000,
+    "price": 896.0,
+    "cross": false
+   }
+  ]
  },
  "price_band": {
   "ok": true,
-  "count": 6,
+  "count": 7,
   "first_run": false,
   "changed": [
    {
-    "symbol": "SALASAR",
-    "old": "20",
-    "new": "5"
+    "symbol": "RELINFRA",
+    "old": "5",
+    "new": "2"
    },
    {
-    "symbol": "SOMATEX",
+    "symbol": "VIVIMEDLAB",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "RCDL",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "C2C",
+    "symbol": "KAPSTON",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "DCCL",
+    "symbol": "PHANTOMFX",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "DIGIKORE",
+    "symbol": "PSRAJ",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "ENSER",
-    "old": "20",
-    "new": "10"
+    "symbol": "BONLON-RE",
+    "old": "40",
+    "new": "20"
    }
   ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "26 Nov\u201304 Dec",
+  "window": "27 Nov\u201307 Dec",
   "matches": []
  }
 }
