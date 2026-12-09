@@ -568,22 +568,15 @@ def summary(trades, tag):
 CSV_HEAD = ["date", "side", "sector", "symbol", "entry", "sl", "t1",
             "qty", "exits", "pnl"]
 
-# side -> file. SHORT (selling) ka data alag file me rakha jaata hai.
-CSV_FILES = {"LONG": "paper_trades.csv", "SHORT": "paper_trades_short.csv"}
-
 
 def log_csv(trades, day, side, sector):
     """Aaj ki rows CSV me likho -- idempotent.
 
     Engine din bhar me kai baar ye call karta hai, isliye same date ki purani
     rows hata ke fresh likhi jaati hain. Pehle ye sirf EOD pe append hoti thi,
-    to job beech me kat jaane par pura din gum ho jaata tha.
-
-    LONG aur SHORT alag files me jaate hain: LONG -> paper_trades.csv,
-    SHORT (selling) -> paper_trades_short.csv. Ek din ka plan ek hi side ka
-    hota hai, isliye ek date sirf ek file me hoti hai."""
+    to job beech me kat jaane par pura din gum ho jaata tha."""
     os.makedirs(OUT_DIR, exist_ok=True)
-    p = os.path.join(OUT_DIR, CSV_FILES.get(str(side).upper(), CSV_FILES["LONG"]))
+    p = os.path.join(OUT_DIR, "paper_trades.csv")
     keep = []
     if os.path.exists(p):
         with open(p, newline="") as f:
