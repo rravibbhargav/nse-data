@@ -1,9 +1,9 @@
 {
- "date_iso": "2026-12-08",
- "date_disp": "08 Dec 2026",
- "generated_at": "2026-12-08T10:02:23+05:30",
+ "date_iso": "2026-12-09",
+ "date_disp": "09 Dec 2026",
+ "generated_at": "2026-12-09T09:28:47+05:30",
  "scanned": 497,
- "index_ret_1m": 4.64,
+ "index_ret_1m": 3.78,
  "params": {
   "MIN_PRICE": 50,
   "MIN_TURNOVER_CR": 10,
