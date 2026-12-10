@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-09",
- "date_disp": "09-12-2026",
+ "date_iso": "2026-12-10",
+ "date_disp": "10-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-10T09:12:25.172208+05:30",
- "mode": "schedule",
+ "generated_at": "2026-12-11T03:16:30.631306+05:30",
+ "mode": "push",
  "breadth": {
-  "total": 2797,
-  "adv": 1190,
-  "dec": 1564,
-  "unch": 43,
-  "avg_move": 0.04,
-  "pct_red": 55.9,
-  "ad_ratio": 0.76,
-  "turnover_lakh_cr": 1.25
+  "total": 2788,
+  "adv": 870,
+  "dec": 1878,
+  "unch": 40,
+  "avg_move": -0.43,
+  "pct_red": 67.4,
+  "ad_ratio": 0.46,
+  "turnover_lakh_cr": 1.13
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 107,
-  "lows_count": 83,
+  "highs_count": 88,
+  "lows_count": 81,
   "top_highs": [
    {
-    "symbol": "NELCAST",
-    "pChange": 14.12
+    "symbol": "CHEMPLASTS",
+    "pChange": 13.01
    },
    {
     "symbol": "SGLRES",
-    "pChange": 13.98
+    "pChange": 9.75
    },
    {
-    "symbol": "63MOONS",
-    "pChange": 13.1
+    "symbol": "HINDOILEXP",
+    "pChange": 7.45
    },
    {
     "symbol": "TRIGYN",
-    "pChange": 12.67
+    "pChange": 6.14
    },
    {
-    "symbol": "ENNATURE",
-    "pChange": 11.31
+    "symbol": "AARTIPHARM",
+    "pChange": 6.08
    }
   ],
   "top_lows": [
    {
+    "symbol": "SEPC",
+    "pChange": -10.33
+   },
+   {
     "symbol": "DHARAN",
-    "pChange": -9.09
+    "pChange": -10.0
    },
    {
-    "symbol": "JAYBEE",
-    "pChange": -8.1
+    "symbol": "PAVNAIND",
+    "pChange": -9.83
    },
    {
-    "symbol": "BRAHMINFRA",
-    "pChange": -7.39
+    "symbol": "SWARA",
+    "pChange": -6.95
    },
    {
-    "symbol": "SARTELE",
-    "pChange": -7.15
-   },
-   {
-    "symbol": "VDEAL",
-    "pChange": -6.52
+    "symbol": "SHREYANIND",
+    "pChange": -6.31
    }
   ],
-  "effective_for": "09-Dec-2026",
+  "effective_for": "10-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-08",
-   "highs_count": 120,
-   "lows_count": 76
+   "date_iso": "2026-12-09",
+   "highs_count": 109,
+   "lows_count": 85
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 244,
-  "cross_count": 206,
+  "count": 172,
+  "cross_count": 136,
   "items": [
    {
-    "symbol": "PAYTM",
-    "value_cr": 1307.64,
-    "client": "SAIF III MAURITIUS COMPANY LIMITED",
+    "symbol": "MPHASIS",
+    "value_cr": 5544.64,
+    "client": "BCP TOPCO IX PTE. LTD.",
     "side": "SELL",
-    "qty": 7650828,
-    "price": 1709.15,
+    "qty": 22630244,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "PAYTM",
-    "value_cr": 555.14,
-    "client": "SAIF PARTNERS INDIA IV LIMITED",
+    "symbol": "MEESHO",
+    "value_cr": 932.78,
+    "client": "PEAK XV PARTNERS INVESTMENTS V",
     "side": "SELL",
-    "qty": 3248031,
-    "price": 1709.15,
+    "qty": 35000000,
+    "price": 266.51,
     "cross": false
    },
    {
-    "symbol": "BLACKBUCK",
-    "value_cr": 136.35,
-    "client": "SBI MUTUAL FUND",
+    "symbol": "MEESHO",
+    "value_cr": 932.78,
+    "client": "ELEVATION CAPITAL V LIMITED",
+    "side": "SELL",
+    "qty": 35000000,
+    "price": 266.51,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 654.91,
+    "client": "ICICI PRUDENTIAL MUTUAL FUND",
     "side": "BUY",
-    "qty": 2700000,
-    "price": 505.0,
+    "qty": 2673000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "BLACKBUCK",
-    "value_cr": 136.35,
-    "client": "ACCEL INDIA IV (MAURITIUS) LIMITED",
-    "side": "SELL",
-    "qty": 2700000,
-    "price": 505.0,
-    "cross": false
-   },
-   {
-    "symbol": "NCC",
-    "value_cr": 46.94,
-    "client": "QUANT MUTUAL FUND",
-    "side": "SELL",
-    "qty": 3784769,
-    "price": 124.03,
-    "cross": false
-   },
-   {
-    "symbol": "SWARA",
-    "value_cr": 25.21,
-    "client": "NATIXIS INTERNATIONAL FUNDS LUX I",
-    "side": "SELL",
-    "qty": 2261309,
-    "price": 111.47,
-    "cross": false
-   },
-   {
-    "symbol": "SHALPAINTS",
-    "value_cr": 19.6,
-    "client": "SEJALBEN RAKESHKUMAR RATHOD",
+    "symbol": "MPHASIS",
+    "value_cr": 551.52,
+    "client": "BNP PARIBAS ARBITRAGE",
     "side": "BUY",
-    "qty": 1510933,
-    "price": 129.7,
+    "qty": 2251000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "AWFIS",
-    "value_cr": 18.83,
-    "client": "KRITAGYATA TRUST",
-    "side": "SELL",
-    "qty": 700000,
-    "price": 269.02,
-    "cross": false
-   },
-   {
-    "symbol": "AWFIS",
-    "value_cr": 18.37,
-    "client": "D S TRUST",
+    "symbol": "MPHASIS",
+    "value_cr": 524.08,
+    "client": "SOCIETE GENERALE",
     "side": "BUY",
-    "qty": 682900,
-    "price": 269.03,
+    "qty": 2139000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "IVALUE",
-    "value_cr": 14.45,
-    "client": "GAURAV  CHANDRA",
+    "symbol": "MPHASIS",
+    "value_cr": 399.37,
+    "client": "SBI LIFE INSURANCE COMPANY LIMITED",
     "side": "BUY",
-    "qty": 485880,
-    "price": 297.45,
+    "qty": 1630000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "EMKAY",
-    "value_cr": 4.68,
-    "client": "ALPNA ENTERPRISES",
+    "symbol": "MPHASIS",
+    "value_cr": 399.37,
+    "client": "EDELWEISS MUTUAL FUND",
     "side": "BUY",
-    "qty": 200000,
-    "price": 233.78,
+    "qty": 1630000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "EMKAY",
-    "value_cr": 4.68,
-    "client": "M/S VRANDAVAN ASSOCIATES",
-    "side": "SELL",
-    "qty": 200000,
-    "price": 233.79,
+    "symbol": "MPHASIS",
+    "value_cr": 365.06,
+    "client": "TATA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1490000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 322.43,
+    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "side": "BUY",
+    "qty": 1316000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 298.91,
+    "client": "SUNDARAM MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1220000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 271.96,
+    "client": "HDFC STANDARD LIFE INSURANCE COMPANY LIMITED",
+    "side": "BUY",
+    "qty": 1110000,
+    "price": 2450.1,
     "cross": false
    }
   ]
@@ -189,247 +189,174 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 23,
+  "count": 60,
   "cross_count": 0,
   "items": [
    {
-    "symbol": "PAYTM",
-    "value_cr": 1307.64,
-    "client": "SAIF III MAURITIUS COMPANY LIMITED",
+    "symbol": "MPHASIS",
+    "value_cr": 5544.64,
+    "client": "BCP TOPCO IX PTE. LTD.",
     "side": "SELL",
-    "qty": 7650828,
-    "price": 1709.15,
+    "qty": 22630244,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "PAYTM",
-    "value_cr": 555.14,
-    "client": "SAIF PARTNERS INDIA IV LIMITED",
+    "symbol": "MEESHO",
+    "value_cr": 932.78,
+    "client": "PEAK XV PARTNERS INVESTMENTS V",
     "side": "SELL",
-    "qty": 3248031,
-    "price": 1709.15,
+    "qty": 35000000,
+    "price": 266.51,
     "cross": false
    },
    {
-    "symbol": "PAYTM",
-    "value_cr": 425.68,
+    "symbol": "MEESHO",
+    "value_cr": 932.78,
+    "client": "ELEVATION CAPITAL V LIMITED",
+    "side": "SELL",
+    "qty": 35000000,
+    "price": 266.51,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 654.91,
+    "client": "ICICI PRUDENTIAL MUTUAL FUND",
+    "side": "BUY",
+    "qty": 2673000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 551.52,
+    "client": "BNP PARIBAS ARBITRAGE",
+    "side": "BUY",
+    "qty": 2251000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 524.08,
     "client": "SOCIETE GENERALE",
     "side": "BUY",
-    "qty": 2490584,
-    "price": 1709.15,
+    "qty": 2139000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "PAYTM",
-    "value_cr": 351.65,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "symbol": "MPHASIS",
+    "value_cr": 399.37,
+    "client": "SBI LIFE INSURANCE COMPANY LIMITED",
     "side": "BUY",
-    "qty": 2057440,
-    "price": 1709.15,
+    "qty": 1630000,
+    "price": 2450.1,
     "cross": false
    },
    {
-    "symbol": "PAYTM",
-    "value_cr": 277.62,
-    "client": "BNP PARIBAS FINANCIAL MARKETS",
-    "side": "BUY",
-    "qty": 1624295,
-    "price": 1709.15,
-    "cross": false
-   },
-   {
-    "symbol": "PAYTM",
-    "value_cr": 249.85,
-    "client": "GHISALLO MASTER FUND LP",
-    "side": "BUY",
-    "qty": 1461867,
-    "price": 1709.15,
-    "cross": false
-   },
-   {
-    "symbol": "PAYTM",
-    "value_cr": 178.57,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-    "side": "BUY",
-    "qty": 1044804,
-    "price": 1709.15,
-    "cross": false
-   },
-   {
-    "symbol": "PAYTM",
-    "value_cr": 136.93,
-    "client": "ELEVATION CAPITAL V FII HOLDINGS LIMITED",
-    "side": "SELL",
-    "qty": 801141,
-    "price": 1709.15,
-    "cross": false
-   },
-   {
-    "symbol": "BLACKBUCK",
-    "value_cr": 136.35,
-    "client": "SBI MUTUAL FUND",
-    "side": "BUY",
-    "qty": 2700000,
-    "price": 505.0,
-    "cross": false
-   },
-   {
-    "symbol": "BLACKBUCK",
-    "value_cr": 136.35,
-    "client": "ACCEL INDIA IV (MAURITIUS) LIMITED",
-    "side": "SELL",
-    "qty": 2700000,
-    "price": 505.0,
-    "cross": false
-   },
-   {
-    "symbol": "PAYTM",
-    "value_cr": 101.79,
-    "client": "GOLDMAN SACHS BANK EUROPE SE",
-    "side": "BUY",
-    "qty": 595575,
-    "price": 1709.15,
-    "cross": false
-   },
-   {
-    "symbol": "PAYTM",
-    "value_cr": 92.54,
+    "symbol": "MPHASIS",
+    "value_cr": 399.37,
     "client": "EDELWEISS MUTUAL FUND",
     "side": "BUY",
-    "qty": 541432,
-    "price": 1709.15,
+    "qty": 1630000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 365.06,
+    "client": "TATA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1490000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MEESHO",
+    "value_cr": 359.09,
+    "client": "SOCIETE GENERALE - ODI",
+    "side": "BUY",
+    "qty": 13473959,
+    "price": 266.51,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 322.43,
+    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "side": "BUY",
+    "qty": 1316000,
+    "price": 2450.1,
+    "cross": false
+   },
+   {
+    "symbol": "MPHASIS",
+    "value_cr": 298.91,
+    "client": "SUNDARAM MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1220000,
+    "price": 2450.1,
     "cross": false
    }
   ]
  },
  "price_band": {
   "ok": true,
-  "count": 12,
+  "count": 9,
   "first_run": false,
   "changed": [
    {
-    "symbol": "ABHAPOWER",
+    "symbol": "HDIL",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "CREDENT",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "DIVINEHIRA",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "DIGIKORE",
+    "symbol": "EBIX",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "DOLLEX",
+    "symbol": "MADHURKNIT",
     "old": "20",
     "new": "5"
    },
    {
-    "symbol": "HALDER",
+    "symbol": "MLKFOOD",
     "old": "20",
     "new": "5"
    },
    {
-    "symbol": "KMSUGAR",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "TRU",
+    "symbol": "RAYMOND",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "VISAMAN",
-    "old": "10",
-    "new": "5"
+    "symbol": "HEGRAPHITE",
+    "old": "5",
+    "new": "20"
    },
    {
-    "symbol": "GOLDTECH",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "ORCHASP",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "QUICKHEAL",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "SAKSOFT",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "SGLRES",
-    "old": "20",
-    "new": "10"
+    "symbol": "WATRANA",
+    "old": "5",
+    "new": "20"
    }
   ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "30 Nov\u201308 Dec",
-  "matches": [
-   {
-    "date": "2026-12-09",
-    "cat": "b",
-    "symbol": "ESDS",
-    "band": 5.0,
-    "prev_close": 1079.0,
-    "open": 1079.0,
-    "high": 1132.9,
-    "low": 1072.0,
-    "close": 1102.3,
-    "uc": 1132.9,
-    "dist_pct": 2.7,
-    "deliv_pct": 37.27,
-    "qty": 812680,
-    "turnover_lacs": 9018.87,
-    "lc_days": "01 Dec",
-    "lc_count": 1,
-    "window": "30 Nov\u201308 Dec"
-   },
-   {
-    "date": "2026-12-09",
-    "cat": "b",
-    "symbol": "MILKYMIST",
-    "band": 5.0,
-    "prev_close": 319.95,
-    "open": 320.05,
-    "high": 335.9,
-    "low": 313.25,
-    "close": 315.1,
-    "uc": 335.9,
-    "dist_pct": 6.19,
-    "deliv_pct": 41.14,
-    "qty": 3041363,
-    "turnover_lacs": 9936.69,
-    "lc_days": "04 Dec (lock), 07 Dec (lock), 08 Dec",
-    "lc_count": 3,
-    "window": "30 Nov\u201308 Dec"
-   },
-   {
-    "date": "2026-12-09",
-    "cat": "c",
-    "symbol": "UTLSOLAR",
-    "band": 5.0,
-    "prev_close": 303.25,
-    "open": 310.0,
-    "high": 316.45,
-    "low": 305.85,
-    "close": 312.9,
-    "uc": 318.4,
-    "dist_pct": 1.73,
-    "deliv_pct": 42.1,
-    "qty": 303106,
-    "turnover_lacs": 943.85,
-    "lc_days": "02 Dec (lock), 07 Dec",
-    "lc_count": 2,
-    "window": "30 Nov\u201308 Dec"
-   }
-  ]
+  "window": "01 Dec\u201309 Dec",
+  "matches": []
  }
 }
