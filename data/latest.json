@@ -2,8 +2,8 @@
  "date_iso": "2026-12-09",
  "date_disp": "09-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-09T23:07:41.732731+05:30",
- "mode": "push",
+ "generated_at": "2026-12-10T09:12:25.172208+05:30",
+ "mode": "schedule",
  "breadth": {
   "total": 2797,
   "adv": 1190,
