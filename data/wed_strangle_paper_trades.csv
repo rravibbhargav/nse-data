@@ -1,0 +1,2 @@
+entry_date,expiry,exit_time,reason,legs,lots,net_pnl
+2026-12-09,2026-12-15,2026-12-10 09:44,TARGET,S 26300CE 84.25->48.2 | S 25700PE 78.6->69.35 | B 26500CE 39.8->19.95 | B 25500PE 40.9->32.0,6,6113
