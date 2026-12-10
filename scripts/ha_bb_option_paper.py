@@ -9,10 +9,12 @@ Strategy (user's rules):
   SL = swing low (HA low of the preceding RED candle) - 1 point.
   2 lots: lot 1 exits at 1:2. Then lot 2 SL -> cost to cost, lot 2 exits at 1:3.
   If SL hits in BOTH the CE and the PE on the same day -> no new BUY trade that day.
+  This BUY day-stop never closes or blocks SELL trades.
 
 SELL side (NIFTY only, mirror image): premium touches the UPPER band, then the first
 RED HA candle forms -> sell below that candle's LOW. SL = swing high (HA high of the
 preceding green candle) + 1 point. Both lots exit together at 1:2 (no 1:3 leg).
+If SELL SL hits in BOTH CE and PE -> no new SELL trade that day (own day-stop).
 Timeframe changed from 1-min to 3-min on 05 Dec 2026 (1-min gave too many trades;
 charges ate the profit).
 
@@ -423,6 +425,7 @@ def state_dump(state, path):
         out["syms"][sym] = dict(
             expiry=st["expiry"], strike=st["strike"], key=st["key"], spot=st["spot"],
             stopped=st["stopped"], sl_hits=sorted(st["sl_hits"]), armed=st["armed"],
+            s_stopped=st["s_stopped"], s_sl_hits=sorted(st["s_sl_hits"]),
             bars={opt: ser_dump(s) for opt, s in st["series"].items()},
             trades=[trade_dump(t) for t in st["trades"]],
             open={opt: trade_dump(t) for opt, t in st["open"].items()})
@@ -445,7 +448,8 @@ def state_load(path):
                     for opt, raw in v["bars"].items()},
             trades=[trade_load(t) for t in v["trades"]],
             open={opt: trade_load(t) for opt, t in v["open"].items()},
-            sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"])
+            sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"],
+            s_sl_hits=set(v.get("s_sl_hits", [])), s_stopped=v.get("s_stopped", False))
     return state
 
 
@@ -506,7 +510,8 @@ def capture():
                 continue
             state[sym] = dict(expiry=exp, strike=None, key=None, spot=None,
                               series={}, trades=[], open={}, sl_hits=set(),
-                              stopped=False, armed={})
+                              stopped=False, armed={},
+                              s_sl_hits=set(), s_stopped=False)
             log(sym, "expiry", exp)
         if state:
             break
@@ -660,8 +665,20 @@ def main():
     capture() if MODE == "capture" else engine()
 
 def st_all_stopped(state):
-    live = [st for st in state.values() if st.get("strike")]
-    return bool(live) and all(st["stopped"] for st in live)
+    """Engine may stop early only when every symbol is fully done: BUY day-stop
+    hit, SELL day-stop hit (or selling not allowed), and no trade still open.
+    A BUY day-stop must never cut an open SELL trade."""
+    live = {s: st for s, st in state.items() if st.get("strike")}
+    if not live:
+        return False
+    for sym, st in live.items():
+        if st["open"]:
+            return False
+        if not st["stopped"]:
+            return False
+        if sym in SELL_SYMS and not st["s_stopped"]:
+            return False
+    return True
 
 
 def _close_trade(st, sym, slot, tr):
@@ -672,8 +689,14 @@ def _close_trade(st, sym, slot, tr):
         st["sl_hits"].add(tr.opt)
         if {"CE", "PE"} <= st["sl_hits"]:
             st["stopped"] = True
-            tg(f"\U0001f6d1 <b>{sym} day stop</b>\nCE and PE both hit SL. "
-               f"No new BUY trade today (as per rules).")
+            tg(f"\U0001f6d1 <b>{sym} BUY day stop</b>\nBUY CE and PE both hit SL. "
+               f"No new BUY trade today. SELL trades chalte rahenge.")
+    elif tr.outcome == "SL hit" and tr.side == "SELL":
+        st["s_sl_hits"].add(tr.opt)
+        if {"CE", "PE"} <= st["s_sl_hits"]:
+            st["s_stopped"] = True
+            tg(f"\U0001f6d1 <b>{sym} SELL day stop</b>\nSELL CE and PE both hit SL. "
+               f"No new SELL trade today.")
 
 
 def handle_bar(st, sym, opt, ser):
@@ -720,7 +743,7 @@ def handle_bar(st, sym, opt, ser):
                         tr.alert_signal()
 
     # ---- SELL setup (Nifty only): upper band + first red HA candle
-    if sym in SELL_SYMS and sslot not in st["open"]:
+    if sym in SELL_SYMS and sslot not in st["open"] and not st["s_stopped"]:
         upper = ser.upper_band(ha, i)
         if upper is None:
             return
