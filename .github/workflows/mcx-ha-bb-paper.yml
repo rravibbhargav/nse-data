@@ -1,0 +1,387 @@
+name: SKT MCX HA-BB option paper
+
+# Crude Oil + Natural Gas option BUY paper engine (scripts/mcx_ha_bb_paper.py).
+# MCX runs 09:00 -> 23:30/23:55 IST, longer than GitHub's 6-hour job cap, and the
+# Dhan token is refreshed each evening but a job reads secrets only when it starts.
+# So the day is a chain of short jobs; each runs until its end time, then hands a
+# state file to the next. Evening jobs are hourly so a refreshed token is picked up
+# within the hour. A job whose window is already over just passes the state on.
+
+on:
+  push:
+    paths:
+      - '.github/kick-mcx'   # daily kick from a cloud scheduled task
+  schedule:
+    - cron: '20 3 * * 1-5'   # 08:50 IST backup
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcx-ha-bb-paper
+  cancel-in-progress: false
+
+jobs:
+  s1:
+    name: segment until 13:30
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run engine until 13:30 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 1330
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-1
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 1330" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s2:
+    name: segment until 17:00
+    needs: s1
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-1
+
+      - name: Run engine until 17:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 1700
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-2
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 1700" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s3:
+    name: segment until 18:00
+    needs: s2
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-2
+
+      - name: Run engine until 18:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-3
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 1800" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s4:
+    name: segment until 19:00
+    needs: s3
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-3
+
+      - name: Run engine until 19:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 1900
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-4
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 1900" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s5:
+    name: segment until 20:00
+    needs: s4
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-4
+
+      - name: Run engine until 20:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 2000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-5
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 2000" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s6:
+    name: segment until 21:00
+    needs: s5
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-5
+
+      - name: Run engine until 21:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 2100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-6
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 2100" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s7:
+    name: segment until 22:00
+    needs: s6
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-6
+
+      - name: Run engine until 22:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 2200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-7
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 2200" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s8:
+    name: segment until 23:00
+    needs: s7
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-7
+
+      - name: Run engine until 23:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 2300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-8
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 2300" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
+  s9:
+    name: segment until 24:00
+    needs: s8
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: mcx-state-8
+
+      - name: Run engine until 24:00 IST
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/mcx_ha_bb_paper.py segment 2400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcx-state-9
+          path: mcx_state.json
+          retention-days: 2
+          if-no-files-found: ignore
+      - name: Save paper log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/mcx_ha_bb_paper_trades.csv data/mcx_habb_status.json 2>/dev/null || true
+          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 2400" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push || true
+
