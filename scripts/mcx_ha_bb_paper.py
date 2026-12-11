@@ -731,6 +731,11 @@ def segment(end_hhmm):
         return
     last_px = {}
     if mins_now() < end:
+        probe = ltp_all(state)
+        push_status(dict(day=DAY, at=now().strftime("%H:%M"), mode="futures", resumed=True,
+                         ltp=probe, err=LAST_ERR if not probe else "",
+                         syms={k: dict(fut=v["fut"], under=v["under"], bars=len(v["series"].bars))
+                               for k, v in state.items()}))
         last_bar, auth_warned = now(), False
         while mins_now() < end:
             if poll_once(state, last_px):
