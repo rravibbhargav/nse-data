@@ -355,6 +355,87 @@ def history_bars(secid, instrument="FUTCOM"):
 
 
 
+# ------------------------------------------------------------------ news halts
+# Big scheduled US data that moves crude / natural gas. From HALT_BEFORE min before to
+# HALT_AFTER min after each release no NEW entry is taken and any not-yet-filled order is
+# cancelled; positions already running keep their SL/targets. Times are US Eastern, turned
+# into IST with the US daylight-saving switch. Extra one-off events (CPI, FOMC, OPEC...)
+# can be listed in data/mcx_news_extra.csv as: date,HH:MM IST,symbols(CRUDEOIL|NATURALGAS|ALL),name
+HALT_BEFORE, HALT_AFTER = 15, 15
+WEEKLY_NEWS = [
+    # (weekday Mon=0, ET hour, ET minute, symbols, name)
+    (2, 10, 30, ("CRUDEOIL",), "EIA crude oil inventory"),
+    (3, 10, 30, ("NATURALGAS",), "EIA natural gas storage"),
+]
+EXTRA_NEWS = "data/mcx_news_extra.csv"
+
+
+def _et_to_ist(d, h, mi):
+    off = 9 * 60 + 30 if us_dst(d) else 10 * 60 + 30      # IST - ET in minutes
+    t = h * 60 + mi + off
+    return t // 60, t % 60
+
+
+def news_today(d):
+    out = []
+    for wd, h, mi, syms, name in WEEKLY_NEWS:
+        if d.weekday() == wd:
+            out.append((_et_to_ist(d, h, mi), syms, name))
+    if d.weekday() == 4 and d.day <= 7 and (d.month, d.day) not in ((1, 1), (7, 3), (7, 4)):
+        # US jobs report: usually 1st Friday, 08:30 ET (holiday shifts go in the extra CSV)
+        out.append((_et_to_ist(d, 8, 30), tuple(SYMBOLS), "US Non-Farm Payrolls"))
+    if os.path.exists(EXTRA_NEWS):
+        with open(EXTRA_NEWS, newline="") as f:
+            for r in csv.reader(f):
+                if len(r) < 4 or r[0].strip() != d.isoformat():
+                    continue
+                try:
+                    hh, mm = (int(x) for x in r[1].strip().split(":"))
+                except ValueError:
+                    continue
+                syms = tuple(SYMBOLS) if r[2].strip().upper() == "ALL" else \
+                    tuple(x for x in r[2].upper().replace(" ", "").split("|") if x in SYMBOLS)
+                out.append(((hh, mm), syms, r[3].strip()))
+    return out
+
+
+def halt_for(sym):
+    """(name, start 'HH:MM', end 'HH:MM') when sym is inside a news halt right now, else None."""
+    n = now()
+    m_ = n.hour * 60 + n.minute
+    for (hh, mm), syms, name in news_today(n.date()):
+        if sym not in syms:
+            continue
+        t = hh * 60 + mm
+        if t - HALT_BEFORE <= m_ < t + HALT_AFTER:
+            a, b = t - HALT_BEFORE, t + HALT_AFTER
+            return name, f"{a // 60:02d}:{a % 60:02d}", f"{b // 60:02d}:{b % 60:02d}", f"{hh:02d}:{mm:02d}"
+    return None
+
+
+def check_halt(st, sym):
+    """Keeps st['halt'] in step with the news calendar and sends the Telegram notes."""
+    h = halt_for(sym)
+    if h and st.get("halt") != h[0]:
+        st["halt"] = h[0]
+        extra = ""
+        tr = st.get("open")
+        if tr is not None and not tr.filled:
+            tr.outcome = "cancelled (news halt)"
+            st["trades"].append(tr)
+            write_log(tr)
+            st["open"] = None
+            extra = f"\nPending order cancel: {tr.side} @ {tr.entry}"
+        elif tr is not None:
+            extra = f"\nChalu trade ({tr.side} @ {tr.entry}) apne SL/target ke saath chalta rahega."
+        tg(f"⏸️ <b>{sym} trading halt</b> — {h[0]} ({h[3]} IST)\n"
+           f"{h[1]} se {h[2]} tak naya entry band.{extra}")
+    elif not h and st.get("halt"):
+        tg(f"▶️ <b>{sym}</b>: {st['halt']} ka halt khatam — trading phir chalu.")
+        st["halt"] = None
+    return bool(h)
+
+
 # ------------------------------------------------------------------ trades
 class Trade:
     F = ("sym", "fut", "side", "entry", "sl", "lot", "risk", "t1", "t2", "lot2_sl", "filled",
@@ -481,7 +562,7 @@ def save_state(state):
         out["syms"][sym] = dict(
             under=st["under"], expiry=st["expiry"], fut=st["fut"], spot=st["spot"],
             sl_hits=sorted(st["sl_hits"]), stopped=st["stopped"], armed=st["armed"],
-            done=st["done"], bars=st["series"].dump(),
+            done=st["done"], halt=st.get("halt"), bars=st["series"].dump(),
             trades=[t.dump() for t in st["trades"]],
             open=st["open"].dump() if st["open"] else None)
     with open(STATE_JSON, "w") as f:
@@ -504,6 +585,7 @@ def load_state():
         state[sym] = dict(
             under=v["under"], expiry=v["expiry"], fut=v["fut"], spot=v["spot"],
             sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"], done=v["done"],
+            halt=v.get("halt"),
             series=Series.load(v["bars"]), trades=[Trade.load(t) for t in v["trades"]],
             open=Trade.load(v["open"]) if v.get("open") else None)
     return state
@@ -584,9 +666,17 @@ def init_day():
        "\n<b>LONG</b>: lower band touch → first green HA candle → buy above its high"
        "\n<b>SHORT</b>: upper band touch → first red HA candle → sell below its low"
        f"\nSL swing ± {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost | 2 lot"
-       f"\nSquare-off {sq[0]:02d}:{sq[1]:02d}"
+       f"\nSquare-off {sq[0]:02d}:{sq[1]:02d}" + news_line() +
        "\n\n<i>Paper only. No orders placed.</i>")
     return state
+
+
+def news_line():
+    ev = news_today(now().date())
+    if not ev:
+        return "\nAaj koi bada news halt nahi."
+    return "\n<b>Aaj ke news halt</b> (±15 min): " + "; ".join(
+        f"{n} {h:02d}:{m:02d} ({'/'.join(x[:5] for x in sy)})" for (h, m), sy, n in sorted(ev))
 
 
 # ------------------------------------------------------------------ engine
@@ -606,7 +696,7 @@ def handle_bar(st, sym, ser):
             if {"LONG", "SHORT"} <= st["sl_hits"]:
                 st["stopped"] = True
                 tg(f"\U0001f6d1 <b>{sym} day stop</b>\nLONG aur SHORT dono me SL hit. Aaj {sym} me naya trade nahi.")
-    if not ser.is_live() or st["stopped"]:
+    if not ser.is_live() or st["stopped"] or check_halt(st, sym):
         return
     if st["open"] is not None and st["open"].filled:
         return
@@ -677,6 +767,7 @@ def poll_once(state, last_px):
         if not px:
             continue
         px = float(px)
+        check_halt(st, sym)
         st["spot"] = px
         last_px[sym] = px
         if st["series"].sample(px, now()):
