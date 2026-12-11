@@ -558,6 +558,11 @@ def init_day():
             fut = fexp
         s = Series()
         s.bars = history_bars(under, "FUTCOM")
+        lp = ltp_all({sym: dict(under=under)}).get(str(under))
+        time.sleep(1.2)
+        info["syms"][sym].update(chain_px=spot, ltp=lp,
+                                 hist_last=(s.bars[-1]["t"].strftime("%H:%M"), s.bars[-1]["c"]) if s.bars else None)
+        spot = lp or spot
         state[sym] = dict(under=under, expiry=exp, fut=fut, spot=spot, series=s, trades=[],
                           open=None, sl_hits=set(), stopped=False, armed={}, done=False)
         info["syms"][sym].update(fut=fut, fut_expiry=fexp, spot=spot, hist_bars=len(s.bars))
@@ -645,14 +650,30 @@ def handle_bar(st, sym, ser):
     new.alert_signal()
 
 
+def ltp_all(state):
+    """Live LTP of every watched futures contract in one /marketfeed/ltp call.
+    (The option chain's underlying last_price turned out to be frozen on 11 Dec.)"""
+    ids = [int(st["under"]) for st in state.values() if not st.get("done")]
+    if not ids:
+        return {}
+    d = dhan("/marketfeed/ltp", {SEG: ids}, retries=2)
+    seg = ((d or {}).get("data") or {}).get(SEG) or {}
+    out = {}
+    for k, v in seg.items():
+        lp = (v or {}).get("last_price")
+        if lp:
+            out[str(k)] = float(lp)
+    return out
+
+
 def poll_once(state, last_px):
     done = 0
+    prices = ltp_all(state)
+    time.sleep(1.2)
     for sym, st in state.items():
         if st["done"]:
             continue
-        c = chain(st)
-        time.sleep(POLL_GAP)
-        px = ((c or {}).get("data") or {}).get("last_price")
+        px = prices.get(str(st["under"]))
         if not px:
             continue
         px = float(px)
