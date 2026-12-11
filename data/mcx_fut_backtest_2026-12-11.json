@@ -1,0 +1,176 @@
+{
+ "day": "2026-12-11",
+ "until": "22:29",
+ "syms": {
+  "CRUDEOIL": {
+   "bars": 269,
+   "first": "09:00",
+   "trades": [
+    {
+     "side": "LONG",
+     "signal": "10:24",
+     "fill": "10:24",
+     "entry": 7412.05,
+     "sl": 7400.0,
+     "t1": 7436.15,
+     "t2": 7448.2,
+     "exit1": 7400.0,
+     "exit2": 7400.0,
+     "pnl": -2410.0,
+     "outcome": "SL hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "10:54",
+     "fill": "10:54",
+     "entry": 7394.05,
+     "sl": 7378.0,
+     "t1": 7426.15,
+     "t2": 7442.2,
+     "exit1": 7378.0,
+     "exit2": 7378.0,
+     "pnl": -3210.0,
+     "outcome": "SL hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "11:36",
+     "fill": "11:48",
+     "entry": 7362.05,
+     "sl": 7335.0,
+     "t1": 7416.15,
+     "t2": 7443.2,
+     "exit1": 7335.0,
+     "exit2": 7335.0,
+     "pnl": -5410.0,
+     "outcome": "SL hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "13:00",
+     "fill": "13:00",
+     "entry": 7310.05,
+     "sl": 7292.0,
+     "t1": 7346.15,
+     "t2": 7364.2,
+     "exit1": 7292.0,
+     "exit2": 7292.0,
+     "pnl": -3610.0,
+     "outcome": "SL hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "13:30",
+     "fill": null,
+     "entry": 7272.05,
+     "sl": 7259.0,
+     "t1": 7298.15,
+     "t2": 7311.2,
+     "exit1": null,
+     "exit2": null,
+     "pnl": 0.0,
+     "outcome": "cancelled (opposite signal)",
+     "filled": false
+    },
+    {
+     "side": "SHORT",
+     "signal": "14:36",
+     "fill": "14:36",
+     "entry": 7204.95,
+     "sl": 7251.0,
+     "t1": 7112.85,
+     "t2": 7066.8,
+     "exit1": 7112.85,
+     "exit2": 7066.8,
+     "pnl": 23025.0,
+     "outcome": "T2 hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "20:45",
+     "fill": "20:45",
+     "entry": 7055.05,
+     "sl": 7009.0,
+     "t1": 7147.15,
+     "t2": 7193.2,
+     "exit1": 7147.15,
+     "exit2": 7163.0,
+     "pnl": 20005.0,
+     "outcome": " still open (marked at last price)",
+     "filled": true
+    }
+   ],
+   "gross": 28390.0,
+   "stopped": false
+  },
+  "NATURALGAS": {
+   "bars": 269,
+   "first": "09:00",
+   "trades": [
+    {
+     "side": "SHORT",
+     "signal": "10:12",
+     "fill": "10:12",
+     "entry": 375.25,
+     "sl": 377.7,
+     "t1": 370.35,
+     "t2": 367.9,
+     "exit1": 370.35,
+     "exit2": 367.9,
+     "pnl": 15312.5,
+     "outcome": "T2 hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "13:18",
+     "fill": "13:18",
+     "entry": 369.15,
+     "sl": 366.9,
+     "t1": 373.65,
+     "t2": 375.9,
+     "exit1": 373.65,
+     "exit2": 375.9,
+     "pnl": 14062.5,
+     "outcome": "T2 hit",
+     "filled": true
+    },
+    {
+     "side": "SHORT",
+     "signal": "17:18",
+     "fill": "17:21",
+     "entry": 375.65,
+     "sl": 380.1,
+     "t1": 366.75,
+     "t2": 362.3,
+     "exit1": 366.75,
+     "exit2": 362.3,
+     "pnl": 27812.5,
+     "outcome": "T2 hit",
+     "filled": true
+    },
+    {
+     "side": "LONG",
+     "signal": "17:51",
+     "fill": "17:54",
+     "entry": 366.25,
+     "sl": 361.6,
+     "t1": 375.55,
+     "t2": 380.2,
+     "exit1": 375.55,
+     "exit2": 369.4,
+     "pnl": 15562.5,
+     "outcome": " still open (marked at last price)",
+     "filled": true
+    }
+   ],
+   "gross": 72750.0,
+   "stopped": false
+  }
+ }
+}
