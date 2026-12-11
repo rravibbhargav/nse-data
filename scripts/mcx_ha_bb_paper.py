@@ -444,15 +444,18 @@ class Trade:
 
 
 def write_log(tr):
+    """Every trade goes to the combined MCX log and to its own commodity's file
+    (data/mcx_crudeoil_paper_trades.csv, data/mcx_naturalgas_paper_trades.csv)."""
     os.makedirs("data", exist_ok=True)
-    new = not os.path.exists(LOG_CSV)
-    with open(LOG_CSV, "a", newline="") as f:
-        w = csv.writer(f)
-        if new:
-            w.writerow(["date", "symbol", "strike", "opt", "signal_time", "fill_time", "entry", "sl",
-                        "risk", "t1", "t2", "lot1_exit", "lot2_exit", "qty", "gross_pnl", "outcome",
-                        "side"])
-        w.writerow(tr.row())
+    for path in (LOG_CSV, f"data/mcx_{tr.sym.lower()}_paper_trades.csv"):
+        new = not os.path.exists(path)
+        with open(path, "a", newline="") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["date", "symbol", "strike", "opt", "signal_time", "fill_time", "entry", "sl",
+                            "risk", "t1", "t2", "lot1_exit", "lot2_exit", "qty", "gross_pnl", "outcome",
+                            "side"])
+            w.writerow(tr.row())
 
 
 # ------------------------------------------------------------------ state
