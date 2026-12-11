@@ -56,3 +56,4 @@ date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,a
 2026-12-07,RBLBANK,Financial Services,45.9,416.8,1.93,416.8,384.3,7.8,465.55,498.05,1.77,68.7,22.8,14.3,7.8,8.1,-3.0,157.3,True,"20D breakout, near 52W high, vol 1.8x, RS +7.8%"
 2026-12-07,TECHM,Information Technology,42.1,963.05,5.38,963.05,878.5,8.78,1089.87,1174.42,2.41,64.5,28.0,8.0,1.6,11.6,-0.1,422.4,True,"20D breakout, near 52W high, vol 2.4x, RS +1.6%"
 2026-12-07,TCS,Information Technology,37.0,2664.6,4.66,2664.6,2401.0,9.89,3060.0,3323.6,1.76,64.2,24.9,9.4,2.9,14.0,-20.5,936.6,True,"20D breakout, vol 1.8x, RS +2.9%"
+2026-12-11,APOLLOTYRE,Automobile and Auto Components,56.3,451.15,3.55,451.15,408.15,9.53,515.65,558.65,2.63,69.0,36.6,6.4,5.4,8.0,-15.2,46.4,True,"20D breakout, tight base 8.0%, vol 2.6x, RS +5.4%"

@@ -1,1 +1,2 @@
 date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,adx,ret_1m,rs_excess,tight_range_pct,pct_from_52w,turnover_cr,breakout_20d,reasons
+2026-12-11,APOLLOTYRE,Automobile and Auto Components,56.3,451.15,3.55,451.15,408.15,9.53,515.65,558.65,2.63,69.0,36.6,6.4,5.4,8.0,-15.2,46.4,True,"20D breakout, tight base 8.0%, vol 2.6x, RS +5.4%"

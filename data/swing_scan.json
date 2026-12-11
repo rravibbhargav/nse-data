@@ -1,9 +1,9 @@
 {
- "date_iso": "2026-12-10",
- "date_disp": "10 Dec 2026",
- "generated_at": "2026-12-10T09:48:31+05:30",
+ "date_iso": "2026-12-11",
+ "date_disp": "11 Dec 2026",
+ "generated_at": "2026-12-11T12:11:20+05:30",
  "scanned": 497,
- "index_ret_1m": 2.98,
+ "index_ret_1m": 1.05,
  "params": {
   "MIN_PRICE": 50,
   "MIN_TURNOVER_CR": 10,
@@ -18,6 +18,31 @@
   "MAX_EXT_FROM_EMA20": 8.0,
   "TOP_N": 15
  },
- "picks": [],
- "all_passed": 0
+ "picks": [
+  {
+   "symbol": "APOLLOTYRE",
+   "industry": "Automobile and Auto Components",
+   "score": 56.3,
+   "close": 451.15,
+   "chg_pct": 3.55,
+   "entry": 451.15,
+   "sl": 408.15,
+   "risk_pct": 9.53,
+   "t1": 515.65,
+   "t2": 558.65,
+   "vol_ratio": 2.63,
+   "rsi": 69.0,
+   "adx": 36.6,
+   "ret_1m": 6.4,
+   "ret_3m": 9.6,
+   "rs_excess": 5.4,
+   "tight_range_pct": 8.0,
+   "ext_ema20_pct": 6.7,
+   "pct_from_52w": -15.2,
+   "turnover_cr": 46.4,
+   "breakout_20d": true,
+   "reasons": "20D breakout, tight base 8.0%, vol 2.6x, RS +5.4%"
+  }
+ ],
+ "all_passed": 1
 }
