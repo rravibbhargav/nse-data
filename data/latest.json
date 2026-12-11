@@ -1,7 +1,315 @@
 {
- "date_iso": "2026-12-01",
- "date_disp": "01-12-2026",
- "trading_day": false,
- "generated_at": "2026-12-11T19:45:47.250928+05:30",
- "mode": "push"
+ "date_iso": "2026-12-11",
+ "date_disp": "11-12-2026",
+ "trading_day": true,
+ "generated_at": "2026-12-11T20:05:21.345675+05:30",
+ "mode": "push",
+ "breadth": {
+  "total": 2790,
+  "adv": 1165,
+  "dec": 1589,
+  "unch": 36,
+  "avg_move": -0.2,
+  "pct_red": 57.0,
+  "ad_ratio": 0.73,
+  "turnover_lakh_cr": 1.09
+ },
+ "week52": {
+  "ok": false,
+  "source": "archive",
+  "highs_count": 0,
+  "lows_count": 0,
+  "top_highs": [],
+  "top_lows": [],
+  "effective_for": null,
+  "prev_day": null
+ },
+ "bulk_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 141,
+  "cross_count": 126,
+  "items": [
+   {
+    "symbol": "STYLEBAAZA",
+    "value_cr": 31.87,
+    "client": "DINESH AGARWAL (HUF)",
+    "side": "SELL",
+    "qty": 520000,
+    "price": 612.95,
+    "cross": false
+   },
+   {
+    "symbol": "INTEGRIS",
+    "value_cr": 30.86,
+    "client": "BNP PARIBAS FINANCIAL MARKETS",
+    "side": "SELL",
+    "qty": 634485,
+    "price": 486.41,
+    "cross": false
+   },
+   {
+    "symbol": "HUBTOWN",
+    "value_cr": 30.22,
+    "client": "NOMURA SINGAPORE LIMITED",
+    "side": "BUY",
+    "qty": 1275000,
+    "price": 237.0,
+    "cross": false
+   },
+   {
+    "symbol": "FAZE3Q",
+    "value_cr": 8.44,
+    "client": "ASHISH KACHOLIA",
+    "side": "SELL",
+    "qty": 133477,
+    "price": 632.25,
+    "cross": false
+   },
+   {
+    "symbol": "MONOMARK",
+    "value_cr": 8.14,
+    "client": "ANIRUDH DAMANI",
+    "side": "BUY",
+    "qty": 1020486,
+    "price": 79.74,
+    "cross": false
+   },
+   {
+    "symbol": "SBTAPES",
+    "value_cr": 3.42,
+    "client": "RG  HUF",
+    "side": "BUY",
+    "qty": 300000,
+    "price": 114.0,
+    "cross": false
+   },
+   {
+    "symbol": "SBTAPES",
+    "value_cr": 3.42,
+    "client": "THE RAAVI SAMRIDDHI TRUST",
+    "side": "BUY",
+    "qty": 300000,
+    "price": 114.0,
+    "cross": false
+   },
+   {
+    "symbol": "SBTAPES",
+    "value_cr": 2.28,
+    "client": "ATUL  GARG",
+    "side": "BUY",
+    "qty": 200400,
+    "price": 114.0,
+    "cross": false
+   },
+   {
+    "symbol": "SBTAPES",
+    "value_cr": 1.97,
+    "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 170400,
+    "price": 115.36,
+    "cross": false
+   },
+   {
+    "symbol": "BI",
+    "value_cr": 1.57,
+    "client": "GUTTIKONDA RAJASEKHAR",
+    "side": "BUY",
+    "qty": 125245,
+    "price": 125.5,
+    "cross": false
+   },
+   {
+    "symbol": "SBTAPES",
+    "value_cr": 0.64,
+    "client": "UDITI MURARKA",
+    "side": "BUY",
+    "qty": 56400,
+    "price": 114.0,
+    "cross": false
+   },
+   {
+    "symbol": "VINEETLAB",
+    "value_cr": 0.5,
+    "client": "GALAXY PRIME PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 136091,
+    "price": 36.99,
+    "cross": false
+   }
+  ]
+ },
+ "block_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 3,
+  "cross_count": 0,
+  "items": [
+   {
+    "symbol": "SHADOWFAX",
+    "value_cr": 65.5,
+    "client": "QUALCOMM VENTURES LLC",
+    "side": "SELL",
+    "qty": 2180331,
+    "price": 300.4,
+    "cross": false
+   },
+   {
+    "symbol": "SHADOWFAX",
+    "value_cr": 63.82,
+    "client": "SMALLCAP WORLD FUND INC",
+    "side": "BUY",
+    "qty": 2124526,
+    "price": 300.4,
+    "cross": false
+   },
+   {
+    "symbol": "SHADOWFAX",
+    "value_cr": 1.68,
+    "client": "AMERICAN FUNDS INSURANCE SERIES GLOBAL SMALL CAPITALIZATION ",
+    "side": "BUY",
+    "qty": 55805,
+    "price": 300.4,
+    "cross": false
+   }
+  ]
+ },
+ "price_band": {
+  "ok": true,
+  "count": 25,
+  "first_run": false,
+  "changed": [
+   {
+    "symbol": "CKKRETAIL",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "ENNATURE",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "KAPSTON",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "ORCHASP",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "RETAIL",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "SGLRES",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "TIJARIA",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "UCAL",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "UNIVPHOTO",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "ACSTECH",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "AKI",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "BIRLAPREC",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "CURIS",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "CYBERMEDIA",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "ICDSLTD",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "JAINIK",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "SECURKLOUD",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "SREEL",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "SRIKPRIND",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "TOTAL",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "ARIES",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "KANORICHEM",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "LANCORHOL",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "MENNPIS",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "RBZJEWEL",
+    "old": "5",
+    "new": "20"
+   }
+  ]
+ },
+ "sector_moves": {},
+ "lcuc": {
+  "window": "02 Dec\u201310 Dec",
+  "matches": []
+ }
 }
