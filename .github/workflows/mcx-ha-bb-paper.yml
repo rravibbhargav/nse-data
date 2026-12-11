@@ -1,6 +1,6 @@
-name: SKT MCX HA-BB option paper
+name: SKT MCX HA-BB futures paper
 
-# Crude Oil + Natural Gas option BUY paper engine (scripts/mcx_ha_bb_paper.py).
+# Crude Oil + Natural Gas FUTURES paper engine (LONG + SHORT) (scripts/mcx_ha_bb_paper.py).
 # MCX runs 09:00 -> 23:30/23:55 IST, longer than GitHub's 6-hour job cap, and the
 # Dhan token is refreshed each evening but a job reads secrets only when it starts.
 # So the day is a chain of short jobs; each runs until its end time, then hands a

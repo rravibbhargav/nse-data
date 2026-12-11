@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""SKT HA + Bollinger option PAPER engine for MCX - CRUDEOIL and NATURALGAS, BUY only.
+"""SKT HA + Bollinger PAPER engine for MCX FUTURES - CRUDEOIL and NATURALGAS.
 
-Same rules as the Nifty/Sensex BUY side (scripts/ha_bb_option_paper.py):
-  3-min Heikin Ashi on the ATM CE and PE premium, Bollinger(20, 2) on HA close.
-  Premium touches the LOWER band, then the first GREEN HA candle -> buy above its HIGH.
-  SL = HA low of the preceding red candle - 1 point.
+Switched from options to the futures chart on 11 Dec 2026 (user: the fixed option
+strike kept drifting far OTM over the 15-hour MCX day and the premium decayed).
+Same HA-BB buy rules, applied to the near-month futures 3-min Heikin Ashi chart:
+  LONG  (was CE buy): HA low touches the LOWER band, then the first GREEN HA candle
+        -> buy above its HIGH. SL = HA low of the preceding red candle - 1 point.
+  SHORT (was PE buy): HA high touches the UPPER band, then the first RED HA candle
+        -> sell below its LOW. SL = HA high of the preceding green candle + 1 point.
   2 lots: lot 1 exits at 1:2, then lot 2 SL -> cost to cost, lot 2 exits at 1:3.
-  SL hit in BOTH CE and PE of a symbol -> no new trade in that symbol today.
-
-MCX specifics (user, 11 Dec 2026):
-  - runs from 09:00 IST; ATM strike fixed from the underlying futures price at ~09:01
-    (MCX has no NSE-style pre-open), kept for the whole day
-  - current (nearest) option expiry; an option series expiring TODAY is skipped
-  - square-off a few minutes before MCX close (23:55 IST in US winter, 23:30 in US summer)
+  One position per symbol at a time; an opposite signal cancels a not-yet-filled order.
+  SL hit on BOTH a long and a short of a symbol -> no new trade in it today.
+  Runs from 09:00 IST, square-off 5 min before MCX close (23:55 / 23:30 in US summer).
 
 GitHub kills a job at 6 hours and the Dhan token (24h, refreshed each evening) is read
 only when a job starts, so the day runs as a chain of short jobs that hand a state file
@@ -54,9 +53,10 @@ TF_MIN = 3
 SL_BUFFER = 1.0
 TICK = 0.05
 POLL_GAP = 3.6
-LOG_CSV = "data/mcx_ha_bb_paper_trades.csv"
+LOG_CSV = "data/mcx_fut_paper_trades.csv"
 STATUS_JSON = "data/mcx_habb_status.json"
 STATE_JSON = os.environ.get("MCX_STATE", "mcx_state.json")
+FMT = "fut-v1"
 
 # lot = quantity multiplier of one lot (Crude 100 barrels, Natural Gas 1250 mmBtu)
 SYMBOLS = {
@@ -299,6 +299,14 @@ class Series:
         var = sum((x - m) ** 2 for x in w) / BB_N
         return m - BB_K * (var ** 0.5)
 
+    def upper_band(self, ha, i):
+        if i + 1 < BB_N:
+            return None
+        w = [x["hc"] for x in ha[i + 1 - BB_N:i + 1]]
+        m = sum(w) / BB_N
+        var = sum((x - m) ** 2 for x in w) / BB_N
+        return m + BB_K * (var ** 0.5)
+
     def dump(self):
         return [dict(t=b["t"].isoformat(), o=b["o"], h=b["h"], l=b["l"], c=b["c"]) for b in self.bars]
 
@@ -310,13 +318,13 @@ class Series:
         return s
 
 
-def history_bars(secid):
-    """Today's 1-min candles of one option from Dhan, folded into completed 3-min bars."""
+def history_bars(secid, instrument="FUTCOM"):
+    """Today's 1-min candles of one contract from Dhan, folded into completed 3-min bars."""
     if not secid:
         return []
     n = now()
     d = dhan("/charts/intraday", {"securityId": str(secid), "exchangeSegment": SEG,
-                                   "instrument": "OPTFUT", "interval": "1", "oi": False,
+                                   "instrument": instrument, "interval": "1", "oi": False,
                                    "fromDate": f"{DAY} 09:00:00",
                                    "toDate": n.strftime("%Y-%m-%d %H:%M:%S")})
     time.sleep(POLL_GAP)
@@ -346,17 +354,19 @@ def history_bars(secid):
     return [bars[k] for k in sorted(bars)]
 
 
+
 # ------------------------------------------------------------------ trades
 class Trade:
-    F = ("sym", "strike", "opt", "entry", "sl", "lot", "risk", "t1", "t2", "lot2_sl", "filled",
+    F = ("sym", "fut", "side", "entry", "sl", "lot", "risk", "t1", "t2", "lot2_sl", "filled",
          "lot1_exit", "lot2_exit", "signal_time", "fill_time", "outcome")
 
-    def __init__(self, sym, strike, opt, entry, sl, lot):
-        self.sym, self.strike, self.opt = sym, strike, opt
+    def __init__(self, sym, fut, side, entry, sl, lot):
+        self.sym, self.fut, self.side = sym, fut, side
         self.entry, self.sl, self.lot = entry, sl, lot
-        self.risk = round(entry - sl, 2)
-        self.t1 = round(entry + RR1 * self.risk, 2)
-        self.t2 = round(entry + RR2 * self.risk, 2)
+        sgn = 1 if side == "LONG" else -1
+        self.risk = round(abs(entry - sl), 2)
+        self.t1 = round(entry + sgn * RR1 * self.risk, 2)
+        self.t2 = round(entry + sgn * RR2 * self.risk, 2)
         self.lot2_sl = sl
         self.filled = False
         self.lot1_exit = self.lot2_exit = None
@@ -365,47 +375,54 @@ class Trade:
         self.outcome = None
 
     def head(self):
-        return f"<b>BUY {self.sym} {self.strike} {self.opt}</b>"
+        return f"<b>{self.side} {self.sym} FUT ({self.fut})</b>"
+
+    def pts(self, px):
+        return (px - self.entry) if self.side == "LONG" else (self.entry - px)
 
     def alert_signal(self):
         u = SYMBOLS[self.sym]["unit"]
-        tg(f"\U0001f4e2 MCX SIGNAL (paper)\n{self.head()}\n"
-           f"Buy above: {self.entry}\nSL: {self.sl}  (risk {self.risk})\n"
+        word = "Buy above" if self.side == "LONG" else "Sell below"
+        tg(f"\U0001f4e2 MCX FUT SIGNAL (paper)\n{self.head()}\n"
+           f"{word}: {self.entry}\nSL: {self.sl}  (risk {self.risk})\n"
            f"T1 1:2 = {self.t1}\nT2 1:3 = {self.t2}\n"
            f"Qty: 2 lot (2 x {self.lot} {u})")
 
+    def _hit_adverse(self, bar, lvl):
+        return bar["l"] <= lvl if self.side == "LONG" else bar["h"] >= lvl
+
+    def _hit_fav(self, bar, lvl):
+        return bar["h"] >= lvl if self.side == "LONG" else bar["l"] <= lvl
+
     def on_bar(self, bar):
-        hi, lo = bar["h"], bar["l"]
         if not self.filled:
-            if hi < self.entry:
+            if not self._hit_fav(bar, self.entry):
                 return False
             self.filled = True
             self.fill_time = bar["t"].strftime("%H:%M")
-            tg(f"✅ MCX ENTRY filled (paper)\n{self.head()} @ {self.entry}\n"
+            tg(f"✅ MCX FUT ENTRY filled (paper)\n{self.head()} @ {self.entry}\n"
                f"SL {self.sl} | T1 {self.t1} | T2 {self.t2}")
         if self.lot1_exit is None:
-            if lo <= self.sl:
+            if self._hit_adverse(bar, self.sl):
                 self.lot1_exit = self.lot2_exit = self.sl
                 self.outcome = "SL hit"
-                tg(f"❌ MCX SL HIT (paper)\n{self.head()} @ {self.sl}\n"
-                   f"Loss: {round((self.sl - self.entry) * self.lot * 2, 2)}")
+                tg(f"❌ MCX FUT SL HIT (paper)\n{self.head()} @ {self.sl}\nLoss: {self.gross():,.0f}")
                 return True
-            if hi >= self.t1:
+            if self._hit_fav(bar, self.t1):
                 self.lot1_exit = self.t1
                 self.lot2_sl = self.entry
-                tg(f"\U0001f3af MCX T1 HIT 1:2 (paper)\n{self.head()} @ {self.t1}\n"
+                tg(f"\U0001f3af MCX FUT T1 HIT 1:2 (paper)\n{self.head()} @ {self.t1}\n"
                    f"Lot 1 booked. Lot 2 SL -> cost to cost ({self.entry}). Target {self.t2}")
             return False
-        if lo <= self.lot2_sl:
+        if self._hit_adverse(bar, self.lot2_sl):
             self.lot2_exit = self.lot2_sl
             self.outcome = "T1 hit, lot2 cost-to-cost"
-            tg(f"⚪ MCX lot 2 exited at cost to cost (paper)\n{self.head()} @ {self.lot2_sl}")
+            tg(f"⚪ MCX FUT lot 2 exited at cost to cost (paper)\n{self.head()} @ {self.lot2_sl}")
             return True
-        if hi >= self.t2:
+        if self._hit_fav(bar, self.t2):
             self.lot2_exit = self.t2
             self.outcome = "T2 hit"
-            tg(f"\U0001f3c6 MCX T2 HIT 1:3 (paper)\n{self.head()} @ {self.t2}\n"
-               f"Total: {self.gross():,.0f}")
+            tg(f"\U0001f3c6 MCX FUT T2 HIT 1:3 (paper)\n{self.head()} @ {self.t2}\nTotal: {self.gross():,.0f}")
             return True
         return False
 
@@ -423,52 +440,50 @@ class Trade:
         if self.lot1_exit is None:
             return 0.0
         l2 = self.lot2_exit if self.lot2_exit is not None else self.lot1_exit
-        return round((self.lot1_exit - self.entry + l2 - self.entry) * self.lot, 2)
+        return round((self.pts(self.lot1_exit) + self.pts(l2)) * self.lot, 2)
 
     def row(self):
-        return [DAY, self.sym, self.strike, self.opt, self.signal_time, self.fill_time or "",
+        return [DAY, self.sym, self.fut, self.side, self.signal_time, self.fill_time or "",
                 self.entry, self.sl, self.risk, self.t1, self.t2,
                 "" if self.lot1_exit is None else self.lot1_exit,
                 "" if self.lot2_exit is None else self.lot2_exit,
-                2 * self.lot, self.gross(), self.outcome or "no fill", "BUY"]
+                2 * self.lot, self.gross(), self.outcome or "no fill"]
 
     def dump(self):
         return {k: getattr(self, k) for k in self.F}
 
     @classmethod
     def load(cls, d):
-        t = cls(d["sym"], d["strike"], d["opt"], d["entry"], d["sl"], d["lot"])
+        t = cls(d["sym"], d["fut"], d["side"], d["entry"], d["sl"], d["lot"])
         for k in cls.F:
             setattr(t, k, d[k])
         return t
 
 
 def write_log(tr):
-    """Every trade goes to the combined MCX log and to its own commodity's file
-    (data/mcx_crudeoil_paper_trades.csv, data/mcx_naturalgas_paper_trades.csv)."""
+    """Every trade goes to the combined MCX futures log and to its own commodity's file."""
     os.makedirs("data", exist_ok=True)
-    for path in (LOG_CSV, f"data/mcx_{tr.sym.lower()}_paper_trades.csv"):
+    for path in (LOG_CSV, f"data/mcx_fut_{tr.sym.lower()}_paper_trades.csv"):
         new = not os.path.exists(path)
         with open(path, "a", newline="") as f:
             w = csv.writer(f)
             if new:
-                w.writerow(["date", "symbol", "strike", "opt", "signal_time", "fill_time", "entry", "sl",
-                            "risk", "t1", "t2", "lot1_exit", "lot2_exit", "qty", "gross_pnl", "outcome",
-                            "side"])
+                w.writerow(["date", "symbol", "contract", "side", "signal_time", "fill_time", "entry",
+                            "sl", "risk", "t1", "t2", "lot1_exit", "lot2_exit", "qty", "gross_pnl",
+                            "outcome"])
             w.writerow(tr.row())
 
 
 # ------------------------------------------------------------------ state
 def save_state(state):
-    out = {"day": DAY, "syms": {}}
+    out = {"day": DAY, "fmt": FMT, "syms": {}}
     for sym, st in state.items():
         out["syms"][sym] = dict(
-            under=st["under"], expiry=st["expiry"], strike=st["strike"], key=st["key"],
-            spot=st["spot"], secid=st["secid"], sl_hits=sorted(st["sl_hits"]),
-            stopped=st["stopped"], armed=st["armed"], done=st["done"],
-            bars={o: s.dump() for o, s in st["series"].items()},
+            under=st["under"], expiry=st["expiry"], fut=st["fut"], spot=st["spot"],
+            sl_hits=sorted(st["sl_hits"]), stopped=st["stopped"], armed=st["armed"],
+            done=st["done"], bars=st["series"].dump(),
             trades=[t.dump() for t in st["trades"]],
-            open={o: t.dump() for o, t in st["open"].items()})
+            open=st["open"].dump() if st["open"] else None)
     with open(STATE_JSON, "w") as f:
         json.dump(out, f)
     log("state saved")
@@ -481,20 +496,20 @@ def load_state():
         d = json.load(f)
     if d.get("day") != DAY:
         return None
+    if d.get("fmt") != FMT:
+        log("old option-format state found - starting the futures engine fresh")
+        return None
     state = {}
     for sym, v in d["syms"].items():
         state[sym] = dict(
-            under=v["under"], expiry=v["expiry"], strike=v["strike"], key=v["key"], spot=v["spot"],
-            secid=v["secid"], sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"],
-            done=v.get("done", False),
-            series={o: Series.load(raw) for o, raw in v["bars"].items()},
-            trades=[Trade.load(t) for t in v["trades"]],
-            open={o: Trade.load(t) for o, t in v["open"].items()})
+            under=v["under"], expiry=v["expiry"], fut=v["fut"], spot=v["spot"],
+            sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"], done=v["done"],
+            series=Series.load(v["bars"]), trades=[Trade.load(t) for t in v["trades"]],
+            open=Trade.load(v["open"]) if v.get("open") else None)
     return state
 
 
 def push_status(info):
-    """Commit a small status file right away so the setup can be checked without logs."""
     try:
         os.makedirs("data", exist_ok=True)
         with open(STATUS_JSON, "w") as f:
@@ -516,143 +531,118 @@ def init_day():
         log("waiting for", STRIKE_T)
         while mins_now() < hm(STRIKE_T):
             time.sleep(15)
-    late = mins_now() > hm(STRIKE_T) + 5
     inst = load_instruments()
     if not inst:
-        tg("⚠️ MCX HA-BB paper: Dhan scrip master nahi mila — aaj ka run shuru nahi hua.")
+        tg("⚠️ MCX FUT HA-BB paper: Dhan scrip master nahi mila — aaj ka run shuru nahi hua.")
         push_status(dict(day=DAY, ok=False, why="scrip master"))
         return None
-    state, info, lines = {}, dict(day=DAY, at=now().strftime("%H:%M"), syms={}), []
+    state, info, lines = {}, dict(day=DAY, at=now().strftime("%H:%M"), mode="futures", syms={}), []
     for sym in SYMBOLS:
+        # the option chain of the near series is only used as the live price feed of its
+        # underlying futures contract (data.last_price)
         under, exp = pick_series(sym, inst)
-        info["syms"][sym] = dict(under=under, expiry=exp, futs=inst[sym]["fut"][:3])
+        info["syms"][sym] = dict(under=under, futs=inst[sym]["fut"][:3])
         if not under:
             info["syms"][sym]["err"] = LAST_ERR
             continue
         c = chain(dict(under=under, expiry=exp))
         time.sleep(POLL_GAP)
-        oc = ((c or {}).get("data") or {}).get("oc") or {}
         spot = ((c or {}).get("data") or {}).get("last_price")
-        if not oc or not spot:
+        if not spot:
             info["syms"][sym]["err"] = "chain: " + LAST_ERR
             continue
-        keys = []
-        for k in oc:
-            try:
-                keys.append((abs(float(k) - spot), float(k), k))
-            except ValueError:
-                pass
-        _, strike, key = min(keys)
-        strike = int(strike) if float(strike).is_integer() else strike
-        secid, series = {}, {}
-        for opt in ("CE", "PE"):
-            leg = oc[key].get(opt.lower()) or {}
-            sid = leg.get("security_id") or inst[sym]["opt"].get(f"{exp}|{round(float(strike), 2)}|{opt}")
-            secid[opt] = sid
-            s = Series()
-            s.bars = history_bars(sid)
-            series[opt] = s
-        state[sym] = dict(under=under, expiry=exp, strike=strike, key=key, spot=spot, secid=secid,
-                          series=series, trades=[], open={}, sl_hits=set(), stopped=False,
-                          armed={}, done=False)
-        hist = {o: len(s.bars) for o, s in series.items()}
-        info["syms"][sym].update(strike=strike, spot=spot, secid=secid, hist_bars=hist)
-        lines.append(f"{sym}: fut {spot} -> <b>{strike}</b> CE &amp; PE (exp {exp})")
-        log(sym, "ready", strike, exp, hist)
+        fexp = next((e for e, i in inst[sym]["fut"] if i == under), "")
+        try:
+            fut = datetime.strptime(fexp, "%Y-%m-%d").strftime("%d%b").upper()
+        except ValueError:
+            fut = fexp
+        s = Series()
+        s.bars = history_bars(under, "FUTCOM")
+        state[sym] = dict(under=under, expiry=exp, fut=fut, spot=spot, series=s, trades=[],
+                          open=None, sl_hits=set(), stopped=False, armed={}, done=False)
+        info["syms"][sym].update(fut=fut, fut_expiry=fexp, spot=spot, hist_bars=len(s.bars))
+        lines.append(f"{sym} FUT ({fut}): {spot}")
+        log(sym, "ready", fut, spot, len(s.bars))
     info["ok"] = bool(state)
     push_status(info)
     if not state:
         why = " Dhan token rejected — DHAN_ACCESS_TOKEN update karein." if AUTH_FAIL else \
-              f" Option chain nahi mila. {LAST_ERR[:120]}"
-        tg("⚠️ MCX HA-BB paper: aaj ki watchlist nahi ban payi." + why)
+              f" Futures price nahi mila. {LAST_ERR[:120]}"
+        tg("⚠️ MCX FUT HA-BB paper: aaj ka setup nahi ban paya." + why)
         return None
-    warm = min(len(s.bars) for st in state.values() for s in st["series"].values())
+    warm = min(len(st["series"].bars) for st in state.values())
     ready = "Bollinger abhi se ready (aaj ki candles Dhan se li)" if warm >= BB_N else \
         f"Bollinger ~{(BB_N - warm) * TF_MIN} min baad ready"
-    lt = f"\n⚠️ Late start — strike {now():%H:%M} ke price se fix hua, 09:01 se nahi." if late else ""
     sq = squareoff_t()
-    tg("\U0001f514 <b>MCX HA + Bollinger paper test (BUY)</b>\n" + "\n".join(lines) + lt +
+    tg("\U0001f514 <b>MCX FUTURES HA + Bollinger paper test</b>\n" + "\n".join(lines) +
        f"\n\n{TF_MIN}-min Heikin Ashi, BB({BB_N},{int(BB_K)}) — {ready}"
-       "\nLower band touch → first green HA candle → buy above its high"
-       f"\nSL = swing low − {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost | 2 lot"
+       "\n<b>LONG</b>: lower band touch → first green HA candle → buy above its high"
+       "\n<b>SHORT</b>: upper band touch → first red HA candle → sell below its low"
+       f"\nSL swing ± {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost | 2 lot"
        f"\nSquare-off {sq[0]:02d}:{sq[1]:02d}"
        "\n\n<i>Paper only. No orders placed.</i>")
     return state
 
 
 # ------------------------------------------------------------------ engine
-def handle_bar(st, sym, opt, ser):
+def handle_bar(st, sym, ser):
     ha = ser.ha()
     if not ha:
         return
     i = len(ha) - 1
     bar = ha[i]
-    tr = st["open"].get(opt)
+    tr = st["open"]
     if tr is not None and tr.on_bar(bar):
         st["trades"].append(tr)
-        st["open"].pop(opt, None)
+        st["open"] = None
         write_log(tr)
         if tr.outcome == "SL hit":
-            st["sl_hits"].add(opt)
-            if {"CE", "PE"} <= st["sl_hits"]:
+            st["sl_hits"].add(tr.side)
+            if {"LONG", "SHORT"} <= st["sl_hits"]:
                 st["stopped"] = True
-                tg(f"\U0001f6d1 <b>{sym} day stop</b>\nCE aur PE dono me SL hit. Aaj {sym} me naya trade nahi.")
-    if not ser.is_live() or opt in st["open"] or st["stopped"]:
+                tg(f"\U0001f6d1 <b>{sym} day stop</b>\nLONG aur SHORT dono me SL hit. Aaj {sym} me naya trade nahi.")
+    if not ser.is_live() or st["stopped"]:
         return
-    lower = ser.lower_band(ha, i)
-    if lower is None:
+    if st["open"] is not None and st["open"].filled:
         return
-    if bar["hl"] <= lower:
-        st["armed"][opt] = i
-    if opt in st["armed"] and bar["green"]:
+    lo, up = ser.lower_band(ha, i), ser.upper_band(ha, i)
+    if lo is None:
+        return
+    if bar["hl"] <= lo:
+        st["armed"]["LONG"] = i
+    if bar["hh"] >= up:
+        st["armed"]["SHORT"] = i
+    new = None
+    if "LONG" in st["armed"] and bar["green"]:
         k = i - 1
         while k >= 0 and ha[k]["green"]:
             k -= 1
-        if k < 0:
+        st["armed"].pop("LONG", None)
+        if k >= 0:
+            e, s = round(bar["hh"] + TICK, 2), round(ha[k]["hl"] - SL_BUFFER, 2)
+            if e - s > 0:
+                new = Trade(sym, st["fut"], "LONG", e, s, SYMBOLS[sym]["lot"])
+    elif "SHORT" in st["armed"] and not bar["green"]:
+        k = i - 1
+        while k >= 0 and not ha[k]["green"]:
+            k -= 1
+        st["armed"].pop("SHORT", None)
+        if k >= 0:
+            e, s = round(bar["hl"] - TICK, 2), round(ha[k]["hh"] + SL_BUFFER, 2)
+            if s - e > 0:
+                new = Trade(sym, st["fut"], "SHORT", e, s, SYMBOLS[sym]["lot"])
+    if new is None:
+        return
+    old = st["open"]
+    if old is not None:                 # pending, not filled
+        if old.side == new.side:
             return
-        entry = round(bar["hh"] + TICK, 2)
-        sl = round(ha[k]["hl"] - SL_BUFFER, 2)
-        st["armed"].pop(opt, None)
-        if entry - sl > 0 and sl > 0:
-            t = Trade(sym, st["strike"], opt, entry, sl, SYMBOLS[sym]["lot"])
-            st["open"][opt] = t
-            t.alert_signal()
-
-
-def maybe_shift_atm(st, sym, spot, oc):
-    """Keep watching the ATM strike all day (MCX runs ~15 hours, so the 09:01 strike
-    drifts far OTM/ITM). When no trade of this symbol is open and the futures price
-    has moved at least one full strike away, switch both legs to the new ATM and
-    rebuild its 3-min candles from Dhan's 1-min history so Bollinger is ready at once."""
-    st["spot"] = spot
-    if st["open"]:
-        return
-    strikes = sorted({float(k) for k in oc if k.replace(".", "", 1).isdigit()})
-    if len(strikes) < 3:
-        return
-    step = min(b - a for a, b in zip(strikes, strikes[1:]) if b > a)
-    cur = float(st["strike"])
-    if abs(spot - cur) < step:
-        return
-    new = min(strikes, key=lambda k: abs(k - spot))
-    if new == cur:
-        return
-    key = next(k for k in oc if k.replace(".", "", 1).isdigit() and float(k) == new)
-    secid, series = {}, {}
-    for opt in ("CE", "PE"):
-        sid = (oc[key].get(opt.lower()) or {}).get("security_id")
-        secid[opt] = sid
-        s = Series()
-        s.bars = history_bars(sid)
-        series[opt] = s
-    old = st["strike"]
-    st.update(strike=int(new) if new.is_integer() else new, key=key, secid=secid,
-              series=series, armed={})
-    warm = min(len(x.bars) for x in series.values())
-    tg(f"\U0001f504 <b>{sym} ATM shift</b>: {old} → <b>{st['strike']}</b> (fut {spot})\n"
-       f"Ab naye strike ke CE &amp; PE dekhe ja rahe hain. "
-       + ("Bollinger ready." if warm >= BB_N else f"Bollinger ~{(BB_N - warm) * TF_MIN} min baad ready."))
-    log(sym, "ATM shift", old, "->", st["strike"], "bars", warm)
+        old.outcome = "cancelled (opposite signal)"
+        st["trades"].append(old)
+        write_log(old)
+        tg(f"\U0001f6ab MCX FUT pending order cancel (paper)\n{old.head()} @ {old.entry} — ulta signal aaya")
+    st["open"] = new
+    new.alert_signal()
 
 
 def poll_once(state, last_px):
@@ -662,45 +652,45 @@ def poll_once(state, last_px):
             continue
         c = chain(st)
         time.sleep(POLL_GAP)
-        data = (c or {}).get("data") or {}
-        oc = data.get("oc") or {}
-        if data.get("last_price") and oc:
-            maybe_shift_atm(st, sym, float(data["last_price"]), oc)
-        node = oc.get(st["key"]) or {}
-        ts = now()
-        for opt in ("CE", "PE"):
-            px = (node.get(opt.lower()) or {}).get("last_price")
-            if not px:
-                continue
-            last_px[(sym, opt)] = float(px)
-            ser = st["series"][opt]
-            if ser.sample(float(px), ts):
-                done += 1
-                handle_bar(st, sym, opt, ser)
+        px = ((c or {}).get("data") or {}).get("last_price")
+        if not px:
+            continue
+        px = float(px)
+        st["spot"] = px
+        last_px[sym] = px
+        if st["series"].sample(px, now()):
+            done += 1
+            handle_bar(st, sym, st["series"])
     return done
 
 
 def finish_day(state, last_px):
     for sym, st in state.items():
-        for opt, tr in list(st["open"].items()):
-            px = last_px.get((sym, opt))
-            if px is None and st["series"][opt].bars:
-                px = st["series"][opt].bars[-1]["c"]
+        tr = st["open"]
+        if tr is not None:
+            px = last_px.get(sym) or (st["series"].bars[-1]["c"] if st["series"].bars else None)
             if px is not None and tr.force_close(float(px)):
-                tg(f"\U0001f534 MCX EOD square-off (paper)\n{tr.head()} @ {px}")
+                tg(f"\U0001f534 MCX FUT EOD square-off (paper)\n{tr.head()} @ {px}")
             st["trades"].append(tr)
-            st["open"].pop(opt, None)
+            st["open"] = None
             write_log(tr)
     filled = [t for st in state.values() for t in st["trades"] if t.filled]
     if not filled:
-        tg(f"\U0001f4ca <b>MCX HA-BB paper {DAY}</b>\nAaj koi entry trigger nahi hui.")
+        tg(f"\U0001f4ca <b>MCX FUT HA-BB paper {DAY}</b>\nAaj koi entry trigger nahi hui.")
         return
     tot = sum(t.gross() for t in filled)
-    lines = [f"\U0001f4ca <b>MCX HA-BB paper {DAY}</b>", f"Trades: {len(filled)}   Gross: <b>{tot:,.0f}</b>", ""]
+    lines = [f"\U0001f4ca <b>MCX FUT HA-BB paper {DAY}</b>", f"Trades: {len(filled)}   Gross: <b>{tot:,.0f}</b>", ""]
     for t in filled:
-        lines.append(f"{t.sym} {t.strike} {t.opt} @ {t.entry} → {t.gross():,.0f}  ({t.outcome})")
+        lines.append(f"{t.side} {t.sym} @ {t.entry} → {t.gross():,.0f}  ({t.outcome})")
     lines.append("\n<i>Gross, before charges. Paper only.</i>")
     tg("\n".join(lines))
+
+
+def close_out(state, last_px):
+    finish_day(state, last_px)
+    for st in state.values():
+        st["done"] = True
+        st["open"] = None
 
 
 def segment(end_hhmm):
@@ -718,37 +708,30 @@ def segment(end_hhmm):
         log("day already finished")
         save_state(state)
         return
+    last_px = {}
     if mins_now() < end:
-        last_px, last_bar, auth_warned = {}, now(), False
+        last_bar, auth_warned = now(), False
         while mins_now() < end:
             if poll_once(state, last_px):
                 last_bar = now()
             if AUTH_FAIL:
                 if not auth_warned:
                     auth_warned = True
-                    tg("⚠️ MCX HA-BB paper: Dhan token reject ho gaya (expire?). "
+                    tg("⚠️ MCX FUT HA-BB paper: Dhan token reject ho gaya (expire?). "
                        "DHAN_ACCESS_TOKEN secret update karein — engine agle segment pe naya token le lega.")
                 time.sleep(60)
                 last_bar = now()
                 continue
             if (now() - last_bar).total_seconds() / 60.0 >= 30:
-                tg("⚠️ MCX HA-BB paper: 30 min se nayi candle nahi aayi — feed band lagti hai. Engine aaj ke liye band.")
+                tg("⚠️ MCX FUT HA-BB paper: 30 min se nayi candle nahi aayi — feed band lagti hai. Engine aaj ke liye band.")
                 last_seg = True
                 break
-            if all(st["stopped"] and not st["open"] for st in state.values()):
+            if all(st["stopped"] and st["open"] is None for st in state.values()):
                 log("all symbols stopped")
                 last_seg = True
                 break
-        if last_seg:
-            finish_day(state, last_px)
-            for st in state.values():
-                st["done"] = True
-                st["open"] = {}
-    elif last_seg and not all(st["done"] for st in state.values()):
-        finish_day(state, {})
-        for st in state.values():
-            st["done"] = True
-            st["open"] = {}
+    if last_seg:
+        close_out(state, last_px)
     save_state(state)
 
 
@@ -758,7 +741,7 @@ def main():
     if len(sys.argv) < 3 or sys.argv[1] != "segment":
         sys.exit(f"usage: {sys.argv[0]} segment HHMM")
     if not DHAN_TOKEN:
-        tg("⚠️ MCX HA-BB paper: DHAN_ACCESS_TOKEN missing.")
+        tg("⚠️ MCX FUT HA-BB paper: DHAN_ACCESS_TOKEN missing.")
         sys.exit(1)
     segment(sys.argv[2])
 
