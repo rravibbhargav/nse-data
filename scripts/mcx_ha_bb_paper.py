@@ -619,6 +619,42 @@ def handle_bar(st, sym, opt, ser):
             t.alert_signal()
 
 
+def maybe_shift_atm(st, sym, spot, oc):
+    """Keep watching the ATM strike all day (MCX runs ~15 hours, so the 09:01 strike
+    drifts far OTM/ITM). When no trade of this symbol is open and the futures price
+    has moved at least one full strike away, switch both legs to the new ATM and
+    rebuild its 3-min candles from Dhan's 1-min history so Bollinger is ready at once."""
+    st["spot"] = spot
+    if st["open"]:
+        return
+    strikes = sorted({float(k) for k in oc if k.replace(".", "", 1).isdigit()})
+    if len(strikes) < 3:
+        return
+    step = min(b - a for a, b in zip(strikes, strikes[1:]) if b > a)
+    cur = float(st["strike"])
+    if abs(spot - cur) < step:
+        return
+    new = min(strikes, key=lambda k: abs(k - spot))
+    if new == cur:
+        return
+    key = next(k for k in oc if k.replace(".", "", 1).isdigit() and float(k) == new)
+    secid, series = {}, {}
+    for opt in ("CE", "PE"):
+        sid = (oc[key].get(opt.lower()) or {}).get("security_id")
+        secid[opt] = sid
+        s = Series()
+        s.bars = history_bars(sid)
+        series[opt] = s
+    old = st["strike"]
+    st.update(strike=int(new) if new.is_integer() else new, key=key, secid=secid,
+              series=series, armed={})
+    warm = min(len(x.bars) for x in series.values())
+    tg(f"\U0001f504 <b>{sym} ATM shift</b>: {old} → <b>{st['strike']}</b> (fut {spot})\n"
+       f"Ab naye strike ke CE &amp; PE dekhe ja rahe hain. "
+       + ("Bollinger ready." if warm >= BB_N else f"Bollinger ~{(BB_N - warm) * TF_MIN} min baad ready."))
+    log(sym, "ATM shift", old, "->", st["strike"], "bars", warm)
+
+
 def poll_once(state, last_px):
     done = 0
     for sym, st in state.items():
@@ -626,7 +662,11 @@ def poll_once(state, last_px):
             continue
         c = chain(st)
         time.sleep(POLL_GAP)
-        node = (((c or {}).get("data") or {}).get("oc") or {}).get(st["key"]) or {}
+        data = (c or {}).get("data") or {}
+        oc = data.get("oc") or {}
+        if data.get("last_price") and oc:
+            maybe_shift_atm(st, sym, float(data["last_price"]), oc)
+        node = oc.get(st["key"]) or {}
         ts = now()
         for opt in ("CE", "PE"):
             px = (node.get(opt.lower()) or {}).get("last_price")
