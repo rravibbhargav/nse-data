@@ -731,6 +731,14 @@ def segment(end_hhmm):
         return
     last_px = {}
     if mins_now() < end:
+        # rebuild the candles from Dhan's own 1-min futures history at every segment
+        # start, so a gap between jobs (or a bad feed) never leaves broken bars behind
+        for sym, st in state.items():
+            hb = history_bars(st["under"], "FUTCOM")
+            if len(hb) >= BB_N:
+                st["series"] = Series()
+                st["series"].bars = hb
+                st["armed"] = {}
         probe = ltp_all(state)
         push_status(dict(day=DAY, at=now().strftime("%H:%M"), mode="futures", resumed=True,
                          ltp=probe, err=LAST_ERR if not probe else "",
