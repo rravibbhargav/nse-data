@@ -59,7 +59,11 @@ SELL_RR = 2.0           # sell target 1:2
 SL_BUFFER = 1.0
 TICK = 0.05
 POLL_GAP = 3.6          # seconds between any two option-chain calls (limit ~1 / 3s)
-LOG_CSV = "data/ha_bb_paper_trades.csv"
+LOG_CSV = "data/ha_bb_paper_trades.csv"          # BUY trades
+SELL_CSV = "data/ha_bb_selling_trades.csv"       # SELL (Nifty short) trades, own file
+SELL_HDR = ["date", "symbol", "strike", "opt", "signal_time", "fill_time",
+            "sell_entry", "sl", "risk", "target", "lot1_exit", "lot2_exit",
+            "qty", "gross_pnl", "outcome", "cum_pnl"]
 
 SYMBOLS = {
     "NIFTY":  dict(scrip=13, seg="IDX_I", step=50,  lot=65),
@@ -767,29 +771,51 @@ def handle_bar(st, sym, opt, ser):
                 tr.alert_signal()
 
 
+def _sell_row(r, cum):
+    # r = Trade.row(): drop t2 (same as t1 for sells) and side, add running total
+    return r[:10] + r[11:16] + [round(cum, 2)]
+
+
+def write_sell_log(rows):
+    """SELL trades go to their own CSV with selling-only columns."""
+    os.makedirs("data", exist_ok=True)
+    new = not os.path.exists(SELL_CSV)
+    cum = 0.0
+    if not new:
+        with open(SELL_CSV, newline="") as f:
+            for d in csv.DictReader(f):
+                cum = float(d.get("cum_pnl") or cum)
+    out = []
+    for r in rows:
+        cum += float(r[14] or 0)
+        out.append(_sell_row(r, cum))
+    with open(SELL_CSV, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(SELL_HDR)
+        w.writerows(out)
+    log("wrote", len(out), "rows to", SELL_CSV)
+
+
 def write_log(rows):
     if not rows:
         return
+    buys = [r for r in rows if r[-1] != "SELL"]
+    sells = [r for r in rows if r[-1] == "SELL"]
+    if sells:
+        write_sell_log(sells)
+    if not buys:
+        return
     os.makedirs("data", exist_ok=True)
     new = not os.path.exists(LOG_CSV)
-    if not new:
-        # one-time migration: older rows (all BUY, 1-min era) get a side column
-        with open(LOG_CSV, newline="") as f:
-            old = list(csv.reader(f))
-        if old and "side" not in old[0]:
-            old[0].append("side")
-            for r in old[1:]:
-                r.append("BUY")
-            with open(LOG_CSV, "w", newline="") as f:
-                csv.writer(f).writerows(old)
     with open(LOG_CSV, "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["date", "symbol", "strike", "opt", "signal_time", "fill_time",
                         "entry", "sl", "risk", "t1", "t2", "lot1_exit", "lot2_exit",
                         "qty", "gross_pnl", "outcome", "side"])
-        w.writerows(rows)
-    log("wrote", len(rows), "rows to", LOG_CSV)
+        w.writerows(buys)
+    log("wrote", len(buys), "rows to", LOG_CSV)
 
 
 def report(state, day):
