@@ -2,8 +2,8 @@
  "date_iso": "2026-12-11",
  "date_disp": "11-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-12T11:40:36.391504+05:30",
- "mode": "schedule",
+ "generated_at": "2026-12-12T22:11:04.357015+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2790,
   "adv": 1165,
@@ -223,135 +223,9 @@
  },
  "price_band": {
   "ok": true,
-  "count": 25,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "CKKRETAIL",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "ENNATURE",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "KAPSTON",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "ORCHASP",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "RETAIL",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "SGLRES",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "TIJARIA",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "UCAL",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "UNIVPHOTO",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "ACSTECH",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "AKI",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "BIRLAPREC",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "CURIS",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "CYBERMEDIA",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "ICDSLTD",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "JAINIK",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SECURKLOUD",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "SREEL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SRIKPRIND",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "TOTAL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "ARIES",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "KANORICHEM",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "LANCORHOL",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "MENNPIS",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "RBZJEWEL",
-    "old": "5",
-    "new": "20"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
