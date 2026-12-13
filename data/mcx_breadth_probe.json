@@ -1,0 +1,1208 @@
+{
+ "run": "2026-12-13T14:56:43.306134",
+ "tests": [
+  {
+   "sym": "CRUDEOIL-18Dec2026-FUT",
+   "sid": "576264",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10846,
+   "first": "2026-09-15 03:33:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 774503.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-18Dec2026-FUT",
+   "sid": "576264",
+   "win": "2026-06-18..2026-09-15",
+   "n": 2917,
+   "first": "2026-08-17 09:59:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 1156.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-18Dec2026-FUT",
+   "sid": "576264",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-18Dec2026-FUT",
+   "sid": "576265",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10847,
+   "first": "2026-09-15 03:31:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 2760366.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-18Dec2026-FUT",
+   "sid": "576265",
+   "win": "2026-06-18..2026-09-15",
+   "n": 5443,
+   "first": "2026-07-14 15:04:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 16920.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-18Dec2026-FUT",
+   "sid": "576265",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-28Dec2026-FUT",
+   "sid": "578249",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10846,
+   "first": "2026-09-15 03:35:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 2798385.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-28Dec2026-FUT",
+   "sid": "578249",
+   "win": "2026-06-18..2026-09-15",
+   "n": 8204,
+   "first": "2026-06-29 12:49:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 10535.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-28Dec2026-FUT",
+   "sid": "578249",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-28Dec2026-FUT",
+   "sid": "578250",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10846,
+   "first": "2026-09-15 03:35:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 4311550.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-28Dec2026-FUT",
+   "sid": "578250",
+   "win": "2026-06-18..2026-09-15",
+   "n": 9840,
+   "first": "2026-06-26 13:25:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 28596.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-28Dec2026-FUT",
+   "sid": "578250",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Jan2027-FUT",
+   "sid": "580377",
+   "win": "2026-09-15..2026-12-13",
+   "n": 9108,
+   "first": "2026-09-17 09:44:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 66209.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Jan2027-FUT",
+   "sid": "580377",
+   "win": "2026-06-18..2026-09-15",
+   "n": 110,
+   "first": "2026-09-09 14:23:00",
+   "last": "2026-09-14 17:55:00",
+   "volsum": 5.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Jan2027-FUT",
+   "sid": "580377",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Jan2027-FUT",
+   "sid": "580378",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10844,
+   "first": "2026-09-15 03:35:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 427488.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Jan2027-FUT",
+   "sid": "580378",
+   "win": "2026-06-18..2026-09-15",
+   "n": 4145,
+   "first": "2026-07-29 07:09:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 3304.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Jan2027-FUT",
+   "sid": "580378",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Jan2027-FUT",
+   "sid": "581135",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10836,
+   "first": "2026-09-15 03:31:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 469949.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Jan2027-FUT",
+   "sid": "581135",
+   "win": "2026-06-18..2026-09-15",
+   "n": 2155,
+   "first": "2026-08-24 08:50:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 391.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Jan2027-FUT",
+   "sid": "581135",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Jan2027-FUT",
+   "sid": "581136",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10842,
+   "first": "2026-09-15 03:33:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 836792.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Jan2027-FUT",
+   "sid": "581136",
+   "win": "2026-06-18..2026-09-15",
+   "n": 5371,
+   "first": "2026-07-30 16:09:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 3345.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Jan2027-FUT",
+   "sid": "581136",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Feb2027-FUT",
+   "sid": "582828",
+   "win": "2026-09-15..2026-12-13",
+   "n": 6817,
+   "first": "2026-09-18 10:26:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 5433.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Feb2027-FUT",
+   "sid": "582828",
+   "win": "2026-06-18..2026-09-15",
+   "n": 103,
+   "first": "2026-09-09 09:26:00",
+   "last": "2026-09-09 17:55:00",
+   "volsum": 5.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Feb2027-FUT",
+   "sid": "582828",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Feb2027-FUT",
+   "sid": "582833",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10829,
+   "first": "2026-09-15 03:40:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 80157.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Feb2027-FUT",
+   "sid": "582833",
+   "win": "2026-06-18..2026-09-15",
+   "n": 1658,
+   "first": "2026-08-24 13:53:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 715.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Feb2027-FUT",
+   "sid": "582833",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-23Feb2027-FUT",
+   "sid": "583829",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10783,
+   "first": "2026-09-15 05:31:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 105956.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-23Feb2027-FUT",
+   "sid": "583829",
+   "win": "2026-06-18..2026-09-15",
+   "n": 1824,
+   "first": "2026-08-27 05:17:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 186.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-23Feb2027-FUT",
+   "sid": "583829",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-23Feb2027-FUT",
+   "sid": "583830",
+   "win": "2026-09-15..2026-12-13",
+   "n": 10834,
+   "first": "2026-09-15 03:37:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 213404.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-23Feb2027-FUT",
+   "sid": "583830",
+   "win": "2026-06-18..2026-09-15",
+   "n": 2154,
+   "first": "2026-08-27 13:20:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 932.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-23Feb2027-FUT",
+   "sid": "583830",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Mar2027-FUT",
+   "sid": "584773",
+   "win": "2026-09-15..2026-12-13",
+   "n": 2226,
+   "first": "2026-11-17 05:17:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 172.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Mar2027-FUT",
+   "sid": "584773",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Mar2027-FUT",
+   "sid": "584773",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-21Jun2027-FUT",
+   "sid": "584774",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-21Jun2027-FUT",
+   "sid": "584774",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-21Jun2027-FUT",
+   "sid": "584774",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Sep2027-FUT",
+   "sid": "584775",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Sep2027-FUT",
+   "sid": "584775",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Sep2027-FUT",
+   "sid": "584775",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Mar2027-FUT",
+   "sid": "584776",
+   "win": "2026-09-15..2026-12-13",
+   "n": 9583,
+   "first": "2026-09-15 07:07:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 14783.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Mar2027-FUT",
+   "sid": "584776",
+   "win": "2026-06-18..2026-09-15",
+   "n": 131,
+   "first": "2026-09-15 07:07:00",
+   "last": "2026-09-15 17:55:00",
+   "volsum": 2.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Mar2027-FUT",
+   "sid": "584776",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-17Dec2027-FUT",
+   "sid": "584777",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-17Dec2027-FUT",
+   "sid": "584777",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-17Dec2027-FUT",
+   "sid": "584777",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-21Jun2027-FUT",
+   "sid": "584778",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-21Jun2027-FUT",
+   "sid": "584778",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-21Jun2027-FUT",
+   "sid": "584778",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Sep2027-FUT",
+   "sid": "584779",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Sep2027-FUT",
+   "sid": "584779",
+   "win": "2026-06-18..2026-09-15",
+   "n": 161,
+   "first": "2026-09-11 10:04:00",
+   "last": "2026-09-14 17:55:00",
+   "volsum": 4.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Sep2027-FUT",
+   "sid": "584779",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-17Dec2027-FUT",
+   "sid": "584780",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-17Dec2027-FUT",
+   "sid": "584780",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-17Dec2027-FUT",
+   "sid": "584780",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Mar2028-FUT",
+   "sid": "585909",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Mar2028-FUT",
+   "sid": "585909",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-20Mar2028-FUT",
+   "sid": "585909",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Mar2028-FUT",
+   "sid": "585910",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Mar2028-FUT",
+   "sid": "585910",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-20Mar2028-FUT",
+   "sid": "585910",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Mar2027-FUT",
+   "sid": "586585",
+   "win": "2026-09-15..2026-12-13",
+   "n": 8659,
+   "first": "2026-09-29 06:09:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 25559.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Mar2027-FUT",
+   "sid": "586585",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25Mar2027-FUT",
+   "sid": "586585",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Mar2027-FUT",
+   "sid": "586586",
+   "win": "2026-09-15..2026-12-13",
+   "n": 6411,
+   "first": "2026-09-29 17:52:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 8442.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Mar2027-FUT",
+   "sid": "586586",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25Mar2027-FUT",
+   "sid": "586586",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Apr2027-FUT",
+   "sid": "588645",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Apr2027-FUT",
+   "sid": "588645",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19Apr2027-FUT",
+   "sid": "588645",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Apr2027-FUT",
+   "sid": "588646",
+   "win": "2026-09-15..2026-12-13",
+   "n": 2872,
+   "first": "2026-11-18 04:45:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 1125.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Apr2027-FUT",
+   "sid": "588646",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19Apr2027-FUT",
+   "sid": "588646",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-27Apr2027-FUT",
+   "sid": "590145",
+   "win": "2026-09-15..2026-12-13",
+   "n": 2061,
+   "first": "2026-11-20 17:13:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 398.0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-27Apr2027-FUT",
+   "sid": "590145",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-27Apr2027-FUT",
+   "sid": "590145",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-27Apr2027-FUT",
+   "sid": "590146",
+   "win": "2026-09-15..2026-12-13",
+   "n": 3297,
+   "first": "2026-10-28 08:25:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 1844.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-27Apr2027-FUT",
+   "sid": "590146",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-27Apr2027-FUT",
+   "sid": "590146",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19May2027-FUT",
+   "sid": "593665",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19May2027-FUT",
+   "sid": "593665",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOIL-19May2027-FUT",
+   "sid": "593665",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19May2027-FUT",
+   "sid": "593666",
+   "win": "2026-09-15..2026-12-13",
+   "n": 215,
+   "first": "2026-12-08 13:20:00",
+   "last": "2026-12-11 18:20:00",
+   "volsum": 7.0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19May2027-FUT",
+   "sid": "593666",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "CRUDEOILM-19May2027-FUT",
+   "sid": "593666",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25May2027-FUT",
+   "sid": "595465",
+   "win": "2026-09-15..2026-12-13",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25May2027-FUT",
+   "sid": "595465",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATURALGAS-25May2027-FUT",
+   "sid": "595465",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25May2027-FUT",
+   "sid": "595466",
+   "win": "2026-09-15..2026-12-13",
+   "n": 221,
+   "first": "2026-11-26 14:44:00",
+   "last": "2026-12-01 18:20:00",
+   "volsum": 9.0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25May2027-FUT",
+   "sid": "595466",
+   "win": "2026-06-18..2026-09-15",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "NATGASMINI-25May2027-FUT",
+   "sid": "595466",
+   "win": "2026-03-21..2026-06-18",
+   "n": 0,
+   "first": null,
+   "last": null,
+   "volsum": 0,
+   "err": ""
+  },
+  {
+   "sym": "daily expiryCode0",
+   "sid": "576264",
+   "n": 263,
+   "first": "2025-12-07 18:30:00",
+   "err": ""
+  },
+  {
+   "sym": "daily expiryCode0",
+   "sid": "578249",
+   "n": 263,
+   "first": "2025-12-07 18:30:00",
+   "err": ""
+  }
+ ],
+ "token_ok": true,
+ "last_err": "",
+ "scrip_rows": [
+  {
+   "SEM_SMST_SECURITY_ID": "576264",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-18Dec2026-FUT",
+   "SEM_EXPIRY_DATE": "2026-12-18 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "576265",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-18Dec2026-FUT",
+   "SEM_EXPIRY_DATE": "2026-12-18 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "578249",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-28Dec2026-FUT",
+   "SEM_EXPIRY_DATE": "2026-12-28 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "578250",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-28Dec2026-FUT",
+   "SEM_EXPIRY_DATE": "2026-12-28 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "580377",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-19Jan2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-01-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "580378",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-19Jan2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-01-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "581135",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-25Jan2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-01-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "581136",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-25Jan2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-01-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "582828",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-19Feb2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-02-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "582833",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-19Feb2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-02-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "583829",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-23Feb2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-02-23 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "583830",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-23Feb2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-02-23 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584773",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-19Mar2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-03-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584774",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-21Jun2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-06-21 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584775",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-20Sep2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-09-20 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584776",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-19Mar2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-03-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584777",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-17Dec2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-12-17 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584778",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-21Jun2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-06-21 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584779",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-20Sep2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-09-20 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "584780",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-17Dec2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-12-17 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "585909",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-20Mar2028-FUT",
+   "SEM_EXPIRY_DATE": "2028-03-20 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "585910",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-20Mar2028-FUT",
+   "SEM_EXPIRY_DATE": "2028-03-20 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "586585",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-25Mar2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-03-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "586586",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-25Mar2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-03-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "588645",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-19Apr2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-04-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "588646",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-19Apr2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-04-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "590145",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-27Apr2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-04-27 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "590146",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-27Apr2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-04-27 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "593665",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOIL-19May2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-05-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "593666",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "CRUDEOILM-19May2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-05-19 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "595465",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATURALGAS-25May2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-05-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  },
+  {
+   "SEM_SMST_SECURITY_ID": "595466",
+   "SEM_INSTRUMENT_NAME": "FUTCOM",
+   "SEM_TRADING_SYMBOL": "NATGASMINI-25May2027-FUT",
+   "SEM_EXPIRY_DATE": "2027-05-25 23:30:00",
+   "SEM_LOT_UNITS": "1.0"
+  }
+ ],
+ "mcx_index_rows": []
+}
