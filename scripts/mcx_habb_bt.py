@@ -182,6 +182,7 @@ def main(only_day=None):
             used.append(day.isoformat())
         cover[sym] = dict(days=len(used), thin_days_skipped=skipped, first=used[0] if used else None,
                           last=used[-1] if used else None)
+    allt.sort(key=lambda t: (t["date"], t["fill"] or t["signal"]))
     res = {"coverage": cover, "ALL": stats(allt)}
     for sym in data:
         res[sym] = stats([t for t in allt if t["sym"] == sym])
