@@ -1,0 +1,85 @@
+{
+ "rows": 1950380,
+ "jobs": 2976,
+ "fails": [
+  [
+   "2026-06-18",
+   "PUT",
+   "ATM+7",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-06-23",
+   "CALL",
+   "ATM-9",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-06-29",
+   "PUT",
+   "ATM+1",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-07-15",
+   "CALL",
+   "ATM-5",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-07-27",
+   "CALL",
+   "ATM-7",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-08-06",
+   "PUT",
+   "ATM+5",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-08-10",
+   "PUT",
+   "ATM+8",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-08-27",
+   "PUT",
+   "ATM+4",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-08-28",
+   "PUT",
+   "ATM+2",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-09-08",
+   "CALL",
+   "ATM-2",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-09-08",
+   "PUT",
+   "ATM+10",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-09-28",
+   "CALL",
+   "ATM-6",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ],
+  [
+   "2026-11-02",
+   "CALL",
+   "ATM-9",
+   "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling"
+  ]
+ ],
+ "nfails": 13
+}
