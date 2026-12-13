@@ -8,15 +8,15 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: Run
         env:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
         run: |
-          MODE=$(cat .github/kick-mcx-breadth | head -1)
-          python3 scripts/mcx_breadth_${MODE}.py
+          read MODE ARGS < .github/kick-mcx-breadth
+          python3 scripts/mcx_breadth_${MODE}.py $ARGS
           git config user.name nse-bot; git config user.email nse-bot@users.noreply.github.com
           git add data/mcx_breadth_* ; git commit -m "MCX breadth backtest $MODE" || true
           git pull --rebase -X theirs || true; git push || true
