@@ -62,6 +62,8 @@ for n, sid in enumerate(range(a, b - 1, -1)):
                 hits["ids"][str(sid)] = dict(sym=name, first=min(s), last=max(s), days=len(s),
                                              vol=sum(v for _, v in s.values()))
                 print("HIT", sid, hits["ids"][str(sid)], flush=True)
+    if n % 300 == 299:
+        print('at', sid, round(time.time() - t0), 's', flush=True)
     if n % 800 == 799:
         hits["progress"] = [a, lo]
         save(hits)

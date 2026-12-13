@@ -15,6 +15,7 @@ jobs:
         env:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
         run: |
+          git config user.name nse-bot; git config user.email nse-bot@users.noreply.github.com
           read MODE ARGS < .github/kick-mcx-breadth
           python3 scripts/mcx_breadth_${MODE}.py $ARGS
           git config user.name nse-bot; git config user.email nse-bot@users.noreply.github.com
