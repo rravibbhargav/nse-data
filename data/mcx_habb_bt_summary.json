@@ -1,0 +1,102 @@
+{
+ "coverage": {
+  "CRUDEOIL": {
+   "days": 38,
+   "thin_days_skipped": 45,
+   "first": "2026-10-20",
+   "last": "2026-12-11"
+  },
+  "NATURALGAS": {
+   "days": 45,
+   "thin_days_skipped": 69,
+   "first": "2026-09-29",
+   "last": "2026-12-11"
+  }
+ },
+ "ALL": {
+  "trades": 350,
+  "wins": 150,
+  "win_pct": 42.9,
+  "gross": 506555,
+  "charges": 99039,
+  "net": 407516,
+  "max_dd": -90957,
+  "best_month": [
+   "2026-12",
+   252825
+  ],
+  "worst_month": [
+   "2026-10",
+   -28072
+  ],
+  "months": {
+   "2026-09": 5320,
+   "2026-10": -28072,
+   "2026-11": 177443,
+   "2026-12": 252825
+  },
+  "outcomes": {
+   "SL hit": 193,
+   "T2 hit": 83,
+   "T1 hit, lot2 cost-to-cost": 36,
+   "EOD close": 38
+  }
+ },
+ "CRUDEOIL": {
+  "trades": 198,
+  "wins": 87,
+  "win_pct": 43.9,
+  "gross": 313930,
+  "charges": 67874,
+  "net": 246056,
+  "max_dd": -54484,
+  "best_month": [
+   "2026-11",
+   121181
+  ],
+  "worst_month": [
+   "2026-10",
+   5508
+  ],
+  "months": {
+   "2026-10": 5508,
+   "2026-11": 121181,
+   "2026-12": 119367
+  },
+  "outcomes": {
+   "SL hit": 111,
+   "T2 hit": 49,
+   "T1 hit, lot2 cost-to-cost": 31,
+   "EOD close": 7
+  }
+ },
+ "NATURALGAS": {
+  "trades": 152,
+  "wins": 63,
+  "win_pct": 41.4,
+  "gross": 192625,
+  "charges": 31165,
+  "net": 161460,
+  "max_dd": -90957,
+  "best_month": [
+   "2026-12",
+   133458
+  ],
+  "worst_month": [
+   "2026-10",
+   -33580
+  ],
+  "months": {
+   "2026-09": 5320,
+   "2026-10": -33580,
+   "2026-11": 56261,
+   "2026-12": 133458
+  },
+  "outcomes": {
+   "SL hit": 82,
+   "T2 hit": 34,
+   "EOD close": 31,
+   "T1 hit, lot2 cost-to-cost": 5
+  }
+ }
+}
