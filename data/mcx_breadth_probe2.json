@@ -1,0 +1,158 @@
+[
+ {
+  "sid": "576264",
+  "extra": {
+   "expiryCode": 0
+  },
+  "win": "2026-07-01",
+  "n": 0,
+  "first_close": null,
+  "vol": 0,
+  "err": ""
+ },
+ {
+  "sid": "576264",
+  "extra": {
+   "expiryCode": 0
+  },
+  "win": "2026-10-01",
+  "n": 174,
+  "first_close": 8346.0,
+  "vol": 699.0,
+  "err": ""
+ },
+ {
+  "sid": "576264",
+  "extra": {
+   "expiryCode": 1
+  },
+  "win": "2026-07-01",
+  "n": 0,
+  "first_close": null,
+  "vol": 0,
+  "err": "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling API calls.'}"
+ },
+ {
+  "sid": "576264",
+  "extra": {
+   "expiryCode": 1
+  },
+  "win": "2026-10-01",
+  "n": 174,
+  "first_close": 8346.0,
+  "vol": 699.0,
+  "err": ""
+ },
+ {
+  "sid": "576264",
+  "extra": {},
+  "win": "2026-07-01",
+  "n": 0,
+  "first_close": null,
+  "vol": 0,
+  "err": "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling API calls.'}"
+ },
+ {
+  "sid": "576264",
+  "extra": {},
+  "win": "2026-10-01",
+  "n": 174,
+  "first_close": 8346.0,
+  "vol": 699.0,
+  "err": ""
+ },
+ {
+  "sid": "576264",
+  "daily_cont_jul": [
+   6525.0,
+   6540.0,
+   6568.0
+  ]
+ },
+ {
+  "sid": "576264",
+  "daily_own_jul": [
+   6525.0,
+   6540.0,
+   6568.0
+  ]
+ },
+ {
+  "sid": "578249",
+  "extra": {
+   "expiryCode": 0
+  },
+  "win": "2026-07-01",
+  "n": 211,
+  "first_close": 407.0,
+  "vol": 5.0,
+  "err": ""
+ },
+ {
+  "sid": "578249",
+  "extra": {
+   "expiryCode": 0
+  },
+  "win": "2026-10-01",
+  "n": 173,
+  "first_close": 359.5,
+  "vol": 2365.0,
+  "err": ""
+ },
+ {
+  "sid": "578249",
+  "extra": {
+   "expiryCode": 1
+  },
+  "win": "2026-07-01",
+  "n": 211,
+  "first_close": 407.0,
+  "vol": 5.0,
+  "err": ""
+ },
+ {
+  "sid": "578249",
+  "extra": {
+   "expiryCode": 1
+  },
+  "win": "2026-10-01",
+  "n": 173,
+  "first_close": 359.5,
+  "vol": 2365.0,
+  "err": ""
+ },
+ {
+  "sid": "578249",
+  "extra": {},
+  "win": "2026-07-01",
+  "n": 211,
+  "first_close": 407.0,
+  "vol": 5.0,
+  "err": ""
+ },
+ {
+  "sid": "578249",
+  "extra": {},
+  "win": "2026-10-01",
+  "n": 0,
+  "first_close": null,
+  "vol": 0,
+  "err": "{'errorType': 'Rate_Limit', 'errorCode': 'DH-904', 'errorMessage': 'Too many requests on server from single user breaching rate limits. Try throttling API calls.'}"
+ },
+ {
+  "sid": "578249",
+  "daily_cont_jul": [
+   306.8,
+   306.0,
+   310.4
+  ]
+ },
+ {
+  "sid": "578249",
+  "daily_own_jul": [
+   306.8,
+   306.0,
+   310.4
+  ]
+ }
+]
