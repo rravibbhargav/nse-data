@@ -1,0 +1,74 @@
+{
+ "start": "2026-06-11",
+ "end": "2026-12-11",
+ "days": 126,
+ "trades": 496,
+ "no_fill": 32,
+ "wins": 201,
+ "gross": 77012,
+ "charges": 43835,
+ "net": 33177,
+ "max_dd": -49027,
+ "by_outcome": {
+  "Target 1:2 hit": 142,
+  "EOD close": 76,
+  "SL hit": 278
+ },
+ "by_opt": {
+  "CE": 41712,
+  "PE": -8535
+ },
+ "tuesday_net": 28341,
+ "monthly": {
+  "2026-06": {
+   "trades": 56,
+   "wins": 20,
+   "gross": -12064,
+   "charges": 4742,
+   "net": -16806
+  },
+  "2026-07": {
+   "trades": 95,
+   "wins": 37,
+   "gross": 15684,
+   "charges": 7940,
+   "net": 7745
+  },
+  "2026-08": {
+   "trades": 88,
+   "wins": 38,
+   "gross": 25987,
+   "charges": 7052,
+   "net": 18935
+  },
+  "2026-09": {
+   "trades": 87,
+   "wins": 37,
+   "gross": 10335,
+   "charges": 7178,
+   "net": 3157
+  },
+  "2026-10": {
+   "trades": 72,
+   "wins": 29,
+   "gross": -598,
+   "charges": 7214,
+   "net": -7812
+  },
+  "2026-11": {
+   "trades": 65,
+   "wins": 22,
+   "gross": -6357,
+   "charges": 6586,
+   "net": -12943
+  },
+  "2026-12": {
+   "trades": 33,
+   "wins": 18,
+   "gross": 44024,
+   "charges": 3122,
+   "net": 40902
+  }
+ },
+ "skipped_days": []
+}
