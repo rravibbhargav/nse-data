@@ -49,26 +49,31 @@ hits["ref_days"] = {k: len(v) for k, v in ref.items()}
 print("ref", hits["ref_days"], flush=True)
 t0 = time.time()
 lo = a
-for n, sid in enumerate(range(a, b - 1, -1)):
-    if time.time() - t0 > 5.3 * 3600:
-        break
-    lo = sid
-    s = daily(sid)
-    time.sleep(0.22)
-    if len(s) >= 5:
-        for name, r in ref.items():
-            common = [d for d in s if d in r and r[d][0]]
-            if len(common) >= 5 and sum(abs(s[d][0] / r[d][0] - 1) < 0.06 for d in common) / len(common) > 0.8:
-                hits["ids"][str(sid)] = dict(sym=name, first=min(s), last=max(s), days=len(s),
-                                             vol=sum(v for _, v in s.values()))
-                print("HIT", sid, hits["ids"][str(sid)], flush=True)
-    if n % 300 == 299:
-        print('at', sid, round(time.time() - t0), 's', flush=True)
-    if n % 800 == 799:
+from concurrent.futures import ThreadPoolExecutor
+ids = list(range(a, b - 1, -1))
+CH = 400
+with ThreadPoolExecutor(4) as ex:
+    for k in range(0, len(ids), CH):
+        if time.time() - t0 > 5.2 * 3600:
+            break
+        chunk = ids[k:k + CH]
+        res = list(ex.map(daily, chunk))
+        for sid, s in zip(chunk, res):
+            if len(s) < 5:
+                continue
+            for name, r in ref.items():
+                common = [d for d in s if d in r and r[d][0]]
+                if len(common) >= 5 and sum(abs(s[d][0] / r[d][0] - 1) < 0.06 for d in common) / len(common) > 0.8:
+                    hits["ids"][str(sid)] = dict(sym=name, first=min(s), last=max(s), days=len(s),
+                                                 vol=sum(v for _, v in s.values()))
+                    print("HIT", sid, hits["ids"][str(sid)], flush=True)
+        lo = chunk[-1]
+        print("at", lo, round(time.time() - t0), "s", flush=True)
         hits["progress"] = [a, lo]
-        save(hits)
-        done = all(any(x["sym"] == k and x["last"] < stop_date and x["vol"] > 0 for x in hits["ids"].values())
-                   for k in ref)
+        if (k // CH) % 2 == 1:
+            save(hits)
+        done = all(any(x["sym"] == n and x["last"] < stop_date and x["vol"] > 0 for x in hits["ids"].values())
+                   for n in ref)
         if done:
             print("both symbols covered back to", stop_date)
             break
