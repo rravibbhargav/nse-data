@@ -1,0 +1,34 @@
+name: Nifty HA-BB selling backtest data
+
+on:
+  push:
+    paths:
+      - '.github/kick-habb-sell-bt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch Nifty option + index data
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: START="$(cat .github/kick-habb-sell-bt | head -1)" python3 scripts/nifty_habb_sell_fetch.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/nifty_rolling_1m_itm.csv.gz data/nifty_idx_1m.csv.gz data/nifty_habb_sell_fetch_log.json || true
+          git commit -m "HA-BB sell backtest data $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 10; done
