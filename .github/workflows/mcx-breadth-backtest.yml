@@ -17,7 +17,7 @@ jobs:
         run: |
           git config user.name nse-bot; git config user.email nse-bot@users.noreply.github.com
           read MODE ARGS < .github/kick-mcx-breadth
-          python3 scripts/mcx_breadth_${MODE}.py $ARGS
+          if [ -f scripts/${MODE}.py ]; then python3 scripts/${MODE}.py $ARGS; else python3 scripts/mcx_breadth_${MODE}.py $ARGS; fi
           git config user.name nse-bot; git config user.email nse-bot@users.noreply.github.com
-          git add data/mcx_breadth_* ; git commit -m "MCX breadth backtest $MODE" || true
+          git add data/mcx_breadth_* data/mcx_habb_* ; git commit -m "MCX breadth backtest $MODE" || true
           git pull --rebase -X theirs || true; git push || true
