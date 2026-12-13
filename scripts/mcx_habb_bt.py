@@ -28,10 +28,14 @@ def contracts():
     if os.path.exists("data/mcx_breadth_ids.json"):
         for sid, x in json.load(open("data/mcx_breadth_ids.json"))["ids"].items():
             ids[sid] = x["sym"]
+    live = defaultdict(list)
     for r in json.load(open("data/mcx_breadth_probe.json"))["scrip_rows"]:
         ts = r["SEM_TRADING_SYMBOL"]
         if r["SEM_INSTRUMENT_NAME"] == "FUTCOM" and (ts.startswith("CRUDEOIL-") or ts.startswith("NATURALGAS-")):
-            ids[r["SEM_SMST_SECURITY_ID"]] = ts.split("-")[0]
+            live[ts.split("-")[0]].append((r["SEM_EXPIRY_DATE"], r["SEM_SMST_SECURITY_ID"]))
+    for sym, xs in live.items():                 # only the two nearest live contracts trade enough
+        for _, sid in sorted(xs)[:2]:
+            ids[sid] = sym
     return ids
 
 
