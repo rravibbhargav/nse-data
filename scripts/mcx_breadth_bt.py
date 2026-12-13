@@ -29,7 +29,8 @@ E.tg = lambda *a, **k: None
 RISK = E.RISK
 MINILOT = {"CRUDEOIL": 10, "NATURALGAS": 250}
 RAW = "data/mcx_breadth_5m.csv.gz"
-DAYS = int(os.environ.get("BT_DAYS", "365"))
+DAYS = int(os.environ.get("BT_DAYS", "183"))
+VOL_FRAC = float(os.environ.get("VOL_FRAC", "0.25"))   # skip days the best contract was thin (not yet near-month)
 
 
 def contracts():
@@ -182,11 +183,16 @@ def backtest():
             for b in bars:
                 days[b["t"].date()][sid] = days[b["t"].date()].get(sid, 0) + b["v"]
         used = []
-        prev_close = None
+        top = sorted(max(v.values()) for d, v in days.items() if d.weekday() < 5)
+        floor = top[len(top) * 3 // 4] * VOL_FRAC if top else 0      # 75th pct day volume x frac
+        skipped = 0
         for day in sorted(days):
-            if day.weekday() >= 5:
+            if day.weekday() >= 5 or day < datetime.now(IST).date() - timedelta(days=DAYS):
                 continue
             sid = max(days[day], key=days[day].get)
+            if days[day][sid] < floor:
+                skipped += 1
+                continue
             bars = by_sid[sid]
             hist = [b for b in bars if b["t"].date() <= day and b["t"].date() >= day - timedelta(days=6)]
             tod = [b for b in hist if b["t"].date() == day and b["t"].hour >= 9]
@@ -199,7 +205,7 @@ def backtest():
             if pc and b920:
                 side = "LONG" if b920[0]["c"] > pc[-1]["c"] else "SHORT"
                 allt["dir"] += run_day(sym, day, tod, hist, [side])
-        cover[sym] = dict(days=len(used), first=used[0][0] if used else None, last=used[-1][0] if used else None,
+        cover[sym] = dict(days=len(used), thin_days_skipped=skipped, first=used[0][0] if used else None, last=used[-1][0] if used else None,
                           contracts=sorted({s for _, s in used}))
     res = {"coverage": cover}
     for v, tr in allt.items():
