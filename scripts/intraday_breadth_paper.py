@@ -166,6 +166,48 @@ def tg(msg):
                    capture_output=True, timeout=30)
 
 
+QUOTE_BATCH = 500           # chhote batch: ek call fail ho to poora data na jaaye
+QUOTE_RETRY_WAITS = (3, 6, 12, 20)   # rate-limit (805 / DH-904) pe ruk kar dobara
+
+
+def _is_rate_limited(d):
+    if not isinstance(d, dict):
+        return False
+    if d.get("errorCode") == "DH-904" or d.get("errorType") == "Rate_Limit":
+        return True
+    data = d.get("data")
+    return (d.get("status") == "failed" and isinstance(data, dict)
+            and ("805" in data or "Too many requests" in str(data)))
+
+
+def _quote_call(batch):
+    """Ek /marketfeed/quote call; rate limit aaye to backoff ke saath retry."""
+    body = json.dumps({"NSE_EQ": batch})
+    for attempt in range(len(QUOTE_RETRY_WAITS) + 1):
+        r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST",
+                            "https://api.dhan.co/v2/marketfeed/quote",
+                            "-H", "Content-Type: application/json",
+                            "-H", "Accept: application/json",
+                            "-H", f"access-token: {DHAN_TOKEN}",
+                            "-H", f"client-id: {DHAN_CLIENT}",
+                            "--data-binary", body],
+                           capture_output=True, text=True, timeout=45)
+        try:
+            d = json.loads(r.stdout)
+        except Exception:
+            d = None
+            log("quote parse fail", r.stdout[:250])
+        if d is not None and not _is_rate_limited(d):
+            return d
+        if attempt < len(QUOTE_RETRY_WAITS):
+            w = QUOTE_RETRY_WAITS[attempt]
+            log(f"quote rate-limit/parse fail, {w}s ruk kar retry {attempt + 1}")
+            time.sleep(w)
+        else:
+            log("quote fail after retries", str(d)[:250])
+    return d if isinstance(d, dict) else None
+
+
 def dhan_quote(symbols):
     """symbol -> dict(ltp, prev_close, pchg, vol). Dhan /v2/marketfeed/quote."""
     out = {}
@@ -183,20 +225,9 @@ def dhan_quote(symbols):
     if not ids:
         log("dhan quote: koi security id resolve nahi hui")
         return out
-    for i in range(0, len(ids), 900):
-        body = json.dumps({"NSE_EQ": ids[i:i + 900]})
-        r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST",
-                            "https://api.dhan.co/v2/marketfeed/quote",
-                            "-H", "Content-Type: application/json",
-                            "-H", "Accept: application/json",
-                            "-H", f"access-token: {DHAN_TOKEN}",
-                            "-H", f"client-id: {DHAN_CLIENT}",
-                            "--data-binary", body],
-                           capture_output=True, text=True, timeout=45)
-        try:
-            d = json.loads(r.stdout)
-        except Exception:
-            log("quote parse fail", r.stdout[:250])
+    for i in range(0, len(ids), QUOTE_BATCH):
+        d = _quote_call(ids[i:i + QUOTE_BATCH])
+        if d is None:
             time.sleep(1.1)
             continue
         seg = (d.get("data") or {}).get("NSE_EQ") or {}
@@ -639,6 +670,12 @@ def main():
     while True:
         now = datetime.now(IST)
         b = market_breadth()
+        for k in range(2):           # rate-limit ke baad 2 aur try, phir hi skip
+            if b:
+                break
+            log(f"breadth fail, 30s baad retry {k + 1}")
+            time.sleep(30)
+            b = market_breadth()
         if not b:
             why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
                    if (DHAN_TOKEN and not DHAN_CLIENT) else
