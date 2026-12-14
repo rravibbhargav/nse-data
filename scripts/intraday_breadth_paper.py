@@ -43,6 +43,13 @@ ADR_SHORT_MAX = 0.80           # ADR isse kam -> SHORT day
 ADR_LONG_MIN = 1.25            # ADR isse zyada -> LONG day
 BREADTH_POLL_START = (9, 20)   # pehla check
 BREADTH_POLL_END = (10, 0)     # iske baad bhi confirm na ho -> aaj NO TRADE
+# Dhan data API ka rate limit (1 req/sec) poore client-id pe shared hai, aur
+# subah HA-BB option + MCX engine bhi usi token se poll karte hain. Isliye
+# 14-Dec-2026 ko pehli hi quote call pe 805 "Too many requests" aaya aur poora
+# din skip ho gaya. Ab har batch backoff ke saath retry hota hai, aur ek
+# breadth failure se din khatam nahi hota - 10:00 tak RETRY_GAP pe dobara.
+QUOTE_BACKOFF = (4, 9, 20, 40, 60)   # 805 ke baad is gap se dobara (seconds)
+BREADTH_RETRY_GAP = 60               # breadth None aaye to itni der me retry
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 DHAN_TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "")
@@ -59,6 +66,20 @@ SECTOR_INDICES = [
 
 def log(*a):
     print(datetime.now(IST).strftime("%H:%M:%S"), *a, flush=True)
+
+
+# Dhan ne token reject kiya (808 / Authentication Failed) -> retry bekaar hai.
+QUOTE_AUTH_FAIL = False
+
+
+def _is_auth_fail(d):
+    t = str(d)
+    return "808" in str((d or {}).get("data", "")) or "Authentication Failed" in t
+
+
+def _is_rate_limit(d):
+    t = str(d)
+    return "805" in str((d or {}).get("data", "")) or "Too many requests" in t
 
 
 # ------------------------------------------------------- universe + live feed
@@ -183,25 +204,40 @@ def dhan_quote(symbols):
     if not ids:
         log("dhan quote: koi security id resolve nahi hui")
         return out
+    global QUOTE_AUTH_FAIL
     for i in range(0, len(ids), 900):
         body = json.dumps({"NSE_EQ": ids[i:i + 900]})
-        r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST",
-                            "https://api.dhan.co/v2/marketfeed/quote",
-                            "-H", "Content-Type: application/json",
-                            "-H", "Accept: application/json",
-                            "-H", f"access-token: {DHAN_TOKEN}",
-                            "-H", f"client-id: {DHAN_CLIENT}",
-                            "--data-binary", body],
-                           capture_output=True, text=True, timeout=45)
-        try:
-            d = json.loads(r.stdout)
-        except Exception:
-            log("quote parse fail", r.stdout[:250])
-            time.sleep(1.1)
-            continue
-        seg = (d.get("data") or {}).get("NSE_EQ") or {}
-        if not seg:
-            log("quote empty", str(d)[:250])
+        seg = {}
+        tries = len(QUOTE_BACKOFF) + 1
+        for attempt in range(tries):
+            r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST",
+                                "https://api.dhan.co/v2/marketfeed/quote",
+                                "-H", "Content-Type: application/json",
+                                "-H", "Accept: application/json",
+                                "-H", f"access-token: {DHAN_TOKEN}",
+                                "-H", f"client-id: {DHAN_CLIENT}",
+                                "--data-binary", body],
+                               capture_output=True, text=True, timeout=45)
+            try:
+                d = json.loads(r.stdout)
+            except Exception:
+                log(f"quote parse fail (try {attempt + 1}/{tries})", r.stdout[:200])
+                d = None
+            else:
+                seg = (d.get("data") or {}).get("NSE_EQ") or {}
+                if seg:
+                    break
+                if _is_auth_fail(d):
+                    QUOTE_AUTH_FAIL = True
+                    log("quote auth fail (808) - token expire lagta hai", str(d)[:200])
+                    break
+                why = "rate limit 805" if _is_rate_limit(d) else "empty"
+                log(f"quote {why} (try {attempt + 1}/{tries})", str(d)[:200])
+            if attempt >= len(QUOTE_BACKOFF):
+                break
+            time.sleep(QUOTE_BACKOFF[attempt])
+        if QUOTE_AUTH_FAIL:
+            return out
         for sid, q in seg.items():
             sym = back.get(str(sid))
             if not sym:
@@ -636,16 +672,40 @@ def main():
     # 9:20 se har 5 min ADR check; band ke bahar jaane par hi direction pakki
     b = None
     readings = []
+    fails = 0
+    warned = False
     while True:
         now = datetime.now(IST)
         b = market_breadth()
         if not b:
-            why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
-                   if (DHAN_TOKEN and not DHAN_CLIENT) else
-                   "Dhan quote / NSE index list nahi mili")
-            tg(f"⚠️ Breadth data nahi mila ({why}), aaj paper run skip. "
-               f"Log me detail hai.")
-            return
+            # Config galat hai ya token hi reject ho gaya -> retry bekaar.
+            fatal = None
+            if not DHAN_TOKEN:
+                fatal = "DHAN_ACCESS_TOKEN secret set nahi hai"
+            elif not DHAN_CLIENT:
+                fatal = "Dhan ka DHAN_CLIENT_ID secret set nahi hai"
+            elif QUOTE_AUTH_FAIL:
+                fatal = ("Dhan token reject (808) - DHAN_ACCESS_TOKEN "
+                         "expire ho gaya, use refresh karo")
+            if fatal:
+                tg(f"⚠️ Breadth data nahi mila ({fatal}), aaj paper run skip. "
+                   f"Log me detail hai.")
+                return
+            # Warna transient hai (805 rate limit / archive hiccup): 10:00 tak
+            # retry karte raho, ek failure se din band mat karo.
+            fails += 1
+            log(f"breadth None ({fails}) - {BREADTH_RETRY_GAP}s baad retry")
+            if fails >= 3 and not warned:
+                warned = True
+                tg("⚠️ Breadth feed abhi nahi mil raha (Dhan rate limit / NSE "
+                   "list). 10:00 tak retry chalu hai, confirm hone pe plan "
+                   "bhejunga.")
+            if (now.hour, now.minute) >= BREADTH_POLL_END:
+                tg("⚠️ Breadth data 10:00 tak nahi mila (Dhan quote / NSE index "
+                   "list), aaj paper run skip. Log me detail hai.")
+                return
+            time.sleep(BREADTH_RETRY_GAP)
+            continue
         readings.append(f"{now:%H:%M} ADR {b['adr']}")
         log(f"breadth check {now:%H:%M}: adv {b['advances']} dec {b['declines']} "
             f"ADR {b['adr']} -> {b['side']}")
