@@ -29,7 +29,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
-DHAN_TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "")
+DHAN_TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "").strip()   # secret me space/newline aa jaye to bhi chale
 
 
 def _client_id_from_token(tok):
