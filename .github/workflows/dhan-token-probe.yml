@@ -38,4 +38,23 @@ jobs:
               print("dhan profile:", urllib.request.urlopen(req, timeout=20).read().decode()[:300])
           except urllib.error.HTTPError as e:
               print("dhan profile HTTP", e.code, e.read().decode()[:300])
+          cid = ""
+          try:
+              cid = str(j.get("dhanClientId", ""))
+          except Exception:
+              pass
+          for path, body in (("/marketfeed/ltp", {"MCX_COMM": [576264, 578249]}),
+                             ("/marketfeed/ltp", {"NSE_EQ": [1333]})):
+              req = urllib.request.Request("https://api.dhan.co/v2" + path, data=json.dumps(body).encode(),
+                                           headers={"access-token": t, "client-id": cid,
+                                                    "Content-Type": "application/json",
+                                                    "Accept": "application/json"})
+              try:
+                  print("dhan", path, list(body)[0], ":", urllib.request.urlopen(req, timeout=20).read().decode()[:300])
+              except urllib.error.HTTPError as e:
+                  print("dhan", path, list(body)[0], "HTTP", e.code, e.read().decode()[:300])
+          try:
+              print("runner ip:", urllib.request.urlopen("https://api.ipify.org", timeout=10).read().decode())
+          except Exception as e:
+              print("ip check fail", type(e).__name__)
           PY
