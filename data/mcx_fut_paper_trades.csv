@@ -1,0 +1,4 @@
+date,symbol,contract,side,signal_time,fill_time,entry,sl,risk,t1,t2,lot1_exit,lot2_exit,qty,gross_pnl,outcome
+2026-12-14,CRUDEOIL,18DEC,SHORT,10:21,10:45,7209.95,7222.0,12.05,7185.85,7173.8,7222.0,7222.0,200,-2410.0,SL hit
+2026-12-14,NATURALGAS,28DEC,SHORT,10:18,10:18,362.05,364.4,2.35,357.35,355.0,364.4,364.4,2500,-5875.0,SL hit
+2026-12-14,CRUDEOIL,18DEC,LONG,11:12,,7214.05,7200.0,14.05,7242.15,7256.2,,,200,0.0,cancelled (opposite signal)
