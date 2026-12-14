@@ -842,11 +842,20 @@ def segment(end_hhmm):
             if AUTH_FAIL:
                 if not auth_warned:
                     auth_warned = True
+                    auth_since = now()
                     tg("⚠️ MCX FUT HA-BB paper: Dhan token reject ho gaya (expire?). "
-                       "DHAN_ACCESS_TOKEN secret update karein — engine agle segment pe naya token le lega.")
+                       "DHAN_ACCESS_TOKEN secret update karein — engine 5 min me naya segment "
+                       "shuru karke naya token le lega.")
+                # A running job never sees an updated secret. So instead of waiting for
+                # this segment's end time, hand the state to the next job after 5 min:
+                # it starts right away and reads the secret fresh.
+                if not last_seg and (now() - auth_since).total_seconds() >= 300:
+                    log("auth fail 5 min - segment early handoff for fresh token")
+                    break
                 time.sleep(60)
                 last_bar = now()
                 continue
+            auth_warned = False
             if (now() - last_bar).total_seconds() / 60.0 >= 30:
                 tg("⚠️ MCX FUT HA-BB paper: 30 min se nayi candle nahi aayi — feed band lagti hai. Engine aaj ke liye band.")
                 last_seg = True
