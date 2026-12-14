@@ -1,23 +1,20 @@
 {
  "day": "2026-12-14",
- "at": "20:00",
+ "at": "21:01",
  "mode": "futures",
  "resumed": true,
- "ltp": {
-  "576264": 7160.0,
-  "578249": 354.6
- },
- "err": "",
+ "ltp": {},
+ "err": "{'data': {'808': 'Authentication Failed - Client ID or Token invalid'}, 'status': 'failed'}",
  "syms": {
   "CRUDEOIL": {
    "fut": "18DEC",
    "under": "576264",
-   "bars": 220
+   "bars": 230
   },
   "NATURALGAS": {
    "fut": "28DEC",
    "under": "578249",
-   "bars": 220
+   "bars": 230
   }
  }
 }
