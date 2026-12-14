@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-11",
- "date_disp": "11-12-2026",
+ "date_iso": "2026-12-14",
+ "date_disp": "14-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-13T22:15:38.212989+05:30",
+ "generated_at": "2026-12-14T20:33:18.672064+05:30",
  "mode": "push",
  "breadth": {
-  "total": 2790,
-  "adv": 1165,
-  "dec": 1589,
-  "unch": 36,
-  "avg_move": -0.2,
-  "pct_red": 57.0,
-  "ad_ratio": 0.73,
-  "turnover_lakh_cr": 1.09
+  "total": 2804,
+  "adv": 967,
+  "dec": 1793,
+  "unch": 44,
+  "avg_move": -0.36,
+  "pct_red": 63.9,
+  "ad_ratio": 0.54,
+  "turnover_lakh_cr": 1.07
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 79,
-  "lows_count": 125,
+  "highs_count": 114,
+  "lows_count": 124,
   "top_highs": [
    {
-    "symbol": "BANCOINDIA",
-    "pChange": 14.74
+    "symbol": "TECHD",
+    "pChange": 20.0
    },
    {
-    "symbol": "SGRL",
-    "pChange": 13.35
+    "symbol": "SKCIL",
+    "pChange": 19.99
    },
    {
-    "symbol": "FAZE3Q",
-    "pChange": 12.88
+    "symbol": "IVALUE",
+    "pChange": 13.07
    },
    {
-    "symbol": "ZETWERK",
-    "pChange": 11.78
+    "symbol": "ROTO",
+    "pChange": 12.06
    },
    {
-    "symbol": "HIKAL",
-    "pChange": 11.19
+    "symbol": "MANAKCOAT",
+    "pChange": 11.64
    }
   ],
   "top_lows": [
    {
-    "symbol": "PATANJALI",
-    "pChange": -15.47
-   },
-   {
-    "symbol": "PIIND",
-    "pChange": -15.27
-   },
-   {
     "symbol": "DHARAN",
-    "pChange": -11.11
+    "pChange": -12.5
+   },
+   {
+    "symbol": "PUNJABCHEM",
+    "pChange": -9.84
+   },
+   {
+    "symbol": "SHANTHALA",
+    "pChange": -9.09
    },
    {
     "symbol": "SECURKLOUD",
-    "pChange": -9.07
+    "pChange": -7.73
    },
    {
-    "symbol": "CSSL",
-    "pChange": -7.59
+    "symbol": "HGSINDIALT",
+    "pChange": -6.78
    }
   ],
-  "effective_for": "11-Dec-2026",
+  "effective_for": "14-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-10",
-   "highs_count": 89,
-   "lows_count": 82
+   "date_iso": "2026-12-11",
+   "highs_count": 86,
+   "lows_count": 131
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 141,
-  "cross_count": 126,
+  "count": 187,
+  "cross_count": 144,
   "items": [
    {
+    "symbol": "GMRAIRPORT",
+    "value_cr": 1095.38,
+    "client": "GQG PARTNERS EMERGING MARKETS EQUITY FUND",
+    "side": "SELL",
+    "qty": 117782306,
+    "price": 93.0,
+    "cross": false
+   },
+   {
+    "symbol": "DELHIVERY",
+    "value_cr": 253.87,
+    "client": "NEXUS VENTURES III LIMITED",
+    "side": "SELL",
+    "qty": 5343964,
+    "price": 475.05,
+    "cross": false
+   },
+   {
+    "symbol": "POONAWALLA",
+    "value_cr": 252.5,
+    "client": "MAYANK PODDAR",
+    "side": "SELL",
+    "qty": 5000000,
+    "price": 505.0,
+    "cross": false
+   },
+   {
+    "symbol": "BALUFORGE",
+    "value_cr": 62.25,
+    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "side": "BUY",
+    "qty": 1200000,
+    "price": 518.75,
+    "cross": false
+   },
+   {
     "symbol": "STYLEBAAZA",
-    "value_cr": 31.87,
-    "client": "DINESH AGARWAL (HUF)",
+    "value_cr": 28.27,
+    "client": "LIFE LINE MARKETING PVT LTD.",
     "side": "SELL",
-    "qty": 520000,
-    "price": 612.95,
+    "qty": 441000,
+    "price": 641.04,
     "cross": false
    },
    {
-    "symbol": "INTEGRIS",
-    "value_cr": 30.86,
-    "client": "BNP PARIBAS FINANCIAL MARKETS",
+    "symbol": "TAC",
+    "value_cr": 18.74,
+    "client": "VIJAY KISHANLAL KEDIA",
     "side": "SELL",
-    "qty": 634485,
-    "price": 486.41,
+    "qty": 600000,
+    "price": 312.26,
     "cross": false
    },
    {
-    "symbol": "HUBTOWN",
-    "value_cr": 30.22,
-    "client": "NOMURA SINGAPORE LIMITED",
+    "symbol": "GUJVICTORY",
+    "value_cr": 18.24,
+    "client": "KIRI INDUSTRIES LIMITED",
     "side": "BUY",
-    "qty": 1275000,
-    "price": 237.0,
+    "qty": 1200000,
+    "price": 152.0,
     "cross": false
    },
    {
-    "symbol": "FAZE3Q",
-    "value_cr": 8.44,
-    "client": "ASHISH KACHOLIA",
-    "side": "SELL",
-    "qty": 133477,
-    "price": 632.25,
-    "cross": false
-   },
-   {
-    "symbol": "MONOMARK",
-    "value_cr": 8.14,
-    "client": "ANIRUDH DAMANI",
-    "side": "BUY",
-    "qty": 1020486,
-    "price": 79.74,
-    "cross": false
-   },
-   {
-    "symbol": "SBTAPES",
-    "value_cr": 3.42,
-    "client": "RG  HUF",
+    "symbol": "STUDDS",
+    "value_cr": 15.94,
+    "client": "PGIM INDIA EQUITY GROWTH OPPORTUNITIES FUND SERIES II",
     "side": "BUY",
     "qty": 300000,
-    "price": 114.0,
+    "price": 531.34,
     "cross": false
    },
    {
-    "symbol": "SBTAPES",
-    "value_cr": 3.42,
-    "client": "THE RAAVI SAMRIDDHI TRUST",
-    "side": "BUY",
-    "qty": 300000,
-    "price": 114.0,
-    "cross": false
-   },
-   {
-    "symbol": "SBTAPES",
-    "value_cr": 2.28,
-    "client": "ATUL  GARG",
-    "side": "BUY",
-    "qty": 200400,
-    "price": 114.0,
-    "cross": false
-   },
-   {
-    "symbol": "SBTAPES",
-    "value_cr": 1.97,
-    "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 170400,
-    "price": 115.36,
-    "cross": false
-   },
-   {
-    "symbol": "BI",
-    "value_cr": 1.57,
-    "client": "GUTTIKONDA RAJASEKHAR",
-    "side": "BUY",
-    "qty": 125245,
-    "price": 125.5,
-    "cross": false
-   },
-   {
-    "symbol": "SBTAPES",
-    "value_cr": 0.64,
-    "client": "UDITI MURARKA",
-    "side": "BUY",
-    "qty": 56400,
-    "price": 114.0,
-    "cross": false
-   },
-   {
-    "symbol": "VINEETLAB",
-    "value_cr": 0.5,
-    "client": "GALAXY PRIME PRIVATE LIMITED",
+    "symbol": "IVALUE",
+    "value_cr": 15.26,
+    "client": "GAURAV  CHANDRA",
     "side": "SELL",
-    "qty": 136091,
-    "price": 36.99,
+    "qty": 484235,
+    "price": 315.21,
+    "cross": false
+   },
+   {
+    "symbol": "ARIS",
+    "value_cr": 12.83,
+    "client": "MEENA ASHWIN KOTHARI",
+    "side": "SELL",
+    "qty": 602500,
+    "price": 212.96,
+    "cross": false
+   },
+   {
+    "symbol": "GUJVICTORY",
+    "value_cr": 10.45,
+    "client": "ZEAL GLOBAL OPPORTUNITIES FUND",
+    "side": "SELL",
+    "qty": 688956,
+    "price": 151.63,
+    "cross": false
+   },
+   {
+    "symbol": "GUJVICTORY",
+    "value_cr": 8.99,
+    "client": "F3 ADVISORS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 600000,
+    "price": 149.91,
     "cross": false
    }
   ]
@@ -189,47 +189,141 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 3,
+  "count": 5,
   "cross_count": 0,
   "items": [
    {
-    "symbol": "SHADOWFAX",
-    "value_cr": 65.5,
-    "client": "QUALCOMM VENTURES LLC",
+    "symbol": "POONAWALLA",
+    "value_cr": 252.5,
+    "client": "MAYANK PODDAR",
     "side": "SELL",
-    "qty": 2180331,
-    "price": 300.4,
+    "qty": 5000000,
+    "price": 505.0,
     "cross": false
    },
    {
-    "symbol": "SHADOWFAX",
-    "value_cr": 63.82,
-    "client": "SMALLCAP WORLD FUND INC",
+    "symbol": "POONAWALLA",
+    "value_cr": 100.0,
+    "client": "SAGEONE INVESTMENT MANAGERS LLP",
     "side": "BUY",
-    "qty": 2124526,
-    "price": 300.4,
+    "qty": 1980198,
+    "price": 505.0,
     "cross": false
    },
    {
-    "symbol": "SHADOWFAX",
-    "value_cr": 1.68,
-    "client": "AMERICAN FUNDS INSURANCE SERIES GLOBAL SMALL CAPITALIZATION ",
+    "symbol": "POONAWALLA",
+    "value_cr": 70.7,
+    "client": "BUOYANT CAPITAL PRIVATE LIMITED",
     "side": "BUY",
-    "qty": 55805,
-    "price": 300.4,
+    "qty": 1400000,
+    "price": 505.0,
+    "cross": false
+   },
+   {
+    "symbol": "POONAWALLA",
+    "value_cr": 51.8,
+    "client": "KOTAK MAHINDRA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1025743,
+    "price": 505.0,
+    "cross": false
+   },
+   {
+    "symbol": "POONAWALLA",
+    "value_cr": 30.0,
+    "client": "SAGEONE-FLAGSHIP GROWTH OE FUND",
+    "side": "BUY",
+    "qty": 594059,
+    "price": 505.0,
     "cross": false
    }
   ]
  },
  "price_band": {
   "ok": true,
-  "count": 0,
+  "count": 11,
   "first_run": false,
-  "changed": []
+  "changed": [
+   {
+    "symbol": "DHARAN",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "VTMLTD",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "C2C",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "KALYANIFRG",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "MBLINFRA",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PHANTOMFX",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PRAMARA",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "RAJTV",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "SONA",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "SKCIL",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "TECHD",
+    "old": "20",
+    "new": "10"
+   }
+  ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "02 Dec\u201310 Dec",
-  "matches": []
+  "window": "03 Dec\u201311 Dec",
+  "matches": [
+   {
+    "date": "2026-12-14",
+    "cat": "a",
+    "symbol": "BI",
+    "band": 5.0,
+    "prev_close": 126.65,
+    "open": 132.0,
+    "high": 132.98,
+    "low": 120.32,
+    "close": 132.98,
+    "uc": 132.98,
+    "dist_pct": 0.0,
+    "deliv_pct": 63.24,
+    "qty": 437436,
+    "turnover_lacs": 549.87,
+    "lc_days": "11 Dec",
+    "lc_count": 1,
+    "window": "03 Dec\u201311 Dec"
+   }
+  ]
  }
 }
