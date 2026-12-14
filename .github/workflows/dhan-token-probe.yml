@@ -1,0 +1,41 @@
+name: Dhan token probe
+
+# Diagnostic only: checks the DHAN_ACCESS_TOKEN secret against Dhan /v2/profile.
+# Prints only the token's issue/expiry time, length and Dhan's reply, never the token itself.
+
+on:
+  push:
+    paths:
+      - '.github/kick-token-probe'
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check token
+        env:
+          T: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.error
+          from datetime import datetime, timezone, timedelta
+          raw = os.environ.get("T", "")
+          t = raw.strip()
+          ist = timezone(timedelta(hours=5, minutes=30))
+          print("secret length", len(raw), "| extra whitespace:", raw != t, "| dots:", t.count("."))
+          try:
+              p = t.split(".")[1]; p += "=" * (-len(p) % 4)
+              j = json.loads(base64.urlsafe_b64decode(p))
+              f = lambda x: datetime.fromtimestamp(x, ist).strftime("%Y-%m-%d %H:%M IST")
+              print("token issued", f(j["iat"]), "| expires", f(j["exp"]), "| clientId", j.get("dhanClientId"))
+          except Exception as e:
+              print("token decode fail", type(e).__name__)
+          req = urllib.request.Request("https://api.dhan.co/v2/profile",
+                                       headers={"access-token": t, "Accept": "application/json"})
+          try:
+              print("dhan profile:", urllib.request.urlopen(req, timeout=20).read().decode()[:300])
+          except urllib.error.HTTPError as e:
+              print("dhan profile HTTP", e.code, e.read().decode()[:300])
+          PY
