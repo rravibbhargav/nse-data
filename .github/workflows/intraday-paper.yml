@@ -17,6 +17,9 @@ on:
       replay_symbols:
         description: 'Replay symbols, comma separated'
         default: ''
+      replay_side:
+        description: 'LONG or SHORT (replay only)'
+        default: 'LONG'
       force:
         description: 'true = 09:50 window guard bypass karo (same-day test)'
         default: 'false'
@@ -82,6 +85,7 @@ jobs:
           CAPITAL: ${{ vars.INTRADAY_CAPITAL || '100000' }}
           REPLAY_DATE: ${{ inputs.replay_date }}
           REPLAY_SYMBOLS: ${{ inputs.replay_symbols }}
+          REPLAY_SIDE: ${{ inputs.replay_side }}
         run: python3 scripts/intraday_breadth_paper.py
       - name: Save paper log
         if: always() && steps.window.outputs.skip != 'true'

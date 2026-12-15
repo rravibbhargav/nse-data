@@ -4,9 +4,10 @@ SKT Nifty50 HA-BB Intraday Strategy  --  PAPER / DEMO engine
 See STRATEGY_BREADTH.md for the rules. No real orders are placed here.
 
 Redesigned 15-Dec-2026: 1-min timeframe, Nifty 50 universe only, direction
-from 9:30 gainers-vs-losers count (buy-only day), entry on a Heikin Ashi +
-Bollinger Band (20,2) pattern, SL = swing low of the last 2 candles,
-T1 = 1:2 (half exit, SL to cost), T2 = 1:3 (remaining exit).
+from 9:30 gainers-vs-losers count (gainers>losers -> LONG day, losers>gainers
+-> SHORT day, equal -> NO TRADE), entry on a Heikin Ashi + Bollinger Band
+(20,2) pattern, SL = swing low/high of the last 2 candles, T1 = 1:2 (half
+exit, SL to cost), T2 = 1:3 (remaining exit).
 
 Live mode   : runs 09:15 -> 15:20 IST, polls every 60s.
               CSV har tick pe flush hoti hai, aur SIGTERM / deadline pe
@@ -202,7 +203,9 @@ def dhan_quote(symbols):
 # ------------------------------------------------------------- 1. direction
 def direction_and_picks():
     """9:30 ek hi check: Nifty 50 me gainers vs losers ki count.
-    gainers > losers -> LONG (buy-only) day, warna aaj NO TRADE."""
+    gainers > losers -> LONG day (top gainers pe buy)
+    losers > gainers -> SHORT day (top losers pe sell)
+    barabar (same) -> aaj NO TRADE."""
     universe = index_members("NIFTY 50")
     if not universe:
         log("universe empty: nsearchives se NIFTY 50 list nahi aayi")
@@ -214,13 +217,20 @@ def direction_and_picks():
     adv = sum(1 for _, x in uq if x["pchg"] > 0)
     dec = sum(1 for _, x in uq if x["pchg"] < 0)
     log(f"9:30 Nifty50 gainers {adv} / losers {dec} | quotes {len(q)}/{len(universe)}")
-    if adv <= dec:
+    if adv == dec:
         return dict(side="NONE", advances=adv, declines=dec, quotes=q)
-    cands = [dict(symbol=s, pchg=x["pchg"], ltp=x["ltp"])
-             for s, x in uq if 0 < x["pchg"] <= MAX_MOVE_PCT]
-    cands.sort(key=lambda m: m["pchg"], reverse=True)
+    if adv > dec:
+        side = "LONG"
+        cands = [dict(symbol=s, pchg=x["pchg"], ltp=x["ltp"])
+                 for s, x in uq if 0 < x["pchg"] <= MAX_MOVE_PCT]
+        cands.sort(key=lambda m: m["pchg"], reverse=True)
+    else:
+        side = "SHORT"
+        cands = [dict(symbol=s, pchg=x["pchg"], ltp=x["ltp"])
+                 for s, x in uq if -MAX_MOVE_PCT <= x["pchg"] < 0]
+        cands.sort(key=lambda m: m["pchg"])
     picks = cands[:MAX_TRADES]
-    return dict(side="LONG", advances=adv, declines=dec, quotes=q, picks=picks)
+    return dict(side=side, advances=adv, declines=dec, quotes=q, picks=picks)
 
 
 # ------------------------------------------------------------- 2. candles
@@ -312,10 +322,10 @@ def bollinger(ha, n=BB_LEN, mult=BB_MULT):
 
 # ------------------------------------------------------------- 3. trade state
 class Trade:
-    def __init__(self, symbol):
-        self.symbol, self.side = symbol, "LONG"
+    def __init__(self, symbol, side):
+        self.symbol, self.side = symbol, side      # "LONG" ya "SHORT"
         self.state = "WATCH"      # WATCH -> OPEN -> CLOSED
-        self.pending_a = None      # index of candle A (red, crossed below band)
+        self.pending_a = None      # index of candle A
         self.entry = self.sl = self.t1 = self.t2 = None
         self.qty = self.qty_open = 0
         self.t1_done = False
@@ -323,13 +333,18 @@ class Trade:
         self.pnl = 0.0
 
     def rupee(self, px_out, qty):
-        return (px_out - self.entry) * qty
+        d = (px_out - self.entry) if self.side == "LONG" else (self.entry - px_out)
+        return d * qty
 
 
 def arm(tr, bars, a_idx, b_idx):
-    entry = bars[b_idx]["c"]          # B ke close par buy
-    sl = min(bars[a_idx]["l"], bars[b_idx]["l"])   # swing low: pichle 2 candle
-    risk = entry - sl
+    entry = bars[b_idx]["c"]          # B ke close par buy/sell
+    if tr.side == "LONG":
+        sl = min(bars[a_idx]["l"], bars[b_idx]["l"])   # swing low: pichle 2 candle
+        risk = entry - sl
+    else:
+        sl = max(bars[a_idx]["h"], bars[b_idx]["h"])   # swing high: pichle 2 candle
+        risk = sl - entry
     if risk <= 0:
         return None
     qty = int(RISK // risk)
@@ -340,12 +355,12 @@ def arm(tr, bars, a_idx, b_idx):
         return f"{tr.symbol}: signal mila par SL {risk:.2f} bada hai, qty {qty} -> skip"
     qty = qty - (qty % 2)
     tr.entry, tr.sl = entry, sl
-    tr.t1 = entry + 2 * risk
-    tr.t2 = entry + 3 * risk
+    tr.t1 = entry + 2 * risk if tr.side == "LONG" else entry - 2 * risk
+    tr.t2 = entry + 3 * risk if tr.side == "LONG" else entry - 3 * risk
     tr.qty = tr.qty_open = qty
     tr.state = "OPEN"
     note = " (margin cap)" if capped else ""
-    return (f"✅ <b>{tr.symbol}</b> LONG ENTRY {entry:.2f} x{qty}{note}\n"
+    return (f"✅ <b>{tr.symbol}</b> {tr.side} ENTRY {entry:.2f} x{qty}{note}\n"
             f"SL {sl:.2f} | T1 {tr.t1:.2f} (1:2) | T2 {tr.t2:.2f} (1:3) "
             f"(risk Rs {qty * risk:.0f})")
 
@@ -356,9 +371,10 @@ def step(tr, bars, ha, bb, i):
     lb, mid, ub = bb[i]
     if tr.state == "OPEN":
         c = bars[i]
-        sl_hit = c["l"] <= tr.sl
-        t2_hit = c["h"] >= tr.t2
-        t1_hit = c["h"] >= tr.t1
+        if tr.side == "LONG":
+            sl_hit, t1_hit, t2_hit = c["l"] <= tr.sl, c["h"] >= tr.t1, c["h"] >= tr.t2
+        else:
+            sl_hit, t1_hit, t2_hit = c["h"] >= tr.sl, c["l"] <= tr.t1, c["l"] <= tr.t2
         if sl_hit:
             q = tr.qty_open
             tr.pnl += tr.rupee(tr.sl, q)
@@ -391,12 +407,25 @@ def step(tr, bars, ha, bb, i):
         return msgs
     is_red = ha[i]["c"] < ha[i]["o"]
     is_green = ha[i]["c"] > ha[i]["o"]
-    crossed_below = ha[i]["l"] < lb or ha[i]["c"] < lb
+
+    if tr.side == "LONG":
+        crossed = ha[i]["l"] < lb or ha[i]["c"] < lb            # A: red crosses below lower band
+        a_ok = is_red and crossed
+        plb = bb[i - 1][0] if i > 0 else None
+        prev_crossed = plb is not None and (ha[i - 1]["l"] < plb or ha[i - 1]["c"] < plb)
+        b_ok = is_green                                          # B: green, doesn't touch lower band
+        touches = ha[i]["l"] <= lb or ha[i]["o"] <= lb
+    else:
+        crossed = ha[i]["c"] > ub or ha[i]["h"] > ub             # A: green crosses above upper band
+        a_ok = is_green and crossed
+        pub = bb[i - 1][2] if i > 0 else None
+        prev_crossed = pub is not None and (ha[i - 1]["c"] > pub or ha[i - 1]["h"] > pub)
+        b_ok = is_red                                             # B: red, doesn't touch upper band
+        touches = ha[i]["h"] >= ub or ha[i]["o"] >= ub
 
     if tr.pending_a is not None:
         a_idx = tr.pending_a
-        touches_band = ha[i]["l"] <= lb or ha[i]["o"] <= lb
-        if is_green and not touches_band:
+        if b_ok and not touches:
             m = arm(tr, bars, a_idx, i)
             tr.pending_a = None
             if m:
@@ -404,9 +433,7 @@ def step(tr, bars, ha, bb, i):
             return msgs
         tr.pending_a = None   # B condition fail -> A invalid; is candle khud A ho sakta hai (neeche check)
 
-    plb = bb[i - 1][0] if i > 0 else None
-    prev_below = plb is not None and (ha[i - 1]["l"] < plb or ha[i - 1]["c"] < plb)
-    if is_red and crossed_below and not prev_below:
+    if a_ok and not prev_crossed:
         tr.pending_a = i
     return msgs
 
@@ -461,11 +488,11 @@ def summary(trades, tag):
     lines = [f"\U0001f4ca <b>Paper summary {tag}</b>"]
     for t in trades:
         if t.entry and t.exits:
-            lines.append(f"{t.symbol} LONG e{t.entry:.2f} -> "
+            lines.append(f"{t.symbol} {t.side} e{t.entry:.2f} -> "
                          + ", ".join(f"{r}@{p:.2f}x{q}" for r, p, q in t.exits)
                          + f" = Rs {t.pnl:.0f}")
         else:
-            lines.append(f"{t.symbol} LONG: koi entry nahi")
+            lines.append(f"{t.symbol} {t.side}: koi entry nahi")
     lines.append(f"<b>Total: Rs {tot:.0f}</b> (paper, charges ke pehle)")
     return "\n".join(lines)
 
@@ -483,7 +510,7 @@ def log_csv(trades, day):
         with open(p, newline="") as f:
             rows = list(csv.reader(f))
         keep = [r for r in rows[1:] if r and r[0] != str(day)]
-    fresh = [[day, "LONG", t.symbol,
+    fresh = [[day, t.side, t.symbol,
               f"{t.entry:.2f}" if t.entry else "",
               f"{t.sl:.2f}" if t.sl else "",
               f"{t.t1:.2f}" if t.t1 else "",
@@ -547,14 +574,15 @@ def main():
                "Dhan quote / NSE index list nahi mili")
         tg(f"⚠️ Direction data nahi mila ({why}), aaj paper run skip.")
         return
-    if b["side"] != "LONG":
+    if b["side"] == "NONE":
         tg(f"⚖️ 9:30 Nifty50: gainers {b['advances']} / losers {b['declines']} "
-           f"-> buy-only day nahi bana, aaj NO TRADE.")
+           f"-> barabar, aaj NO TRADE.")
         return
 
     picks = b["picks"]
+    side = b["side"]
     head = (f"\U0001f514 <b>{today} paper plan</b>\n"
-            f"9:30 Nifty50: gainers {b['advances']} / losers {b['declines']} -> <b>LONG</b>\n"
+            f"9:30 Nifty50: gainers {b['advances']} / losers {b['declines']} -> <b>{side}</b>\n"
             f"Stocks: " + (", ".join(f"{p['symbol']} {p['pchg']:+.2f}%" for p in picks)
                            or "koi eligible nahi"))
     tg(head)
@@ -572,7 +600,7 @@ def main():
         cache[sym] = (now, bars)
         return bars
 
-    trades = [Trade(p["symbol"]) for p in picks]
+    trades = [Trade(p["symbol"], side) for p in picks]
     flush = install_flush(lambda: log_csv(trades, today))
     deadline = (started + timedelta(minutes=MAX_RUNTIME_MIN)
                 if MAX_RUNTIME_MIN > 0 else None)
@@ -594,6 +622,7 @@ def main():
 def replay_mode(day_str):
     """Ek purane din pe rules chalaake dekho (code verify karne ke liye)."""
     day = date.fromisoformat(day_str)
+    side = os.environ.get("REPLAY_SIDE", "LONG")
     syms = [s.strip() for s in os.environ.get("REPLAY_SYMBOLS", "").split(",") if s.strip()]
     trades = []
     for sym in syms:
@@ -604,7 +633,7 @@ def replay_mode(day_str):
             continue
         ha = heikin_ashi(bars)
         bb = bollinger(ha)
-        tr = Trade(sym)
+        tr = Trade(sym, side)
         for gi in tod_idx:
             c = bars[gi]
             for m in step(tr, bars, ha, bb, gi):
