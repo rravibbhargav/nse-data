@@ -1,9 +1,9 @@
-name: SKT intraday breadth paper
+name: SKT Nifty50 HA-BB intraday paper
 on:
   schedule:
     # GitHub ek job ko max 6 ghante deta hai. 15:15 IST ke force exit tak
-    # pahunchne ke liye start 09:15 ke baad hona chahiye (engine ka pehla
-    # breadth check 09:20 pe hai, to isse pehle shuru karne ka fayda nahi).
+    # pahunchne ke liye start 09:15 ke baad hona chahiye (engine ka direction
+    # check ab 09:30 pe ek hi baar hota hai, polling nahi).
     - cron: '46 3 * * 1-5'   # 09:16 IST
     - cron: '51 3 * * 1-5'   # 09:21 IST (backup if the first run is delayed)
   push:
@@ -17,11 +17,8 @@ on:
       replay_symbols:
         description: 'Replay symbols, comma separated'
         default: ''
-      replay_side:
-        description: 'LONG or SHORT (replay only)'
-        default: 'SHORT'
       force:
-        description: 'true = 09:40 window guard bypass karo (same-day test)'
+        description: 'true = 09:50 window guard bypass karo (same-day test)'
         default: 'false'
 
 permissions:
@@ -45,8 +42,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      # Start window 09:10-09:40 IST. Dono taraf guard hai:
-      #  - 09:40 ke baad: engine ka 09:20 breadth check nikal gaya -> clean exit.
+      # Start window 09:10-09:50 IST. Dono taraf guard hai:
+      #  - 09:50 ke baad: engine ka 09:30 direction check nikal gaya -> clean exit.
       #  - 09:10 se pehle: GitHub job ko max 6 ghante deta hai, aur engine 15:15
       #    tak chalta hai. 08:15 pe shuru hua run 14:15 pe kat jaata hai, isliye
       #    jaldi shuru hua run bhi clean exit kare -- 09:14 ka push-kick (ya
@@ -62,8 +59,8 @@ jobs:
           SKIP=false
           if [ -n "${{ inputs.replay_date }}" ] || [ "${{ inputs.force }}" = 'true' ]; then
             echo "Replay / force run - window guard off."
-          elif [ "$((10#$H))" -gt 940 ]; then
-            echo "Started at $H IST, 09:20 breadth window missed - skipping (clean exit)."
+          elif [ "$((10#$H))" -gt 950 ]; then
+            echo "Started at $H IST, 09:30 direction window missed - skipping (clean exit)."
             SKIP=true
           elif [ "$((10#$H))" -lt 910 ]; then
             echo "Started at $H IST, 09:10 se pehle - 6-ghante job cap 15:15 tak nahi"
@@ -85,7 +82,6 @@ jobs:
           CAPITAL: ${{ vars.INTRADAY_CAPITAL || '100000' }}
           REPLAY_DATE: ${{ inputs.replay_date }}
           REPLAY_SYMBOLS: ${{ inputs.replay_symbols }}
-          REPLAY_SIDE: ${{ inputs.replay_side }}
         run: python3 scripts/intraday_breadth_paper.py
       - name: Save paper log
         if: always() && steps.window.outputs.skip != 'true'

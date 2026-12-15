@@ -1,91 +1,68 @@
-# SKT Intraday Breadth-Sector Strategy  (paper / demo phase)
+# SKT Nifty50 HA-BB Intraday Strategy  (paper / demo phase)
 
 Nothing here is a recommendation. Research + personal-trading system only.
 
-## 1. Direction (9:20 se har 5 min check, 10:00 tak)
-- NIFTY 500 ka advance/decline har 5 min pe dekho: 9:20, 9:25, 9:30 ... 10:00
-- ADR = advances / declines
-- ADR < 0.80  -> SHORT day, direction confirm
-- ADR > 1.25  -> LONG day, direction confirm
-- 0.80 se 1.25 ke beech -> reading "real" nahi, agle 5 min pe phir check
-- 10:00 tak band ke bahar na nikle -> aaj NO TRADE
-- Jis waqt confirm hui, usi waqt sector aur stock chune jaate hain. Us waqt se
-  pehle band hui candles sirf volume history me ginti hain, unpe order nahi banta.
+Redesigned 15-Dec-2026 (replaces the old sector/ADR version below the line).
 
+## 1. Direction (9:30, ek hi check — koi polling/band nahi)
+- Nifty 50 ke sab stocks ka % change dekho (Dhan live quotes se).
+- Gainers count > Losers count -> LONG (buy-only) day.
+- Warna aaj NO TRADE.
 
-## 2. Sector (direction confirm hone ke waqt)
-- Saare NSE sectoral indices ka % change (equal-weighted: index ke
-  constituents ke % change ka average).
-- LONG day  -> sabse top performer sector
-- SHORT day -> sabse jyada gira hua sector
+## 2. Stock selection (9:30 waqt)
+- Nifty 50 ke stocks me se pChange > 0 aur <= +5.0% waale.
+- Sabse zyada badhe hue (top gainers) upar.
+- Top 2-3 stocks tak (max 3 open trades, sab LONG).
 
-## 3. Stock selection (direction confirm hone ke waqt)
-Us sector ke constituents me se:
-- sirf F&O (SECURITIES IN F&O list) stocks
-- LONG day : pChange > 0 aur pChange <= +5.0%
-- SHORT day: pChange < 0 aur pChange >= -5.0%
-- Ranking: direction ke saath sabse strong (LONG me sabse jyada badha hua <=5%,
-  SHORT me sabse jyada gira hua >=-5%)
-- Top 3 stocks tak (max 3 open trades, sab ek hi direction me)
+## 3. Entry (1-min timeframe, Heikin Ashi + Bollinger Band 20,2 HA close par)
+- Candle A: HA candle RED (close < open) jiska HA low ya HA close lower
+  Bollinger Band ko cross kar jaye (pichli candle band ke bahar nahi thi).
+- Candle B (agli candle): HA candle GREEN (close > open) jiska HA low aur HA
+  open lower band ko touch na kare.
+- A aur B dono ban jaayein to entry confirm — B ke CLOSE (real price) par buy.
+- Agar B is condition par fit nahi baithi, A invalid ho jaata hai; wahi candle
+  khud nayi A ban sakti hai agar uski apni red+cross-below condition poori ho.
+- Bollinger Band 20-period ka hone se pehli ~20 candles (1-min = ~20 minute)
+  tak band form nahi hota, is waqt koi signal nahi aata.
 
-## 4. Entry (5-min timeframe, 9:30 ke baad)
-- 9:15, 9:20, 9:25 ke 3 candles me trade NAHI, par unka volume note hota hai.
-- Har complete 5-min candle ka volume track hota hai.
-- SHORT entry signal: ek GREEN candle (close > open) bane jiska volume
-  aaj ke sabhi pehle 5-min candles ke volume me se sabse kam volume se BHI KAM ho.
-- LONG entry signal: ek RED candle (close < open) same volume condition ke saath.
-- Order: SHORT -> signal candle ke LOW pe sell stop, SL = signal candle ka HIGH
-         LONG  -> signal candle ke HIGH pe buy stop, SL = signal candle ka LOW
-- Order ki koi time limit nahi. Wo tab tak live rehta hai jab tak koi candle
-  signal candle ke ulte sire ke paar CLOSE na kar de:
-  - SHORT: koi candle signal candle ke HIGH ke upar close kare -> setup invalid, cancel
-  - LONG : koi candle signal candle ke LOW ke neeche close kare -> setup invalid, cancel
-  (sirf high/low ko touch karna cancel nahi hai; CLOSE paar hona zaroori hai)
-- Beech me koi candle khud naya valid setup ban jaye (SHORT me green + volume aaj ke
-  sabhi pehle candles ke minimum se bhi kam) -> purana order cancel, order us naye
-  candle pe SHIFT (naya entry/SL/qty)
-- Min-volume har candle ke saath update hota rehta hai, isliye har naye signal ka
-  volume pehle wale signal candle se bhi kam hona chahiye.
-- Ek stock me ek hi trade per day.
+## 4. SL, Targets
+- SL = swing low = candle A aur candle B, in dono ke real LOW me se jo kam ho.
+- Risk = Entry - SL.
+- Target 1 = Entry + 2 x Risk (1:2) -> aadha qty exit, SL cost-to-cost
+  (entry price) pe shift.
+- Target 2 = Entry + 3 x Risk (1:3) -> baaki qty exit.
+- SL hit (pehle target se pehle) -> poora exit.
+- SL hit (target 1 ke baad, ab cost pe) -> breakeven exit.
+- 15:15 IST -> jo bacha hai sab market pe exit.
 
 ## 5. Quantity
 - Risk per trade = Rs 2500 (fixed)
-- Risk per share = |SL - Entry|
 - Qty = floor(2500 / risk per share), minimum 2 (half exit ke liye even number)
 - Agar qty < 2 aaye -> trade skip (SL bahut bada hai)
 - Product: MIS (intraday cash equity)
 
-## 6. Exit
-1. Target 1 = 1:2 (Entry +/- 2 x risk) -> aadha qty exit, aur SL ko cost-to-cost
-   (entry price) pe shift.
-2. Baaki qty ka trail: jab 5-min candle 10 EMA ke
-   - SHORT me OOPAR close kare -> full exit
-   - LONG me NEECHE close kare -> full exit
-   (10 EMA 5-min close pe, pichle din ka data seed karke)
-3. SL hit -> exit (pehle target ke baad SL = cost, i.e. breakeven).
-4. 15:15 IST -> jo bacha hai sab market pe exit.
-
-## 7. Demo phase (abhi)
+## 6. Demo phase (abhi)
 - Koi real order NAHI. Sab paper.
-- Rozana Telegram pe: 9:25 ka direction + sector + chune hue stocks,
-  phir har entry / target1 / SL / exit ka alert.
+- Rozana Telegram pe: 9:30 ka direction + chune hue stocks (ya NO TRADE),
+  phir har entry / target1 / target2 / SL / exit ka alert.
 - Din ke end me PnL summary + data/paper_trades.csv me log.
-- Charges assumption (cash MIS, delivery nahi): brokerage Rs 20/order ya 0.03%
-  (jo kam ho) + STT 0.025% sell side + exchange 0.00297% + GST 18% + stamp 0.003% buy.
-- 20-30 trading din ke baad stats dekhenge: win%, avg R, max DD. Tab decide
-  karenge ki real paisa lagana hai ya rule tweak karna hai.
 
-## Data source (Nov 2026)
-`www.nseindia.com/api/*` GitHub Actions runners (Azure/US IP) se block hai,
-isliye engine wahan se kuch nahi leta:
-
+## Data source
 | Cheez | Source |
 |---|---|
-| Index constituents (NIFTY 500 + 14 sector) | `nsearchives.nseindia.com/content/indices/*.csv` |
-| F&O underlyings | `nsearchives.nseindia.com/content/fo/fo_mktlots.csv`, fallback `data/fno_symbols.txt` |
+| Nifty 50 constituents | `nsearchives.nseindia.com/content/indices/ind_nifty50list.csv` |
 | Live LTP / prev close / % change | Dhan `POST /v2/marketfeed/quote` |
-| 5-min OHLCV | Dhan `POST /v2/charts/intraday` |
+| 1-min OHLCV | Dhan `POST /v2/charts/intraday` (interval "1") |
 
 Dhan marketfeed quote ke liye `DHAN_ACCESS_TOKEN` **aur** `DHAN_CLIENT_ID`
 dono secrets chahiye. Client id na ho to run skip hota hai aur Telegram pe
 wajah aa jaati hai.
+
+---
+
+## History (pre 15-Dec-2026 version, ab use nahi ho raha)
+
+Pehle ye strategy 9:20-10:00 NIFTY 500 ADR band (ADR<0.80 SHORT, >1.25 LONG),
+us waqt ke top/worst sector, aur us sector ke F&O stocks par thi — 5-min
+counter-colour low-volume candle entry, SL = signal candle ka opposite end,
+10 EMA trailing exit ke saath. Pura detail git history me hai.

@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-SKT Intraday Breadth-Sector Strategy  --  PAPER / DEMO engine
+SKT Nifty50 HA-BB Intraday Strategy  --  PAPER / DEMO engine
 See STRATEGY_BREADTH.md for the rules. No real orders are placed here.
+
+Redesigned 15-Dec-2026: 1-min timeframe, Nifty 50 universe only, direction
+from 9:30 gainers-vs-losers count (buy-only day), entry on a Heikin Ashi +
+Bollinger Band (20,2) pattern, SL = swing low of the last 2 candles,
+T1 = 1:2 (half exit, SL to cost), T2 = 1:3 (remaining exit).
 
 Live mode   : runs 09:15 -> 15:20 IST, polls every 60s.
               CSV har tick pe flush hoti hai, aur SIGTERM / deadline pe
               bhi -- GitHub ka 6-ghante job cap data nahi kha sakta.
-Replay mode : REPLAY_DATE=YYYY-MM-DD re-runs that day on 5-min history
-              (sector/breadth picks must then be given via REPLAY_SYMBOLS).
+Replay mode : REPLAY_DATE=YYYY-MM-DD re-runs that day on 1-min history
+              (stocks must then be given via REPLAY_SYMBOLS).
 
 Env:
   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   (optional)
-  DHAN_ACCESS_TOKEN, DHAN_CLIENT_ID      (live quotes + intraday 5-min OHLCV;
+  DHAN_ACCESS_TOKEN, DHAN_CLIENT_ID      (live quotes + intraday 1-min OHLCV;
                                           CLIENT_ID marketfeed quote ke liye zaroori)
   RISK_RUPEES   default 2500
-  MAX_TRADES    default 3
+  MAX_TRADES    default 3 (Nifty 50 ke top gainers, buy-only)
   MAX_RUNTIME_MIN  default 352 (0 = no deadline). Isse pehle open trades
                    force-close hoke CSV likh di jaati hai.
   REPLAY_DATE, REPLAY_SYMBOLS, REPLAY_DIR
@@ -33,28 +38,15 @@ MAX_MOVE_PCT = 5.0
 # GitHub Actions ek job ko max 6 ghante chalne deta hai aur phir kaat deta
 # hai. Us cap se pehle engine khud trades band karke CSV likh de.
 MAX_RUNTIME_MIN = float(os.environ.get("MAX_RUNTIME_MIN", "352"))
-# Order tab tak live rehta hai jab tak koi candle signal candle ke ulte sire ke
-# paar CLOSE na kar de: SHORT me signal candle ke high ke upar close, LONG me
-# signal candle ke low ke neeche close -> setup invalid, order cancel.
-EMA_LEN = 10
-# Breadth ADR (advances / declines) band. 9:20 se har 5 min check hota hai;
-# reading tabhi "real" maani jaati hai jab ADR band ke bahar ho.
-ADR_SHORT_MAX = 0.80           # ADR isse kam -> SHORT day
-ADR_LONG_MIN = 1.25            # ADR isse zyada -> LONG day
-BREADTH_POLL_START = (9, 20)   # pehla check
-BREADTH_POLL_END = (10, 0)     # iske baad bhi confirm na ho -> aaj NO TRADE
+INTERVAL = "1"                 # 1-min candles
+BB_LEN = 20                    # Bollinger period -> ~20 min to form
+BB_MULT = 2.0
+DIRECTION_CHECK_AT = (9, 30)   # ek hi check, polling/band nahi -- gainers > losers?
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 DHAN_TOKEN = os.environ.get("DHAN_ACCESS_TOKEN", "")
 TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
-
-SECTOR_INDICES = [
-    "NIFTY BANK", "NIFTY AUTO", "NIFTY FINANCIAL SERVICES", "NIFTY FMCG",
-    "NIFTY IT", "NIFTY MEDIA", "NIFTY METAL", "NIFTY PHARMA",
-    "NIFTY PSU BANK", "NIFTY PRIVATE BANK", "NIFTY REALTY",
-    "NIFTY HEALTHCARE INDEX", "NIFTY CONSUMER DURABLES", "NIFTY OIL & GAS",
-]
 
 
 def log(*a):
@@ -63,30 +55,13 @@ def log(*a):
 
 # ------------------------------------------------------- universe + live feed
 # NOTE: www.nseindia.com/api/* GitHub runners (Azure/US IP) se block hota hai -
-# 26-Nov-2026 ko breadth isi wajah se roz None aa rahi thi. Sirf
-# nsearchives.nseindia.com chalta hai, isliye universe wahan ki CSV se aur live
-# price/pchg Dhan marketfeed quote se lete hain (dono Actions se reachable).
+# isliye universe nsearchives.nseindia.com ki CSV se aur live price/pchg Dhan
+# marketfeed quote se lete hain (dono Actions se reachable).
 ARCHIVE = "https://nsearchives.nseindia.com"
 DHAN_CLIENT = os.environ.get("DHAN_CLIENT_ID", "")
 
 INDEX_FILES = {
-    "NIFTY 500": ("ind_nifty500list.csv",),
-    "NIFTY BANK": ("ind_niftybanklist.csv",),
-    "NIFTY AUTO": ("ind_niftyautolist.csv",),
-    "NIFTY FINANCIAL SERVICES": ("ind_niftyfinancelist.csv",
-                                 "ind_niftyfinancialserviceslist.csv"),
-    "NIFTY FMCG": ("ind_niftyfmcglist.csv",),
-    "NIFTY IT": ("ind_niftyitlist.csv",),
-    "NIFTY MEDIA": ("ind_niftymedialist.csv",),
-    "NIFTY METAL": ("ind_niftymetallist.csv",),
-    "NIFTY PHARMA": ("ind_niftypharmalist.csv",),
-    "NIFTY PSU BANK": ("ind_niftypsubanklist.csv",),
-    "NIFTY PRIVATE BANK": ("ind_nifty_privatebanklist.csv",
-                           "ind_niftyprivatebanklist.csv"),
-    "NIFTY REALTY": ("ind_niftyrealtylist.csv",),
-    "NIFTY HEALTHCARE INDEX": ("ind_niftyhealthcarelist.csv",),
-    "NIFTY CONSUMER DURABLES": ("ind_niftyconsumerdurableslist.csv",),
-    "NIFTY OIL & GAS": ("ind_niftyoilgaslist.csv",),
+    "NIFTY 50": ("ind_nifty50list.csv",),
 }
 
 
@@ -126,32 +101,6 @@ def index_members(name):
             return out
     log("index list missing", name)
     return []
-
-
-def fno_symbols():
-    """F&O underlyings. fo_mktlots.csv se; fallback repo ki static list."""
-    out = set()
-    p = archive_file("/content/fo/fo_mktlots.csv", "fo_mktlots")
-    if p:
-        sm = scrip_map()
-        try:
-            with open(p, encoding="utf-8", errors="ignore") as f:
-                for line in f:
-                    for cell in line.split(",")[:3]:
-                        c = cell.strip().upper()
-                        if c and c.isalnum() and 2 <= len(c) <= 20 and c in sm:
-                            out.add(c)
-                            break
-        except Exception as e:
-            log("fno parse fail", e)
-    if not out:
-        sp = os.path.join(OUT_DIR, "fno_symbols.txt")
-        if os.path.exists(sp):
-            with open(sp) as f:
-                out = {l.strip().upper() for l in f if l.strip()}
-            log("fno list: repo fallback", len(out))
-    log("fno symbols", len(out))
-    return out
 
 
 def tg(msg):
@@ -251,66 +200,30 @@ def dhan_quote(symbols):
 
 
 # ------------------------------------------------------------- 1. direction
-def market_breadth():
-    """NIFTY 500 advances/declines + sector strength, Dhan live quotes se."""
-    universe = index_members("NIFTY 500")
-    sectors = {n: index_members(n) for n in SECTOR_INDICES}
-    want = set(universe)
-    for mem in sectors.values():
-        want.update(mem)
-    if not want:
-        log("universe empty: nsearchives se index lists nahi aayi")
+def direction_and_picks():
+    """9:30 ek hi check: Nifty 50 me gainers vs losers ki count.
+    gainers > losers -> LONG (buy-only) day, warna aaj NO TRADE."""
+    universe = index_members("NIFTY 50")
+    if not universe:
+        log("universe empty: nsearchives se NIFTY 50 list nahi aayi")
         return None
-    q = dhan_quote(sorted(want))
+    q = dhan_quote(universe)
     if not q:
         return None
-    uq = [q[s] for s in universe if s in q] or list(q.values())
-    adv = sum(1 for x in uq if x["pchg"] > 0)
-    dec = sum(1 for x in uq if x["pchg"] < 0)
-    adr = adv / max(dec, 1)
-    if adr < ADR_SHORT_MAX:
-        side = "SHORT"
-    elif adr > ADR_LONG_MIN:
-        side = "LONG"
-    else:
-        side = "NONE"          # band ke andar -> abhi confirm nahi, aage check karo
-    spct = {}
-    for name, mem in sectors.items():
-        vals = [q[s]["pchg"] for s in mem if s in q]
-        if len(vals) >= 3:                    # equal-weighted sector move
-            spct[name] = round(sum(vals) / len(vals), 2)
-    log(f"breadth adv {adv} / dec {dec} ADR {adr:.3f} side {side} | "
-        f"quotes {len(q)}/{len(want)} | sectors {len(spct)}")
-    return dict(advances=adv, declines=dec, adr=round(adr, 3), side=side,
-                index="NIFTY 500", quotes=q, sector_pchg=spct)
+    uq = [(s, q[s]) for s in universe if s in q]
+    adv = sum(1 for _, x in uq if x["pchg"] > 0)
+    dec = sum(1 for _, x in uq if x["pchg"] < 0)
+    log(f"9:30 Nifty50 gainers {adv} / losers {dec} | quotes {len(q)}/{len(universe)}")
+    if adv <= dec:
+        return dict(side="NONE", advances=adv, declines=dec, quotes=q)
+    cands = [dict(symbol=s, pchg=x["pchg"], ltp=x["ltp"])
+             for s, x in uq if 0 < x["pchg"] <= MAX_MOVE_PCT]
+    cands.sort(key=lambda m: m["pchg"], reverse=True)
+    picks = cands[:MAX_TRADES]
+    return dict(side="LONG", advances=adv, declines=dec, quotes=q, picks=picks)
 
 
-def pick_sector(sector_pchg, side):
-    if not sector_pchg:
-        return None, None
-    items = sorted(sector_pchg.items(), key=lambda x: x[1], reverse=(side == "LONG"))
-    return items[0][0], items[0][1]
-
-
-# ------------------------------------------------------------- 2. stock pick
-def select_stocks(index_name, side, quotes):
-    fno = fno_symbols()
-    if not fno:
-        log("F&O list nahi mili - filter skip ho raha hai")
-    cands = []
-    for s in index_members(index_name):
-        qd = quotes.get(s)
-        if not qd or (fno and s not in fno):
-            continue
-        cands.append(dict(symbol=s, pchg=qd["pchg"], ltp=qd["ltp"]))
-    if side == "LONG":
-        ok = [m for m in cands if 0 < m["pchg"] <= MAX_MOVE_PCT]
-        ok.sort(key=lambda m: m["pchg"], reverse=True)
-    else:
-        ok = [m for m in cands if -MAX_MOVE_PCT <= m["pchg"] < 0]
-        ok.sort(key=lambda m: m["pchg"])
-    return ok[:MAX_TRADES]
-# ------------------------------------------------------------- 3. 5-min data
+# ------------------------------------------------------------- 2. candles
 _SCRIP = {}
 
 
@@ -335,14 +248,14 @@ def scrip_map():
     return _SCRIP
 
 
-def dhan_5min(symbol, days_back=6):
+def dhan_intraday(symbol, interval=INTERVAL, days_back=2):
     sid = scrip_map().get(symbol)
     if not (sid and DHAN_TOKEN):
         return []
     today = datetime.now(IST).date()
     body = json.dumps({
         "securityId": str(sid), "exchangeSegment": "NSE_EQ", "instrument": "EQUITY",
-        "interval": "5",
+        "interval": interval,
         "fromDate": str(today - timedelta(days=days_back)), "toDate": str(today),
     })
     r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST",
@@ -369,153 +282,132 @@ def dhan_5min(symbol, days_back=6):
     return out
 
 
-def ema(vals, length=EMA_LEN):
-    if not vals:
-        return []
-    k = 2 / (length + 1)
-    out = [vals[0]]
-    for v in vals[1:]:
-        out.append(v * k + out[-1] * (1 - k))
+def heikin_ashi(bars):
+    """Real candles -> Heikin Ashi (o,h,l,c), index-aligned with bars."""
+    ha = []
+    for i, b in enumerate(bars):
+        ho = (b["o"] + b["c"]) / 2 if i == 0 else (ha[-1]["o"] + ha[-1]["c"]) / 2
+        hc = (b["o"] + b["h"] + b["l"] + b["c"]) / 4
+        hh = max(b["h"], ho, hc)
+        hl = min(b["l"], ho, hc)
+        ha.append(dict(t=b["t"], o=ho, h=hh, l=hl, c=hc))
+    return ha
+
+
+def bollinger(ha, n=BB_LEN, mult=BB_MULT):
+    """HA close par (lower, mid, upper); i < n-1 -> (None, None, None)."""
+    out = []
+    closes = [x["c"] for x in ha]
+    for i in range(len(ha)):
+        if i + 1 < n:
+            out.append((None, None, None))
+            continue
+        window = closes[i + 1 - n:i + 1]
+        m = sum(window) / n
+        var = sum((x - m) ** 2 for x in window) / n
+        sd = var ** 0.5
+        out.append((m - mult * sd, m, m + mult * sd))
     return out
 
 
-# ------------------------------------------------------------- 4. trade state
+# ------------------------------------------------------------- 3. trade state
 class Trade:
-    def __init__(self, symbol, side):
-        self.symbol, self.side = symbol, side
-        self.state = "WATCH"      # WATCH -> PENDING -> OPEN -> CLOSED
-        self.min_vol = None
-        self.sig = None           # signal candle
-        self.sig_expiry = None    # purana field, ab use nahi hota
-        self.entry = self.sl = self.t1 = None
+    def __init__(self, symbol):
+        self.symbol, self.side = symbol, "LONG"
+        self.state = "WATCH"      # WATCH -> OPEN -> CLOSED
+        self.pending_a = None      # index of candle A (red, crossed below band)
+        self.entry = self.sl = self.t1 = self.t2 = None
         self.qty = self.qty_open = 0
         self.t1_done = False
-        self.expired = False
-        self.exits = []           # (reason, price, qty)
+        self.exits = []            # (reason, price, qty)
         self.pnl = 0.0
 
     def rupee(self, px_out, qty):
-        d = (px_out - self.entry) if self.side == "LONG" else (self.entry - px_out)
-        return d * qty
+        return (px_out - self.entry) * qty
 
 
-def new_signal(tr, c, min_vol_before):
-    if min_vol_before is None or c["v"] >= min_vol_before:
-        return False
-    if tr.side == "SHORT":
-        return c["c"] > c["o"]          # green candle in a short setup
-    return c["c"] < c["o"]              # red candle in a long setup
-
-
-def arm(tr, c):
-    shift = tr.state == "PENDING"
-    old = tr.entry
-    tr.sig = c
-    if tr.side == "SHORT":
-        tr.entry, tr.sl = c["l"], c["h"]
-    else:
-        tr.entry, tr.sl = c["h"], c["l"]
-    risk = abs(tr.sl - tr.entry)
+def arm(tr, bars, a_idx, b_idx):
+    entry = bars[b_idx]["c"]          # B ke close par buy
+    sl = min(bars[a_idx]["l"], bars[b_idx]["l"])   # swing low: pichle 2 candle
+    risk = entry - sl
     if risk <= 0:
-        tr.state = "WATCH"
         return None
     qty = int(RISK // risk)
-    cap_qty = int(MAX_POS_VALUE // max(tr.entry, 1))
+    cap_qty = int(MAX_POS_VALUE // max(entry, 1))
     capped = qty > cap_qty
     qty = min(qty, cap_qty)
     if qty < 2:
-        tr.state = "WATCH"
-        tr.sig_expiry = None
         return f"{tr.symbol}: signal mila par SL {risk:.2f} bada hai, qty {qty} -> skip"
-    tr.qty = qty - (qty % 2)
-    tr.qty_open = tr.qty
-    tr.t1 = tr.entry - 2 * risk if tr.side == "SHORT" else tr.entry + 2 * risk
-    tr.state = "PENDING"
-    tr.sig_expiry = 0
-    tr.expired = False
-    head = (f"↔️ <b>{tr.symbol}</b> order SHIFT: purana entry {old:.2f} cancel, "
-            f"naya green candle ka volume aur kam\n"
-            if shift and old else
-            f"⏳ <b>{tr.symbol}</b> {tr.side} order armed\n")
+    qty = qty - (qty % 2)
+    tr.entry, tr.sl = entry, sl
+    tr.t1 = entry + 2 * risk
+    tr.t2 = entry + 3 * risk
+    tr.qty = tr.qty_open = qty
+    tr.state = "OPEN"
     note = " (margin cap)" if capped else ""
-    return (head +
-            f"Entry {tr.entry:.2f} | SL {tr.sl:.2f} | T1 {tr.t1:.2f}\n"
-            f"Qty {tr.qty}{note} (risk Rs {tr.qty*risk:.0f}) | signal vol {c['v']:.0f}")
+    return (f"✅ <b>{tr.symbol}</b> LONG ENTRY {entry:.2f} x{qty}{note}\n"
+            f"SL {sl:.2f} | T1 {tr.t1:.2f} (1:2) | T2 {tr.t2:.2f} (1:3) "
+            f"(risk Rs {qty * risk:.0f})")
 
 
-def resolve_pending(tr, c, min_before, can_signal):
-    """Pending order ka faisla: naye candle pe shift, warna cancel."""
+def step(tr, bars, ha, bb, i):
+    """Ek naya complete 1-min candle (index i) process karo."""
     msgs = []
-    if can_signal and new_signal(tr, c, min_before):
-        m = arm(tr, c)
-        tr.expired = False
-        if m:
-            msgs.append(m)
-        return msgs
-    if tr.state == "PENDING" and tr.expired:
-        tr.state = "WATCH"
-        tr.sig_expiry = None
-        tr.expired = False
-        tr.entry = tr.sl = tr.t1 = None
-        tr.qty = tr.qty_open = 0
-        edge = "high" if tr.side == "SHORT" else "low"
-        msgs.append(f"\u274c {tr.symbol}: candle signal candle ke {edge} ke paar "
-                    f"close hui -> setup invalid, order cancel.")
-    return msgs
-
-
-def step(tr, c, ema_val):
-    """Ek complete 5-min candle ko trade state pe apply karo. Returns messages."""
-    msgs = []
-    if tr.state == "PENDING":
-        hit = (c["l"] <= tr.entry) if tr.side == "SHORT" else (c["h"] >= tr.entry)
-        if hit:
-            tr.state = "OPEN"
-            msgs.append(f"✅ <b>{tr.symbol}</b> {tr.side} ENTRY {tr.entry:.2f} "
-                        f"x{tr.qty} | SL {tr.sl:.2f} | T1 {tr.t1:.2f}")
-        else:
-            # setup tabhi marta hai jab candle signal candle ke paar close kare
-            dead = (c["c"] > tr.sig["h"]) if tr.side == "SHORT" else (c["c"] < tr.sig["l"])
-            if dead:
-                tr.expired = True    # resolve_pending(): shift ya cancel decide karega
-            return msgs
-    if tr.state != "OPEN":
-        return msgs
-
-    sl_hit = (c["h"] >= tr.sl) if tr.side == "SHORT" else (c["l"] <= tr.sl)
-    t1_hit = (c["l"] <= tr.t1) if tr.side == "SHORT" else (c["h"] >= tr.t1)
-
-    # same candle me dono -> conservative: SL pehle
-    if sl_hit:
-        q = tr.qty_open
-        tr.pnl += tr.rupee(tr.sl, q)
-        tr.exits.append(("SL" if not tr.t1_done else "COST", tr.sl, q))
-        tr.qty_open = 0
-        tr.state = "CLOSED"
-        msgs.append(f"\U0001f6d1 <b>{tr.symbol}</b> {'SL' if not tr.t1_done else 'cost-to-cost'} "
-                    f"{tr.sl:.2f} x{q} | trade PnL Rs {tr.pnl:.0f}")
-        return msgs
-
-    if t1_hit and not tr.t1_done:
-        q = tr.qty // 2
-        tr.pnl += tr.rupee(tr.t1, q)
-        tr.exits.append(("T1", tr.t1, q))
-        tr.qty_open -= q
-        tr.t1_done = True
-        tr.sl = tr.entry
-        msgs.append(f"\U0001f3af <b>{tr.symbol}</b> T1 {tr.t1:.2f} x{q} hit | "
-                    f"aadha nikla, SL cost pe {tr.entry:.2f} | booked Rs {tr.pnl:.0f}")
-
-    if tr.t1_done and ema_val is not None and tr.qty_open > 0:
-        trail = (c["c"] > ema_val) if tr.side == "SHORT" else (c["c"] < ema_val)
-        if trail:
+    lb, mid, ub = bb[i]
+    if tr.state == "OPEN":
+        c = bars[i]
+        sl_hit = c["l"] <= tr.sl
+        t2_hit = c["h"] >= tr.t2
+        t1_hit = c["h"] >= tr.t1
+        if sl_hit:
             q = tr.qty_open
-            tr.pnl += tr.rupee(c["c"], q)
-            tr.exits.append(("EMA10", c["c"], q))
+            tr.pnl += tr.rupee(tr.sl, q)
+            tr.exits.append(("SL" if not tr.t1_done else "COST", tr.sl, q))
             tr.qty_open = 0
             tr.state = "CLOSED"
-            msgs.append(f"\U0001f3c1 <b>{tr.symbol}</b> 10EMA exit {c['c']:.2f} x{q} | "
+            msgs.append(f"\U0001f6d1 <b>{tr.symbol}</b> {'SL' if not tr.t1_done else 'cost-to-cost'} "
+                        f"{tr.sl:.2f} x{q} | trade PnL Rs {tr.pnl:.0f}")
+            return msgs
+        if t1_hit and not tr.t1_done:
+            q = tr.qty // 2
+            tr.pnl += tr.rupee(tr.t1, q)
+            tr.exits.append(("T1", tr.t1, q))
+            tr.qty_open -= q
+            tr.t1_done = True
+            tr.sl = tr.entry
+            msgs.append(f"\U0001f3af <b>{tr.symbol}</b> T1 {tr.t1:.2f} x{q} hit | "
+                        f"aadha nikla, SL cost pe {tr.entry:.2f} | booked Rs {tr.pnl:.0f}")
+        if t2_hit and tr.t1_done and tr.qty_open > 0:
+            q = tr.qty_open
+            tr.pnl += tr.rupee(tr.t2, q)
+            tr.exits.append(("T2", tr.t2, q))
+            tr.qty_open = 0
+            tr.state = "CLOSED"
+            msgs.append(f"\U0001f3c1 <b>{tr.symbol}</b> T2 {tr.t2:.2f} x{q} hit | "
                         f"trade PnL Rs {tr.pnl:.0f}")
+        return msgs
+
+    if tr.state != "WATCH" or lb is None:
+        return msgs
+    is_red = ha[i]["c"] < ha[i]["o"]
+    is_green = ha[i]["c"] > ha[i]["o"]
+    crossed_below = ha[i]["l"] < lb or ha[i]["c"] < lb
+
+    if tr.pending_a is not None:
+        a_idx = tr.pending_a
+        touches_band = ha[i]["l"] <= lb or ha[i]["o"] <= lb
+        if is_green and not touches_band:
+            m = arm(tr, bars, a_idx, i)
+            tr.pending_a = None
+            if m:
+                msgs.append(m)
+            return msgs
+        tr.pending_a = None   # B condition fail -> A invalid; is candle khud A ho sakta hai (neeche check)
+
+    plb = bb[i - 1][0] if i > 0 else None
+    prev_below = plb is not None and (ha[i - 1]["l"] < plb or ha[i - 1]["c"] < plb)
+    if is_red and crossed_below and not prev_below:
+        tr.pending_a = i
     return msgs
 
 
@@ -528,16 +420,9 @@ def force_close(tr, px, reason="1515"):
     tr.state = "CLOSED"
 
 
-# ------------------------------------------------------------- 5. engine
-def run_day(trades, bar_feed, today, confirmed_at=None,
-            on_tick=None, deadline=None):
-    """bar_feed(symbol) -> list of completed 5-min candles for today + history.
-
-    confirmed_at: jis waqt ADR ne direction confirm ki. Usse pehle band hui
-    candles sirf volume history me ginti hain, unpe order nahi banta.
-
-    on_tick: har poll ke baad call hota hai (CSV flush ke liye).
-    deadline: is waqt ke baad loop ruk jaata hai (job cap se pehle safe exit).
+# ------------------------------------------------------------- 4. engine
+def run_day(trades, bar_feed, today, on_tick=None, deadline=None):
+    """bar_feed(symbol) -> list of completed 1-min candles for today + history.
     Return: "1515" | "cutoff" | "done" -- loop kyun ruka."""
     seen = {t.symbol: 0 for t in trades}
     while True:
@@ -546,30 +431,19 @@ def run_day(trades, bar_feed, today, confirmed_at=None,
             if tr.state == "CLOSED":
                 continue
             bars = bar_feed(tr.symbol)
-            tod = [b for b in bars if b["t"].date() == today]
-            closes = [b["c"] for b in bars]
-            e = ema(closes)
-            done = len(tod) - 1 if now.minute % 5 != 0 else len(tod)
-            done = max(done, 0)
-            while seen[tr.symbol] < len(tod):
-                i = seen[tr.symbol]
-                c = tod[i]
-                if c["t"] + timedelta(minutes=5) > now:
-                    break                     # candle abhi chal raha hai
+            tod_idx = [j for j, b in enumerate(bars) if b["t"].date() == today]
+            if not tod_idx:
+                continue
+            ha = heikin_ashi(bars)
+            bb = bollinger(ha)
+            while seen[tr.symbol] < len(tod_idx):
+                gi = tod_idx[seen[tr.symbol]]
+                c = bars[gi]
+                if c["t"] + timedelta(minutes=1) > now:
+                    break               # candle abhi chal raha hai
                 seen[tr.symbol] += 1
-                prev_vols = [x["v"] for x in tod[:i]]
-                min_before = min(prev_vols) if prev_vols else None
-                gi = bars.index(c)
-                ema_val = e[gi] if gi < len(e) else None
-                for m in step(tr, c, ema_val):
+                for m in step(tr, bars, ha, bb, gi):
                     tg(m)
-                if tr.state in ("WATCH", "PENDING"):
-                    # signal tabhi jab candle pehle 3 ke baad ki ho AUR
-                    # direction confirm hone ke baad band hui ho
-                    after_confirm = (confirmed_at is None
-                                     or c["t"] + timedelta(minutes=5) >= confirmed_at)
-                    for m in resolve_pending(tr, c, min_before, i >= 3 and after_confirm):
-                        tg(m)
         if on_tick:
             on_tick()
         if now.hour > 15 or (now.hour == 15 and now.minute >= 15):
@@ -587,25 +461,21 @@ def summary(trades, tag):
     lines = [f"\U0001f4ca <b>Paper summary {tag}</b>"]
     for t in trades:
         if t.entry and t.exits:
-            lines.append(f"{t.symbol} {t.side} e{t.entry:.2f} -> "
+            lines.append(f"{t.symbol} LONG e{t.entry:.2f} -> "
                          + ", ".join(f"{r}@{p:.2f}x{q}" for r, p, q in t.exits)
                          + f" = Rs {t.pnl:.0f}")
         else:
-            lines.append(f"{t.symbol} {t.side}: koi entry nahi")
+            lines.append(f"{t.symbol} LONG: koi entry nahi")
     lines.append(f"<b>Total: Rs {tot:.0f}</b> (paper, charges ke pehle)")
     return "\n".join(lines)
 
 
-CSV_HEAD = ["date", "side", "sector", "symbol", "entry", "sl", "t1",
+CSV_HEAD = ["date", "side", "symbol", "entry", "sl", "t1", "t2",
             "qty", "exits", "pnl"]
 
 
-def log_csv(trades, day, side, sector):
-    """Aaj ki rows CSV me likho -- idempotent.
-
-    Engine din bhar me kai baar ye call karta hai, isliye same date ki purani
-    rows hata ke fresh likhi jaati hain. Pehle ye sirf EOD pe append hoti thi,
-    to job beech me kat jaane par pura din gum ho jaata tha."""
+def log_csv(trades, day):
+    """Aaj ki rows CSV me likho -- idempotent (same date ki purani rows replace)."""
     os.makedirs(OUT_DIR, exist_ok=True)
     p = os.path.join(OUT_DIR, "paper_trades.csv")
     keep = []
@@ -613,10 +483,11 @@ def log_csv(trades, day, side, sector):
         with open(p, newline="") as f:
             rows = list(csv.reader(f))
         keep = [r for r in rows[1:] if r and r[0] != str(day)]
-    fresh = [[day, side, sector, t.symbol,
+    fresh = [[day, "LONG", t.symbol,
               f"{t.entry:.2f}" if t.entry else "",
               f"{t.sl:.2f}" if t.sl else "",
-              f"{t.t1:.2f}" if t.t1 else "", t.qty,
+              f"{t.t1:.2f}" if t.t1 else "",
+              f"{t.t2:.2f}" if t.t2 else "", t.qty,
               "; ".join(f"{r}@{p_:.2f}x{q}" for r, p_, q in t.exits),
               round(t.pnl, 2)] for t in trades]
     tmp = p + ".tmp"
@@ -657,54 +528,35 @@ def main():
 
     started = datetime.now(IST)
     today = started.date()
-    # pehle check (9:20) tak wait
     while True:
         now = datetime.now(IST)
-        if (now.hour, now.minute) >= BREADTH_POLL_START:
+        if (now.hour, now.minute) >= DIRECTION_CHECK_AT:
             break
         time.sleep(20)
 
-    # 9:20 se har 5 min ADR check; band ke bahar jaane par hi direction pakki
-    b = None
-    readings = []
-    while True:
-        now = datetime.now(IST)
-        b = market_breadth()
-        for k in range(2):           # rate-limit ke baad 2 aur try, phir hi skip
-            if b:
-                break
-            log(f"breadth fail, 30s baad retry {k + 1}")
-            time.sleep(30)
-            b = market_breadth()
-        if not b:
-            why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
-                   if (DHAN_TOKEN and not DHAN_CLIENT) else
-                   "Dhan quote / NSE index list nahi mili")
-            tg(f"⚠️ Breadth data nahi mila ({why}), aaj paper run skip. "
-               f"Log me detail hai.")
-            return
-        readings.append(f"{now:%H:%M} ADR {b['adr']}")
-        log(f"breadth check {now:%H:%M}: adv {b['advances']} dec {b['declines']} "
-            f"ADR {b['adr']} -> {b['side']}")
-        if b["side"] != "NONE":
+    b = direction_and_picks()
+    for k in range(2):           # rate-limit ke baad 2 aur try, phir hi skip
+        if b:
             break
-        if (now.hour, now.minute) >= BREADTH_POLL_END:
-            tg("⚖️ ADR band ({}-{}) ke bahar nahi nikla 10:00 tak -> aaj NO TRADE.\n"
-               .format(ADR_SHORT_MAX, ADR_LONG_MIN) + " | ".join(readings))
-            return
-        # agle 5-min slot tak so jao
-        nxt = (now + timedelta(minutes=5)).replace(second=5, microsecond=0)
-        nxt -= timedelta(minutes=nxt.minute % 5)
-        time.sleep(max((nxt - datetime.now(IST)).total_seconds(), 10))
+        log(f"direction check fail, 30s baad retry {k + 1}")
+        time.sleep(30)
+        b = direction_and_picks()
+    if not b:
+        why = ("Dhan ka DHAN_CLIENT_ID secret set nahi hai"
+               if (DHAN_TOKEN and not DHAN_CLIENT) else
+               "Dhan quote / NSE index list nahi mili")
+        tg(f"⚠️ Direction data nahi mila ({why}), aaj paper run skip.")
+        return
+    if b["side"] != "LONG":
+        tg(f"⚖️ 9:30 Nifty50: gainers {b['advances']} / losers {b['declines']} "
+           f"-> buy-only day nahi bana, aaj NO TRADE.")
+        return
 
-    confirmed_at = datetime.now(IST)
-    sector, spct = pick_sector(b["sector_pchg"], b["side"])
-    picks = select_stocks(sector, b["side"], b["quotes"]) if sector else []
+    picks = b["picks"]
     head = (f"\U0001f514 <b>{today} paper plan</b>\n"
-            f"Breadth {confirmed_at:%H:%M}: adv {b['advances']} / dec {b['declines']} "
-            f"| ADR {b['adr']} -> <b>{b['side']}</b>\n"
-            f"Sector: {sector} ({spct:+.2f}% eq-wt)\n"
-            f"Stocks: " + (", ".join(f"{p['symbol']} {p['pchg']:+.2f}%" for p in picks) or "koi eligible nahi"))
+            f"9:30 Nifty50: gainers {b['advances']} / losers {b['declines']} -> <b>LONG</b>\n"
+            f"Stocks: " + (", ".join(f"{p['symbol']} {p['pchg']:+.2f}%" for p in picks)
+                           or "koi eligible nahi"))
     tg(head)
     if not picks:
         return
@@ -716,16 +568,15 @@ def main():
         c = cache.get(sym)
         if c and now - c[0] < 50:
             return c[1]
-        bars = dhan_5min(sym)
+        bars = dhan_intraday(sym)
         cache[sym] = (now, bars)
         return bars
 
-    trades = [Trade(p["symbol"], b["side"]) for p in picks]
-    flush = install_flush(lambda: log_csv(trades, today, b["side"], sector))
+    trades = [Trade(p["symbol"]) for p in picks]
+    flush = install_flush(lambda: log_csv(trades, today))
     deadline = (started + timedelta(minutes=MAX_RUNTIME_MIN)
                 if MAX_RUNTIME_MIN > 0 else None)
-    why = run_day(trades, feed, today, confirmed_at,
-                  on_tick=flush, deadline=deadline)
+    why = run_day(trades, feed, today, on_tick=flush, deadline=deadline)
     tag = "cutoff" if why == "cutoff" else "1515"
     for tr in trades:
         if tr.state == "OPEN":
@@ -737,36 +588,31 @@ def main():
         tg("⚠️ Job ka 6-ghante cap aa gaya, open trades cutoff pe band kar diye. "
            "CSV likhi hui hai.")
     tg(summary(trades, str(today)))
-    log_csv(trades, today, b["side"], sector)
+    log_csv(trades, today)
 
 
 def replay_mode(day_str):
     """Ek purane din pe rules chalaake dekho (code verify karne ke liye)."""
     day = date.fromisoformat(day_str)
-    side = os.environ.get("REPLAY_SIDE", "SHORT")
     syms = [s.strip() for s in os.environ.get("REPLAY_SYMBOLS", "").split(",") if s.strip()]
     trades = []
     for sym in syms:
-        bars = dhan_5min(sym, days_back=(date.today() - day).days + 6)
-        tod = [b for b in bars if b["t"].date() == day]
-        if not tod:
+        bars = dhan_intraday(sym, days_back=(date.today() - day).days + 2)
+        tod_idx = [j for j, b in enumerate(bars) if b["t"].date() == day]
+        if not tod_idx:
             log("no bars", sym)
             continue
-        closes = [b["c"] for b in bars]
-        e = ema(closes)
-        tr = Trade(sym, side)
-        for i, c in enumerate(tod):
-            gi = bars.index(c)
-            ev = e[gi] if gi < len(e) else None
-            for m in step(tr, c, ev):
+        ha = heikin_ashi(bars)
+        bb = bollinger(ha)
+        tr = Trade(sym)
+        for gi in tod_idx:
+            c = bars[gi]
+            for m in step(tr, bars, ha, bb, gi):
                 log(m.replace("<b>", "").replace("</b>", ""))
-            if tr.state in ("WATCH", "PENDING"):
-                prev = [x["v"] for x in tod[:i]]
-                for m in resolve_pending(tr, c, min(prev) if prev else None, i >= 3):
-                    log(c["t"].strftime("%H:%M"), m.replace("<b>", "").replace("</b>", ""))
             if c["t"].hour == 15 and c["t"].minute >= 10:
                 force_close(tr, c["c"])
-        force_close(tr, tod[-1]["c"])
+        if bars:
+            force_close(tr, bars[tod_idx[-1]]["c"])
         trades.append(tr)
     print(summary(trades, day_str).replace("<b>", "").replace("</b>", ""))
 
