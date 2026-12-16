@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-15",
- "date_disp": "15-12-2026",
+ "date_iso": "2026-12-16",
+ "date_disp": "16-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-16T11:37:56.221432+05:30",
+ "generated_at": "2026-12-17T02:54:35.752134+05:30",
  "mode": "schedule",
  "breadth": {
-  "total": 2803,
-  "adv": 1285,
-  "dec": 1470,
-  "unch": 48,
-  "avg_move": -0.05,
-  "pct_red": 52.4,
-  "ad_ratio": 0.87,
-  "turnover_lakh_cr": 1.09
+  "total": 2804,
+  "adv": 789,
+  "dec": 1980,
+  "unch": 35,
+  "avg_move": -0.62,
+  "pct_red": 70.6,
+  "ad_ratio": 0.4,
+  "turnover_lakh_cr": 1.05
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 100,
-  "lows_count": 145,
+  "highs_count": 72,
+  "lows_count": 173,
   "top_highs": [
    {
-    "symbol": "GALAPREC",
-    "pChange": 16.11
+    "symbol": "BAJAJHCARE",
+    "pChange": 14.79
    },
    {
-    "symbol": "MODTHREAD",
-    "pChange": 16.0
+    "symbol": "BPLPHARMA",
+    "pChange": 11.82
    },
    {
-    "symbol": "STYLEBAAZA",
-    "pChange": 7.04
+    "symbol": "CHEMCRUX",
+    "pChange": 10.35
    },
    {
-    "symbol": "RKFORGE",
-    "pChange": 6.93
+    "symbol": "DATAPATTNS",
+    "pChange": 8.7
    },
    {
-    "symbol": "SUPERHOUSE",
-    "pChange": 6.46
+    "symbol": "QUICKHEAL",
+    "pChange": 8.63
    }
   ],
   "top_lows": [
    {
-    "symbol": "DHARAN",
-    "pChange": -14.29
+    "symbol": "MKPL",
+    "pChange": -12.37
    },
    {
-    "symbol": "TMCINDIA",
-    "pChange": -9.17
+    "symbol": "LOANFRONT",
+    "pChange": -10.31
    },
    {
-    "symbol": "PSRAJ",
-    "pChange": -9.15
+    "symbol": "SHREESIDHI",
+    "pChange": -9.98
    },
    {
-    "symbol": "LOTUSEYE",
-    "pChange": -8.72
+    "symbol": "SUVIDHAA",
+    "pChange": -9.4
    },
    {
-    "symbol": "PATANJALI",
-    "pChange": -6.91
+    "symbol": "ATCENERGY",
+    "pChange": -7.01
    }
   ],
-  "effective_for": "15-Dec-2026",
+  "effective_for": "16-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-14",
-   "highs_count": 117,
-   "lows_count": 129
+   "date_iso": "2026-12-15",
+   "highs_count": 103,
+   "lows_count": 148
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 178,
-  "cross_count": 150,
+  "count": 193,
+  "cross_count": 162,
   "items": [
    {
-    "symbol": "BAJAJHCARE",
-    "value_cr": 31.51,
-    "client": "VIJAY KISHANLAL KEDIA",
-    "side": "BUY",
-    "qty": 800000,
-    "price": 393.86,
+    "symbol": "SANSERA",
+    "value_cr": 575.15,
+    "client": "UNNI KOTHENATH RAJAGOPAL",
+    "side": "SELL",
+    "qty": 1065087,
+    "price": 5400.0,
     "cross": false
    },
    {
-    "symbol": "BAJAJHCARE",
-    "value_cr": 30.84,
-    "client": "SWASTIK CAPITAL",
+    "symbol": "SANSERA",
+    "value_cr": 575.15,
+    "client": "FATHERAJ SINGHVI",
     "side": "SELL",
-    "qty": 782574,
-    "price": 394.1,
+    "qty": 1065087,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 399.97,
+    "client": "KOTAK MAHINDRA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 740688,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 250.0,
+    "client": "HDFC MUTUAL FUND",
+    "side": "BUY",
+    "qty": 462963,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "APLAPOLLO",
+    "value_cr": 236.06,
+    "client": "BOFA SECURITIES EUROPE SA",
+    "side": "BUY",
+    "qty": 1492453,
+    "price": 1581.66,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 208.16,
+    "client": "SBI MUTUAL FUND",
+    "side": "BUY",
+    "qty": 385483,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "INCRDFIN",
+    "value_cr": 98.65,
+    "client": "CLAYPOND CAPITAL PARTNERS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 7600000,
+    "price": 129.8,
+    "cross": false
+   },
+   {
+    "symbol": "INCRDFIN",
+    "value_cr": 72.81,
+    "client": "BLACKROCK GLOBAL FUNDS ASIAN DRAGON FUND",
+    "side": "BUY",
+    "qty": 5609286,
+    "price": 129.8,
+    "cross": false
+   },
+   {
+    "symbol": "INCRDFIN",
+    "value_cr": 62.27,
+    "client": "RAYMOND LIMITED",
+    "side": "BUY",
+    "qty": 4427442,
+    "price": 140.65,
+    "cross": false
+   },
+   {
+    "symbol": "STYLEBAAZA",
+    "value_cr": 34.2,
+    "client": "TRANSTEK COAL & MINERALS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 475000,
+    "price": 720.0,
+    "cross": false
+   },
+   {
+    "symbol": "AGIIL",
+    "value_cr": 28.54,
+    "client": "THAKKAR NILESHKUMAR FARSHURAM HUF",
+    "side": "SELL",
+    "qty": 720000,
+    "price": 396.32,
     "cross": false
    },
    {
     "symbol": "ONIXSOLAR",
-    "value_cr": 28.87,
+    "value_cr": 28.12,
     "client": "ABHISHEK ASHVINBHAI KAMDAR",
     "side": "BUY",
-    "qty": 967498,
-    "price": 298.45,
-    "cross": false
-   },
-   {
-    "symbol": "HUBTOWN",
-    "value_cr": 28.36,
-    "client": "TIGER STRATEGIES FUND -I",
-    "side": "SELL",
-    "qty": 1181818,
-    "price": 240.01,
-    "cross": false
-   },
-   {
-    "symbol": "LCCPROJECT",
-    "value_cr": 19.51,
-    "client": "KIRTAN MANEKLAL RUPARELIYA",
-    "side": "BUY",
-    "qty": 1612175,
-    "price": 121.0,
-    "cross": false
-   },
-   {
-    "symbol": "ONIXSOLAR",
-    "value_cr": 17.17,
-    "client": "ABHISHEK ASHVINBHAI KAMDAR HUF",
-    "side": "SELL",
-    "qty": 575000,
-    "price": 298.65,
-    "cross": false
-   },
-   {
-    "symbol": "TAC",
-    "value_cr": 15.49,
-    "client": "ANKIT VIJAY KEDIA",
-    "side": "SELL",
-    "qty": 490000,
-    "price": 316.03,
-    "cross": false
-   },
-   {
-    "symbol": "YATRA",
-    "value_cr": 15.37,
-    "client": "ALPHA ALTERNATIVES FINANCIAL SERVICES PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 1500000,
-    "price": 102.46,
-    "cross": false
-   },
-   {
-    "symbol": "MEHTAHITEC",
-    "value_cr": 13.82,
-    "client": "SUNRISE GILTS & SECURITIES PVT LTD",
-    "side": "BUY",
-    "qty": 512000,
-    "price": 270.0,
-    "cross": false
-   },
-   {
-    "symbol": "ONIXSOLAR",
-    "value_cr": 13.69,
-    "client": "ONIX RENEWABLE LIMITED",
-    "side": "SELL",
-    "qty": 459171,
-    "price": 298.24,
-    "cross": false
-   },
-   {
-    "symbol": "YATRA",
-    "value_cr": 12.39,
-    "client": "ALPHA ALTERNATIVES EQUITY ABSOLUTE RETURN FUND",
-    "side": "BUY",
-    "qty": 1200000,
-    "price": 103.28,
-    "cross": false
-   },
-   {
-    "symbol": "TAC",
-    "value_cr": 9.42,
-    "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
-    "side": "BUY",
-    "qty": 287800,
-    "price": 327.18,
+    "qty": 938806,
+    "price": 299.56,
     "cross": false
    }
   ]
@@ -189,133 +189,196 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 0,
+  "count": 12,
   "cross_count": 0,
-  "items": []
+  "items": [
+   {
+    "symbol": "SANSERA",
+    "value_cr": 575.15,
+    "client": "FATHERAJ SINGHVI",
+    "side": "SELL",
+    "qty": 1065087,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 575.15,
+    "client": "UNNI KOTHENATH RAJAGOPAL",
+    "side": "SELL",
+    "qty": 1065087,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 544.96,
+    "client": "KOTAK MAHINDRA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1009187,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 474.93,
+    "client": "SBI MUTUAL FUND",
+    "side": "BUY",
+    "qty": 879500,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 400.0,
+    "client": "HDFC MUTUAL FUND",
+    "side": "BUY",
+    "qty": 740741,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 175.15,
+    "client": "SBI MUTUAL FUND",
+    "side": "BUY",
+    "qty": 324346,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 165.76,
+    "client": "D NAMITHA",
+    "side": "SELL",
+    "qty": 306972,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 158.74,
+    "client": "D NIVEDITHA",
+    "side": "SELL",
+    "qty": 293960,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 131.2,
+    "client": "D DEVARAJ (HUF)",
+    "side": "SELL",
+    "qty": 242968,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 54.0,
+    "client": "BHAGYALAKSHMI DEVARAJ",
+    "side": "SELL",
+    "qty": 100000,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 39.96,
+    "client": "HDFC LIFE INSURANCE COMPANY LIMITED",
+    "side": "BUY",
+    "qty": 74000,
+    "price": 5400.0,
+    "cross": false
+   },
+   {
+    "symbol": "SANSERA",
+    "value_cr": 25.0,
+    "client": "NIPPON INDIA MUTUAL FUND",
+    "side": "BUY",
+    "qty": 46300,
+    "price": 5400.0,
+    "cross": false
+   }
+  ]
  },
  "price_band": {
   "ok": true,
-  "count": 15,
+  "count": 2,
   "first_run": false,
   "changed": [
    {
-    "symbol": "DHARAN",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "TIKONA",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "VTMLTD",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "C2C",
+    "symbol": "QUICKHEAL",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "KALYANIFRG",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "MBLINFRA",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "PHANTOMFX",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "PRAMARA",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "PSRAJ",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "RAJTV",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "SONA",
+    "symbol": "SHETHJI",
     "old": "20",
     "new": "5"
-   },
-   {
-    "symbol": "SHREESIDHI",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SKCIL",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "TECHD",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "TECILCHEM",
-    "old": "20",
-    "new": "10"
    }
   ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "04 Dec\u201314 Dec",
+  "window": "07 Dec\u201315 Dec",
   "matches": [
    {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "cat": "a",
-    "symbol": "XTRANET",
+    "symbol": "BIRLACABLE",
     "band": 5.0,
-    "prev_close": 216.0,
-    "open": 210.0,
-    "high": 226.8,
-    "low": 210.0,
-    "close": 226.8,
-    "uc": 226.8,
+    "prev_close": 243.4,
+    "open": 252.0,
+    "high": 255.55,
+    "low": 246.35,
+    "close": 255.55,
+    "uc": 255.55,
     "dist_pct": 0.0,
-    "deliv_pct": 45.2,
-    "qty": 159355,
-    "turnover_lacs": 350.59,
-    "lc_days": "04 Dec, 10 Dec",
-    "lc_count": 2,
-    "window": "04 Dec\u201314 Dec"
+    "deliv_pct": 41.15,
+    "qty": 249052,
+    "turnover_lacs": 634.04,
+    "lc_days": "11 Dec (lock)",
+    "lc_count": 1,
+    "window": "07 Dec\u201315 Dec"
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
+    "cat": "a",
+    "symbol": "TMCINDIA",
+    "band": 10.0,
+    "prev_close": 687.1,
+    "open": 710.25,
+    "high": 755.8,
+    "low": 699.1,
+    "close": 755.8,
+    "uc": 755.8,
+    "dist_pct": 0.0,
+    "deliv_pct": 28.37,
+    "qty": 787207,
+    "turnover_lacs": 5772.17,
+    "lc_days": "15 Dec",
+    "lc_count": 1,
+    "window": "07 Dec\u201315 Dec"
+   },
+   {
+    "date": "2026-12-16",
     "cat": "b",
     "symbol": "UTLSOLAR",
     "band": 5.0,
-    "prev_close": 299.3,
-    "open": 299.3,
-    "high": 314.25,
-    "low": 293.4,
-    "close": 305.85,
-    "uc": 314.25,
-    "dist_pct": 2.67,
-    "deliv_pct": 50.15,
-    "qty": 231668,
-    "turnover_lacs": 706.22,
+    "prev_close": 305.85,
+    "open": 305.1,
+    "high": 321.1,
+    "low": 303.45,
+    "close": 316.45,
+    "uc": 321.1,
+    "dist_pct": 1.45,
+    "deliv_pct": 58.74,
+    "qty": 197652,
+    "turnover_lacs": 620.17,
     "lc_days": "07 Dec",
     "lc_count": 1,
-    "window": "04 Dec\u201314 Dec"
+    "window": "07 Dec\u201315 Dec"
    }
   ]
  }
