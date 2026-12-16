@@ -1,7 +1,322 @@
 {
  "date_iso": "2026-12-15",
  "date_disp": "15-12-2026",
- "trading_day": false,
- "generated_at": "2026-12-15T15:50:23.121379+05:30",
- "mode": "schedule"
+ "trading_day": true,
+ "generated_at": "2026-12-16T10:31:35.613099+05:30",
+ "mode": "push",
+ "breadth": {
+  "total": 2803,
+  "adv": 1285,
+  "dec": 1470,
+  "unch": 48,
+  "avg_move": -0.05,
+  "pct_red": 52.4,
+  "ad_ratio": 0.87,
+  "turnover_lakh_cr": 1.09
+ },
+ "week52": {
+  "ok": true,
+  "source": "archive",
+  "highs_count": 100,
+  "lows_count": 145,
+  "top_highs": [
+   {
+    "symbol": "GALAPREC",
+    "pChange": 16.11
+   },
+   {
+    "symbol": "MODTHREAD",
+    "pChange": 16.0
+   },
+   {
+    "symbol": "STYLEBAAZA",
+    "pChange": 7.04
+   },
+   {
+    "symbol": "RKFORGE",
+    "pChange": 6.93
+   },
+   {
+    "symbol": "SUPERHOUSE",
+    "pChange": 6.46
+   }
+  ],
+  "top_lows": [
+   {
+    "symbol": "DHARAN",
+    "pChange": -14.29
+   },
+   {
+    "symbol": "TMCINDIA",
+    "pChange": -9.17
+   },
+   {
+    "symbol": "PSRAJ",
+    "pChange": -9.15
+   },
+   {
+    "symbol": "LOTUSEYE",
+    "pChange": -8.72
+   },
+   {
+    "symbol": "PATANJALI",
+    "pChange": -6.91
+   }
+  ],
+  "effective_for": "15-Dec-2026",
+  "prev_day": {
+   "date_iso": "2026-12-14",
+   "highs_count": 117,
+   "lows_count": 129
+  }
+ },
+ "bulk_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 178,
+  "cross_count": 150,
+  "items": [
+   {
+    "symbol": "BAJAJHCARE",
+    "value_cr": 31.51,
+    "client": "VIJAY KISHANLAL KEDIA",
+    "side": "BUY",
+    "qty": 800000,
+    "price": 393.86,
+    "cross": false
+   },
+   {
+    "symbol": "BAJAJHCARE",
+    "value_cr": 30.84,
+    "client": "SWASTIK CAPITAL",
+    "side": "SELL",
+    "qty": 782574,
+    "price": 394.1,
+    "cross": false
+   },
+   {
+    "symbol": "ONIXSOLAR",
+    "value_cr": 28.87,
+    "client": "ABHISHEK ASHVINBHAI KAMDAR",
+    "side": "BUY",
+    "qty": 967498,
+    "price": 298.45,
+    "cross": false
+   },
+   {
+    "symbol": "HUBTOWN",
+    "value_cr": 28.36,
+    "client": "TIGER STRATEGIES FUND -I",
+    "side": "SELL",
+    "qty": 1181818,
+    "price": 240.01,
+    "cross": false
+   },
+   {
+    "symbol": "LCCPROJECT",
+    "value_cr": 19.51,
+    "client": "KIRTAN MANEKLAL RUPARELIYA",
+    "side": "BUY",
+    "qty": 1612175,
+    "price": 121.0,
+    "cross": false
+   },
+   {
+    "symbol": "ONIXSOLAR",
+    "value_cr": 17.17,
+    "client": "ABHISHEK ASHVINBHAI KAMDAR HUF",
+    "side": "SELL",
+    "qty": 575000,
+    "price": 298.65,
+    "cross": false
+   },
+   {
+    "symbol": "TAC",
+    "value_cr": 15.49,
+    "client": "ANKIT VIJAY KEDIA",
+    "side": "SELL",
+    "qty": 490000,
+    "price": 316.03,
+    "cross": false
+   },
+   {
+    "symbol": "YATRA",
+    "value_cr": 15.37,
+    "client": "ALPHA ALTERNATIVES FINANCIAL SERVICES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 1500000,
+    "price": 102.46,
+    "cross": false
+   },
+   {
+    "symbol": "MEHTAHITEC",
+    "value_cr": 13.82,
+    "client": "SUNRISE GILTS & SECURITIES PVT LTD",
+    "side": "BUY",
+    "qty": 512000,
+    "price": 270.0,
+    "cross": false
+   },
+   {
+    "symbol": "ONIXSOLAR",
+    "value_cr": 13.69,
+    "client": "ONIX RENEWABLE LIMITED",
+    "side": "SELL",
+    "qty": 459171,
+    "price": 298.24,
+    "cross": false
+   },
+   {
+    "symbol": "YATRA",
+    "value_cr": 12.39,
+    "client": "ALPHA ALTERNATIVES EQUITY ABSOLUTE RETURN FUND",
+    "side": "BUY",
+    "qty": 1200000,
+    "price": 103.28,
+    "cross": false
+   },
+   {
+    "symbol": "TAC",
+    "value_cr": 9.42,
+    "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+    "side": "BUY",
+    "qty": 287800,
+    "price": 327.18,
+    "cross": false
+   }
+  ]
+ },
+ "block_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 0,
+  "cross_count": 0,
+  "items": []
+ },
+ "price_band": {
+  "ok": true,
+  "count": 15,
+  "first_run": false,
+  "changed": [
+   {
+    "symbol": "DHARAN",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "TIKONA",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "VTMLTD",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "C2C",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "KALYANIFRG",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "MBLINFRA",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PHANTOMFX",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PRAMARA",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PSRAJ",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "RAJTV",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "SONA",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "SHREESIDHI",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "SKCIL",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "TECHD",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "TECILCHEM",
+    "old": "20",
+    "new": "10"
+   }
+  ]
+ },
+ "sector_moves": {},
+ "lcuc": {
+  "window": "04 Dec\u201314 Dec",
+  "matches": [
+   {
+    "date": "2026-12-15",
+    "cat": "a",
+    "symbol": "XTRANET",
+    "band": 5.0,
+    "prev_close": 216.0,
+    "open": 210.0,
+    "high": 226.8,
+    "low": 210.0,
+    "close": 226.8,
+    "uc": 226.8,
+    "dist_pct": 0.0,
+    "deliv_pct": 45.2,
+    "qty": 159355,
+    "turnover_lacs": 350.59,
+    "lc_days": "04 Dec, 10 Dec",
+    "lc_count": 2,
+    "window": "04 Dec\u201314 Dec"
+   },
+   {
+    "date": "2026-12-15",
+    "cat": "b",
+    "symbol": "UTLSOLAR",
+    "band": 5.0,
+    "prev_close": 299.3,
+    "open": 299.3,
+    "high": 314.25,
+    "low": 293.4,
+    "close": 305.85,
+    "uc": 314.25,
+    "dist_pct": 2.67,
+    "deliv_pct": 50.15,
+    "qty": 231668,
+    "turnover_lacs": 706.22,
+    "lc_days": "07 Dec",
+    "lc_count": 1,
+    "window": "04 Dec\u201314 Dec"
+   }
+  ]
+ }
 }
