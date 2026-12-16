@@ -1,7 +1,8 @@
 name: SKT MCX HA-BB futures paper
 
 # Crude Oil + Natural Gas FUTURES paper engine (LONG + SHORT) (scripts/mcx_ha_bb_paper.py).
-# MCX runs 09:00 -> 23:30/23:55 IST, longer than GitHub's 6-hour job cap, and the
+# Engine starts at 16:00 IST (user, 16 Dec 2026 - the new Dhan token is in by then) and runs
+# to 23:30/23:55 IST. The
 # Dhan token is refreshed each evening but a job reads secrets only when it starts.
 # So the day is a chain of short jobs; each runs until its end time, then hands a
 # state file to the next. Evening jobs are hourly so a refreshed token is picked up
@@ -12,7 +13,7 @@ on:
     paths:
       - '.github/kick-mcx'   # daily kick from a cloud scheduled task
   schedule:
-    - cron: '20 3 * * 1-5'   # 08:50 IST backup
+    - cron: '20 10 * * 1-5'  # 15:50 IST backup (engine starts 16:00 IST)
   workflow_dispatch:
 
 permissions:
@@ -23,44 +24,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  s1:
-    name: segment until 13:30
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Run engine until 13:30 IST
-        env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/mcx_ha_bb_paper.py segment 1330
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mcx-state-1
-          path: mcx_state.json
-          retention-days: 2
-          if-no-files-found: ignore
-      - name: Save paper log
-        if: always()
-        run: |
-          git config user.name "nse-bot"
-          git config user.email "nse-bot@users.noreply.github.com"
-          git add data/mcx_*.csv data/mcx_habb_status.json 2>/dev/null || true
-          git commit -m "MCX HA-BB paper $(TZ=Asia/Kolkata date +%F) until 1330" || echo "nothing to commit"
-          git pull --rebase -X theirs || true
-          git push || true
-
   s2:
     name: segment until 17:00
-    needs: s1
-    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -70,11 +35,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: mcx-state-1
-
       - name: Run engine until 17:00 IST
         env:
           DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}

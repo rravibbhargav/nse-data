@@ -11,7 +11,9 @@ Same HA-BB buy rules, applied to the near-month futures 3-min Heikin Ashi chart:
   2 lots: lot 1 exits at 1:2, then lot 2 SL -> cost to cost, lot 2 exits at 1:3.
   One position per symbol at a time; an opposite signal cancels a not-yet-filled order.
   SL hit on BOTH a long and a short of a symbol -> no new trade in it today.
-  Runs from 09:00 IST, square-off 5 min before MCX close (23:55 / 23:30 in US summer).
+  Trades from 16:00 IST (changed 16 Dec 2026 from 09:00 - the fresh Dhan token is in place
+  by then), square-off 5 min before MCX close (23:55 / 23:30 in US summer). Candles from
+  09:00 are still loaded at start so the Bollinger bands are warm at 16:00.
 
 GitHub kills a job at 6 hours and the Dhan token (24h, refreshed each evening) is read
 only when a job starts, so the day runs as a chain of short jobs that hand a state file
@@ -65,7 +67,7 @@ SYMBOLS = {
 }
 
 OPEN_T = (9, 0)
-STRIKE_T = (9, 1)
+STRIKE_T = (16, 0)   # user 16 Dec 2026: engine 16:00 IST se, jab Dhan ka naya token lag chuka ho
 SCRIP_URLS = ["https://images.dhan.co/api-data/api-scrip-master.csv",
               "https://api.dhan.co/v2/instrument/MCX_COMM"]
 
