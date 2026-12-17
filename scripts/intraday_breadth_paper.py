@@ -66,19 +66,22 @@ INDEX_FILES = {
 }
 
 
-def archive_file(rel, cache_key, retries=4):
-    """nsearchives se file /tmp me laao; path return karo ('' = fail)."""
+def archive_file(rel, cache_key, retries=8):
+    """nsearchives se file /tmp me laao; path return karo ('' = fail).
+    GitHub Actions ke runner IP ko NSE kabhi-kabhi thodi der block/rate-limit
+    karta hai (intermittent), isliye retries zyada aur backoff badhta hua
+    rakha hai -- taaki ek-do second ke blips se pura din ka skip na ho."""
     p = f"/tmp/nsearch_{cache_key}"
     if os.path.exists(p) and os.path.getsize(p) > 200:
         return p
-    for _ in range(retries):
+    for i in range(retries):
         subprocess.run(["curl", "-s", "-m", "30", "-o", p, "-A", UA,
                         "-H", "Referer: https://www.nseindia.com/",
                         f"{ARCHIVE}{rel}"],
                        capture_output=True, timeout=45)
         if os.path.exists(p) and os.path.getsize(p) > 200:
             return p
-        time.sleep(2)
+        time.sleep(min(3 + i * 2, 15))
     log("archive fail", rel)
     return ""
 
@@ -562,7 +565,11 @@ def main():
         time.sleep(20)
 
     b = direction_and_picks()
-    for k in range(2):           # rate-limit ke baad 2 aur try, phir hi skip
+    # NSE archive / Dhan quote intermittent fail hone par itne retries 09:30
+    # se 09:50 ke window-guard tak aaram se fit ho jaate hain (worst case
+    # ~12-13 min), isliye 2 ki jagah 6 extra try -- ek-do min ke blip se
+    # pura din ka paper run skip na ho.
+    for k in range(6):
         if b:
             break
         log(f"direction check fail, 30s baad retry {k + 1}")
