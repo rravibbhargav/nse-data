@@ -1,9 +1,4 @@
 date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,adx,ret_1m,rs_excess,tight_range_pct,pct_from_52w,turnover_cr,breakout_20d,reasons
-2026-12-15,GLENMARK,Healthcare,62.2,3083.1,4.37,3083.1,2870.03,6.91,3402.71,3615.78,1.63,70.2,58.4,16.8,14.8,10.5,-0.6,220.9,True,"20D breakout, near 52W high, vol 1.6x, RS +14.8%"
-2026-12-15,LT,Construction,57.3,4261.0,2.05,4261.0,4080.0,4.25,4532.5,4713.5,1.93,65.5,36.6,2.8,0.9,3.2,-4.0,689.7,True,"20D breakout, tight base 3.2%, vol 1.9x, RS +0.9%"
-2026-12-15,SUNPHARMA,Healthcare,52.9,2042.6,2.59,2042.6,1872.4,8.33,2297.9,2468.1,1.69,70.6,36.7,8.6,6.7,6.6,-0.3,432.9,True,"20D breakout, near 52W high, tight base 6.6%, vol 1.7x, RS +6.7%"
-2026-12-15,COROMANDEL,Chemicals,51.3,2109.5,2.93,2109.5,1893.9,10.22,2432.9,2648.5,2.97,68.3,23.0,7.9,5.9,8.2,-15.6,43.8,True,"20D breakout, vol 3.0x, RS +5.9%"
-2026-12-15,SANSERA,Automobile and Auto Components,43.6,5413.1,1.52,5413.1,4903.6,9.41,6177.35,6686.85,1.82,72.7,32.6,15.0,13.0,14.0,-1.6,93.0,False,"near 52W high, vol 1.8x, RS +13.0%"
-2026-12-15,TECHM,Information Technology,41.9,958.35,0.99,958.35,886.5,7.5,1066.12,1137.97,1.5,61.1,34.5,8.7,6.7,9.7,-2.1,516.1,False,"near 52W high, vol 1.5x, RS +6.7%"
-2026-12-15,LALPATHLAB,Healthcare,39.5,2042.4,2.14,2042.4,1981.0,3.01,2134.5,2195.9,1.86,58.9,30.0,2.5,0.5,4.7,-1.8,71.0,False,"near 52W high, tight base 4.7%, vol 1.9x, RS +0.5%"
-2026-12-15,SONACOMS,Automobile and Auto Components,35.2,999.0,1.94,999.0,930.05,6.9,1102.43,1171.38,1.82,71.5,27.6,8.7,6.7,10.9,-1.4,190.1,False,"near 52W high, vol 1.8x, RS +6.7%"
+2026-12-17,LUPIN,Healthcare,63.1,2202.1,2.38,2202.1,2080.0,5.54,2385.25,2507.35,1.89,67.9,27.6,12.9,12.1,3.9,-12.9,184.4,True,"20D breakout, tight base 3.9%, vol 1.9x, RS +12.1%"
+2026-12-17,HONASA,Fast Moving Consumer Goods,61.9,558.85,5.87,558.85,522.6,6.49,613.22,649.47,9.05,63.3,30.7,7.9,7.1,7.3,-2.3,120.3,False,"near 52W high, tight base 7.3%, vol 9.1x, RS +7.1%"
+2026-12-17,ANANDRATHI,Financial Services,55.1,2505.0,4.03,2505.0,2379.7,5.0,2692.95,2818.25,2.3,73.1,35.7,5.5,4.6,4.0,-0.4,67.6,True,"20D breakout, near 52W high, tight base 4.0%, vol 2.3x, RS +4.6%"
