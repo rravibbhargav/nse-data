@@ -2,8 +2,8 @@
  "date_iso": "2026-12-16",
  "date_disp": "16-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-17T02:54:35.752134+05:30",
- "mode": "schedule",
+ "generated_at": "2026-12-17T09:41:01.377904+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2804,
   "adv": 789,
@@ -304,20 +304,9 @@
  },
  "price_band": {
   "ok": true,
-  "count": 2,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "QUICKHEAL",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "SHETHJI",
-    "old": "20",
-    "new": "5"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
