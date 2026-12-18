@@ -2,8 +2,8 @@
  "date_iso": "2026-12-18",
  "date_disp": "18-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-18T21:15:09.238136+05:30",
- "mode": "push",
+ "generated_at": "2026-12-18T23:23:51.720300+05:30",
+ "mode": "schedule",
  "breadth": {
   "total": 2803,
   "adv": 1358,
@@ -15,60 +15,14 @@
   "turnover_lakh_cr": 1.49
  },
  "week52": {
-  "ok": true,
+  "ok": false,
   "source": "archive",
-  "highs_count": 110,
-  "lows_count": 169,
-  "top_highs": [
-   {
-    "symbol": "WCART-RE",
-    "pChange": 50.0
-   },
-   {
-    "symbol": "MANAKSIA",
-    "pChange": 9.99
-   },
-   {
-    "symbol": "SETL",
-    "pChange": 9.97
-   },
-   {
-    "symbol": "PARAGMILK",
-    "pChange": 9.32
-   },
-   {
-    "symbol": "URBANCO",
-    "pChange": 7.79
-   }
-  ],
-  "top_lows": [
-   {
-    "symbol": "SHANTHALA",
-    "pChange": -15.52
-   },
-   {
-    "symbol": "WAAREEINDO",
-    "pChange": -10.52
-   },
-   {
-    "symbol": "SHREESIDHI",
-    "pChange": -9.99
-   },
-   {
-    "symbol": "WAAREEENER",
-    "pChange": -8.28
-   },
-   {
-    "symbol": "GEMAROMA",
-    "pChange": -8.09
-   }
-  ],
-  "effective_for": "18-Dec-2026",
-  "prev_day": {
-   "date_iso": "2026-12-17",
-   "highs_count": 78,
-   "lows_count": 206
-  }
+  "highs_count": 0,
+  "lows_count": 0,
+  "top_highs": [],
+  "top_lows": [],
+  "effective_for": null,
+  "prev_day": null
  },
  "bulk_deals": {
   "ok": true,
