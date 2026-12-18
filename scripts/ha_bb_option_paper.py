@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""SKT HA + Bollinger option PAPER engine (3-min Heikin Ashi; BUY on Nifty+Sensex, SELL on Nifty only).
+"""SKT HA + Bollinger option PAPER engine (3-min Heikin Ashi; BUY on Nifty+Sensex, SELL on Nifty only;
+Nifty SELL switches to its own 1-min Heikin Ashi series on expiry day).
 
 Strategy (user's rules):
   Pre-market: note Nifty / Sensex spot -> nearest strike (Nifty 50, Sensex 100).
@@ -17,6 +18,9 @@ preceding green candle) + 1 point. Both lots exit together at 1:2 (no 1:3 leg).
 If SELL SL hits in BOTH CE and PE -> no new SELL trade that day (own day-stop).
 Timeframe changed from 1-min to 3-min on 05 Dec 2026 (1-min gave too many trades;
 charges ate the profit).
+On EXPIRY DAY (the leg's own weekly expiry = today), the SELL side runs on its own
+1-min Heikin Ashi series (changed 18 Dec 2026) while BUY keeps the normal 3-min
+series; on every other day SELL still shares the 3-min BUY series exactly as before.
 
 PAPER ONLY. No orders are placed. Dhan option-chain is polled for spot + premiums
 and 3-min candles are built from those samples.
@@ -55,6 +59,7 @@ BB_N, BB_K = 20, 2.0
 RR1, RR2 = 2.0, 3.0
 TF_MIN = 3              # candle timeframe in minutes (was 1)
 SELL_SYMS = {"NIFTY"}   # selling allowed only on Nifty
+SELL_EXPIRY_TF_MIN = 1  # Nifty SELL side timeframe on expiry day only (BUY stays TF_MIN)
 SELL_RR = 2.0           # sell target 1:2
 SL_BUFFER = 1.0
 TICK = 0.05
@@ -140,16 +145,22 @@ def dhan(path, body, retries=3):
 
 # ------------------------------------------------------------------ candles
 class Series:
-    """Builds TF_MIN-minute OHLC from price samples, then HA + Bollinger."""
+    """Builds tf_min-minute OHLC from price samples, then HA + Bollinger.
 
-    def __init__(self, name):
+    tf_min defaults to the module's TF_MIN (3-min). The Nifty SELL-only series
+    built on expiry day is given tf_min=SELL_EXPIRY_TF_MIN (1-min) instead,
+    while the BUY series for the same leg stays on the normal timeframe.
+    """
+
+    def __init__(self, name, tf_min=None):
         self.name = name
+        self.tf_min = TF_MIN if tf_min is None else tf_min
         self.bars = []          # completed: dict(t,o,h,l,c)
         self.cur = None
         self.cur_min = None
 
     def sample(self, px, ts):
-        m = ts.replace(minute=(ts.minute // TF_MIN) * TF_MIN, second=0, microsecond=0)
+        m = ts.replace(minute=(ts.minute // self.tf_min) * self.tf_min, second=0, microsecond=0)
         if self.cur_min != m:
             if self.cur:
                 self.bars.append(self.cur)
@@ -398,8 +409,8 @@ def ser_dump(s):
     return [dict(t=b["t"].isoformat(), o=b["o"], h=b["h"], l=b["l"], c=b["c"]) for b in s.bars]
 
 
-def ser_load(name, raw):
-    s = Series(name)
+def ser_load(name, raw, tf_min=None):
+    s = Series(name, tf_min=tf_min)
     s.bars = [dict(t=datetime.fromisoformat(b["t"]), o=b["o"], h=b["h"], l=b["l"], c=b["c"])
               for b in raw]
     return s
@@ -430,7 +441,9 @@ def state_dump(state, path):
             expiry=st["expiry"], strike=st["strike"], key=st["key"], spot=st["spot"],
             stopped=st["stopped"], sl_hits=sorted(st["sl_hits"]), armed=st["armed"],
             s_stopped=st["s_stopped"], s_sl_hits=sorted(st["s_sl_hits"]),
+            expiry_day_sell=st.get("expiry_day_sell", False),
             bars={opt: ser_dump(s) for opt, s in st["series"].items()},
+            sell_bars={opt: ser_dump(s) for opt, s in st.get("sell_series", {}).items()},
             trades=[trade_dump(t) for t in st["trades"]],
             open={opt: trade_dump(t) for opt, t in st["open"].items()})
     with open(path, "w") as f:
@@ -448,12 +461,17 @@ def state_load(path):
     for sym, v in d["syms"].items():
         state[sym] = dict(
             expiry=v["expiry"], strike=v["strike"], key=v["key"], spot=v["spot"],
+            expiry_day_sell=v.get("expiry_day_sell", False),
             series={opt: ser_load(f"{sym} {v['strike']} {opt}", raw)
                     for opt, raw in v["bars"].items()},
             trades=[trade_load(t) for t in v["trades"]],
             open={opt: trade_load(t) for opt, t in v["open"].items()},
             sl_hits=set(v["sl_hits"]), stopped=v["stopped"], armed=v["armed"],
             s_sl_hits=set(v.get("s_sl_hits", [])), s_stopped=v.get("s_stopped", False))
+        if v.get("sell_bars"):
+            state[sym]["sell_series"] = {
+                opt: ser_load(f"{sym} {v['strike']} {opt} sell1m", raw, tf_min=SELL_EXPIRY_TF_MIN)
+                for opt, raw in v["sell_bars"].items()}
     return state
 
 
@@ -466,7 +484,13 @@ def log_trade(tr):
 
 # ------------------------------------------------------------------ polling
 def poll_once(state, last_px):
-    """One sweep over every watched leg. Returns how many candles completed."""
+    """One sweep over every watched leg. Returns how many candles completed.
+
+    Normally one series per leg drives both BUY and SELL checks. On a Nifty
+    expiry day, that leg also gets its own 1-min sell_series: the normal
+    series then drives BUY only, and sell_series drives SELL only, so the
+    two sides run on independent clocks for the rest of that day.
+    """
     done = 0
     for sym, st in state.items():
         if not st.get("strike"):
@@ -477,21 +501,32 @@ def poll_once(state, last_px):
             continue
         node = c["data"].get("oc", {}).get(st["key"], {})
         ts = now()
+        split_sell = bool(st.get("sell_series"))
         for opt in ("CE", "PE"):
             leg = node.get(opt.lower()) or {}
             px = leg.get("last_price")
             if not px:
                 continue
             last_px[(sym, opt)] = px
+            fpx = float(px)
             ser = st["series"][opt]
-            if ser.sample(float(px), ts):
+            if ser.sample(fpx, ts):
                 done += 1
-                handle_bar(st, sym, opt, ser)
+                handle_bar(st, sym, opt, ser, do_sell=not split_sell)
+            if split_sell:
+                sell_ser = st["sell_series"][opt]
+                if sell_ser.sample(fpx, ts):
+                    done += 1
+                    handle_bar(st, sym, opt, sell_ser, do_buy=False)
     return done
 
 
 def all_series(state):
-    return [s for st in state.values() for s in st.get("series", {}).values()]
+    out = []
+    for st in state.values():
+        out.extend(st.get("series", {}).values())
+        out.extend(st.get("sell_series", {}).values())
+    return out
 
 
 # ------------------------------------------------------------------ capture job
@@ -545,7 +580,13 @@ def capture():
         st.update(spot=spot, strike=int(strike), key=k)
         st["series"] = {"CE": Series(f"{sym} {int(strike)} CE"),
                         "PE": Series(f"{sym} {int(strike)} PE")}
-        lines.append(f"{sym}: spot {spot} -> <b>{int(strike)}</b> CE &amp; PE (exp {st['expiry']})")
+        expiry_today = sym in SELL_SYMS and st["expiry"] == DAY
+        st["expiry_day_sell"] = expiry_today
+        if expiry_today:
+            st["sell_series"] = {"CE": Series(f"{sym} {int(strike)} CE sell1m", tf_min=SELL_EXPIRY_TF_MIN),
+                                 "PE": Series(f"{sym} {int(strike)} PE sell1m", tf_min=SELL_EXPIRY_TF_MIN)}
+        tag = " (expiry day \u2192 SELL on 1-min)" if expiry_today else ""
+        lines.append(f"{sym}: spot {spot} -> <b>{int(strike)}</b> CE &amp; PE (exp {st['expiry']}){tag}")
 
     if not lines:
         why = (" Dhan token rejected (808) — update the DHAN_ACCESS_TOKEN secret."
@@ -556,7 +597,12 @@ def capture():
     late = ""
     if mins_now() > hm(SPOT_T) + 3:
         late = f"\n⚠️ Late start — spot taken at {now():%H:%M}, not pre-market."
-    tg("\U0001f514 <b>HA + Bollinger paper test</b>\n" + "\n".join(lines) + late +
+    any_exp_sell = any(st.get("expiry_day_sell") for st in state.values())
+    sell_tf_note = (
+        f"\n<b>Nifty SELL</b>: aaj expiry day hai -> 1-min HA par chalega "
+        f"(ready ~{BB_N*SELL_EXPIRY_TF_MIN} min baad); BUY {TF_MIN}-min par hi rahega"
+        if any_exp_sell else "")
+    tg("\U0001f514 <b>HA + Bollinger paper test</b>\n" + "\n".join(lines) + late + sell_tf_note +
        f"\n\n{TF_MIN}-min Heikin Ashi, BB({BB_N},{int(BB_K)})  (Bollinger ~{BB_N*TF_MIN} min baad ready)"
        f"\n<b>BUY</b>: lower band touch → first green HA candle → buy above its high"
        f"\nSL = swing low − {int(SL_BUFFER)} | Lot1 1:2, Lot2 1:3 cost-to-cost"
@@ -703,11 +749,15 @@ def _close_trade(st, sym, slot, tr):
                f"No new SELL trade today.")
 
 
-def handle_bar(st, sym, opt, ser):
-    """Called when a TF_MIN-minute candle has just completed.
+def handle_bar(st, sym, opt, ser, do_buy=True, do_sell=True):
+    """Called when one of a leg's candles has just completed.
 
     BUY and SELL are independent: a leg can carry one open BUY (slot = opt)
-    and one open SELL (slot = opt + '_S') at the same time.
+    and one open SELL (slot = opt + '_S') at the same time. Normally both run
+    off the same series (do_buy=do_sell=True, the original behaviour). On a
+    Nifty expiry day the two sides run off separate series with separate
+    clocks (normal-TF BUY, 1-min SELL), so poll_once calls this once per
+    series with only the matching side switched on.
     """
     ha = ser.ha()
     if not ha:
@@ -717,16 +767,20 @@ def handle_bar(st, sym, opt, ser):
     bslot, sslot = opt, opt + "_S"
 
     # manage open trades on this leg
-    for slot in (bslot, sslot):
-        tr = st["open"].get(slot)
+    if do_buy:
+        tr = st["open"].get(bslot)
         if tr is not None and tr.on_bar(bar):
-            _close_trade(st, sym, slot, tr)
+            _close_trade(st, sym, bslot, tr)
+    if do_sell:
+        tr = st["open"].get(sslot)
+        if tr is not None and tr.on_bar(bar):
+            _close_trade(st, sym, sslot, tr)
 
     if not ser.is_live():
         return
 
     # ---- BUY setup (day-stop applies only to buying)
-    if bslot not in st["open"] and not st["stopped"]:
+    if do_buy and bslot not in st["open"] and not st["stopped"]:
         lower = ser.lower_band(ha, i)
         if lower is not None:
             armed = st["armed"].get(opt)
@@ -747,7 +801,7 @@ def handle_bar(st, sym, opt, ser):
                         tr.alert_signal()
 
     # ---- SELL setup (Nifty only): upper band + first red HA candle
-    if sym in SELL_SYMS and sslot not in st["open"] and not st["s_stopped"]:
+    if do_sell and sym in SELL_SYMS and sslot not in st["open"] and not st["s_stopped"]:
         upper = ser.upper_band(ha, i)
         if upper is None:
             return
