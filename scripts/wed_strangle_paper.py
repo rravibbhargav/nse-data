@@ -4,8 +4,11 @@ Rules (user, Dec 2026):
 - Wednesday 09:20: Nifty current-week expiry (next Tuesday). Reference = LTP of
   first OTM CE (ATM+50) and PE (ATM-50). SELL the CE / PE whose LTP is closest to
   half of that reference.
-- Hedge bought at the SAME time (not at 3 PM): for each sold leg, BUY the further-OTM
-  strike whose LTP is closest to half of the sold price.
+- Hedge bought at the SAME time (not at 3 PM): for each sold leg, BUY the strike
+  HEDGE_GAP (50) points further OTM (CE sold+50, PE sold-50). Changed 20 Dec 2026 on the
+  user's ask after the 6-month backtest (scripts/wed_strangle_bt_variants.py). If that
+  strike has no price in the chain, the nearest further-OTM strike with a price is used.
+  (Old rule: further-OTM strike whose LTP is closest to half of the sold price.)
 - Exit everything when net MTM (after est. charges) >= 1% of capital (Rs 6,000 on 6L).
   Otherwise exit on expiry day at 15:20.
 - 6 lots x 65.
@@ -22,6 +25,7 @@ now, log, tg = hb.now, hb.log, hb.tg
 
 CAPITAL = 600000; LOTS = 6; LOT = 65; QTY = LOTS * LOT
 TARGET = CAPITAL * 0.01
+HEDGE_GAP = 50
 STATE = "data/wed_strangle_state.json"; LOG = "data/wed_strangle_paper_trades.csv"
 PART = sys.argv[1] if len(sys.argv) > 1 else "part1"
 END_T = (12, 25) if PART == "part1" else (15, 31)
@@ -50,12 +54,12 @@ def ltp(oc, k, typ):
     try: return float(oc["oc"][key][typ.lower()]["last_price"])
     except Exception: return None
 
-def charges(legs, exits):
+def charges(legs, exits):  # STT 0.15% on sell premium (since 1 Apr 2026)
     tot = 0
     for l, x in zip(legs, exits):
         for side, p in ((l["side"], l["entry"]), ("B" if l["side"] == "S" else "S", x)):
             v = p * QTY; brok = 20; exch = v * 0.0003503; sebi = v * 1e-6
-            stt = v * 0.001 if side == "S" else 0; stamp = v * 0.00003 if side == "B" else 0
+            stt = v * 0.0015 if side == "S" else 0; stamp = v * 0.00003 if side == "B" else 0
             tot += brok + exch + sebi + stt + stamp + 0.18 * (brok + exch + sebi)
     return tot
 
@@ -70,6 +74,22 @@ def pick(oc, typ, target, beyond):
         if best is None or abs(p - target) < abs(best[1] - target): best = (int(k), p)
     return best
 
+def hedge(oc, typ, k_sold):
+    """Strike HEDGE_GAP points further OTM than the sold strike; if it has no price,
+    the nearest further-OTM strike that has one."""
+    want = k_sold + HEDGE_GAP if typ == "CE" else k_sold - HEDGE_GAP
+    p = ltp(oc, want, typ)
+    if p and p > 0: return (int(want), p)
+    best = None
+    for key, v in oc["oc"].items():
+        k = float(key)
+        if (typ == "CE" and k <= k_sold) or (typ == "PE" and k >= k_sold): continue
+        try: q = float(v[typ.lower()]["last_price"])
+        except Exception: continue
+        if q <= 0: continue
+        if best is None or abs(k - want) < abs(best[0] - want): best = (int(k), q)
+    return best
+
 def enter(s):
     exp = hb.nearest_expiry("NIFTY")
     if not exp or exp == now().date().isoformat():
@@ -80,7 +100,7 @@ def enter(s):
     spot = float(oc["last_price"]); atm = round(spot / 50) * 50
     rc, rp = ltp(oc, atm + 50, "CE"), ltp(oc, atm - 50, "PE")
     sc = pick(oc, "CE", rc / 2, atm); sp = pick(oc, "PE", rp / 2, atm)
-    hc = pick(oc, "CE", sc[1] / 2, sc[0]); hp = pick(oc, "PE", sp[1] / 2, sp[0])
+    hc = hedge(oc, "CE", sc[0]); hp = hedge(oc, "PE", sp[0])
     legs = [dict(typ="CE", k=sc[0], side="S", entry=sc[1]), dict(typ="PE", k=sp[0], side="S", entry=sp[1]),
             dict(typ="CE", k=hc[0], side="B", entry=hc[1]), dict(typ="PE", k=hp[0], side="B", entry=hp[1])]
     credit = sc[1] + sp[1] - hc[1] - hp[1]
