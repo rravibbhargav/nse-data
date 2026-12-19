@@ -2,8 +2,8 @@
  "date_iso": "2026-12-18",
  "date_disp": "18-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-18T23:23:51.720300+05:30",
- "mode": "schedule",
+ "generated_at": "2026-12-20T02:27:35.148110+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2803,
   "adv": 1358,
@@ -15,14 +15,60 @@
   "turnover_lakh_cr": 1.49
  },
  "week52": {
-  "ok": false,
+  "ok": true,
   "source": "archive",
-  "highs_count": 0,
-  "lows_count": 0,
-  "top_highs": [],
-  "top_lows": [],
-  "effective_for": null,
-  "prev_day": null
+  "highs_count": 110,
+  "lows_count": 169,
+  "top_highs": [
+   {
+    "symbol": "WCART-RE",
+    "pChange": 50.0
+   },
+   {
+    "symbol": "MANAKSIA",
+    "pChange": 9.99
+   },
+   {
+    "symbol": "SETL",
+    "pChange": 9.97
+   },
+   {
+    "symbol": "PARAGMILK",
+    "pChange": 9.32
+   },
+   {
+    "symbol": "URBANCO",
+    "pChange": 7.79
+   }
+  ],
+  "top_lows": [
+   {
+    "symbol": "SHANTHALA",
+    "pChange": -15.52
+   },
+   {
+    "symbol": "WAAREEINDO",
+    "pChange": -10.52
+   },
+   {
+    "symbol": "SHREESIDHI",
+    "pChange": -9.99
+   },
+   {
+    "symbol": "WAAREEENER",
+    "pChange": -8.28
+   },
+   {
+    "symbol": "GEMAROMA",
+    "pChange": -8.09
+   }
+  ],
+  "effective_for": "18-Dec-2026",
+  "prev_day": {
+   "date_iso": "2026-12-17",
+   "highs_count": 78,
+   "lows_count": 206
+  }
  },
  "bulk_deals": {
   "ok": true,
@@ -258,155 +304,9 @@
  },
  "price_band": {
   "ok": true,
-  "count": 29,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "ORTEL",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "VIJIFIN",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "AERONEU",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "AGASTYAEN",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "AKI",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "INNOMET",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "JAINIK",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "KAYA",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "MILTON",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "NIRAJISPAT",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "PANACHE",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "PKTEA",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "ROLLT",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "SETL",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "SHREESIDHI",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "TECILCHEM",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "VINYLINDIA",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "WOL3D",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "ABMINTLLTD",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "ANMOL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "CFEL",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "DCG",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "GRAVISSHO",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "LADDERUP",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SHEKHAWATI",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "AMDIND",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "DEEP",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "MUKKA",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "RADHIKAJWE",
-    "old": "5",
-    "new": "20"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
