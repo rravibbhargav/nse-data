@@ -1,0 +1,17 @@
+{
+ "days": [
+  {
+   "day": "2026-11-03",
+   "lead": [
+    "Healthcare",
+    "IT",
+    "PSU Bank",
+    "Pharma"
+   ],
+   "trades": 0
+  }
+ ],
+ "trades": [],
+ "tgt": 25.0,
+ "sl": 20.0
+}
