@@ -1,0 +1,19 @@
+{
+ "days": [
+  {
+   "day": "2026-12-02",
+   "lead": [
+    "Bank",
+    "FMCG",
+    "Healthcare",
+    "PSU Bank",
+    "Pharma",
+    "Realty"
+   ],
+   "trades": 0
+  }
+ ],
+ "trades": [],
+ "tgt": 25.0,
+ "sl": 20.0
+}
