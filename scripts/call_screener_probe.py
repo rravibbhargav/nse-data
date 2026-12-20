@@ -28,24 +28,18 @@ def dhan(path, body):
     except Exception: return {"raw": r.stdout[:300]}
 
 
-import itertools
-today = dt.date.today()
-for sid, inst in ((2885, "OPTSTK"), (13, "OPTIDX")):
-    for interval, code, rng in itertools.product(("1", "60"), ("1", 1), (1, 25)):
-        b = {"exchangeSegment": "NSE_FNO", "interval": interval, "securityId": str(sid), "instrument": inst,
-             "expiryFlag": "MONTH", "expiryCode": code, "strike": "ATM", "drvOptionType": "CALL",
-             "requiredData": ["close", "iv", "oi", "volume", "strike", "spot"],
-             "fromDate": str(today - dt.timedelta(days=rng + 2)), "toDate": str(today - dt.timedelta(days=1))}
+
+base = ["open", "high", "low", "close", "strike", "spot"]
+cases = [("13","OPTIDX","WEEK","1",base), ("13","OPTIDX","WEEK","1",base+["iv"]), ("13","OPTIDX","WEEK","1",base+["oi"]),
+         ("13","OPTIDX","WEEK","1",base+["volume"]), ("13","OPTIDX","MONTH","1",base), ("2885","OPTSTK","MONTH","1",base),
+         ("2885","OPTSTK","MONTH","1",base+["iv","oi","volume"]), ("2885","OPTSTK","MONTH","0",base)]
+for frm, to in (("2026-12-15","2026-12-16"), ("2025-12-01","2025-12-02")):
+    for sid, inst, flag, code, rd in cases:
+        b = {"exchangeSegment": "NSE_FNO", "interval": "1", "securityId": sid, "instrument": inst,
+             "expiryFlag": flag, "expiryCode": code, "strike": "ATM", "drvOptionType": "CALL",
+             "requiredData": rd, "fromDate": frm, "toDate": to}
         d = dhan("/charts/rollingoption", b)
         ce = ((d or {}).get("data") or {}).get("ce") or {}
-        print(sid, inst, interval, repr(code), rng, "n", len(ce.get("timestamp", []) or []),
-              "iv", (ce.get("iv") or [])[-2:], "" if ce else str(d)[:160], flush=True)
+        print("RO", frm, sid, inst, flag, code, rd[6:], "n", len(ce.get("timestamp", []) or []),
+              {k: (v[-1:] if isinstance(v, list) else v) for k, v in ce.items() if k != "timestamp"} if ce else str(d)[:140], flush=True)
         time.sleep(1)
-b = {"exchangeSegment": "NSE_FNO", "interval": "60", "securityId": "2885", "instrument": "OPTSTK",
-     "expiryFlag": "MONTH", "expiryCode": 1, "strike": "ATM", "drvOptionType": "CALL",
-     "requiredData": ["close", "iv", "oi", "volume", "strike", "spot"],
-     "fromDate": "2025-12-01", "toDate": "2025-12-26"}
-for code in (1, "1", 0):
-    b["expiryCode"] = code
-    d = dhan("/charts/rollingoption", b); ce = ((d or {}).get("data") or {}).get("ce") or {}
-    print("yearago", repr(code), "n", len(ce.get("timestamp", []) or []), (ce.get("iv") or [])[:3], "" if ce else str(d)[:160])
