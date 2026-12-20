@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "nse-bot"
           git config user.email "nse-bot@users.noreply.github.com"
-          git add data/sector_rrg_state.json data/sector_rrg_latest.png
+          git add data/sector_rrg_state.json data/sector_rrg_latest.png data/sector_rrg_quadrants.json || true
           git commit -m "Sector RRG $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && exit 0

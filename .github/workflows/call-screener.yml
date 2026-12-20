@@ -1,0 +1,75 @@
+name: SKT call momentum screener
+
+# Private research screener: F&O stocks whose Call options show momentum.
+# Live: one job per trading day, scans every 15 min from 09:45 to 14:45 IST and
+# sends new names to Telegram. Places no orders.
+# Replay (test on past days): push .github/kick-call-replay containing
+# "YYYY-MM-DD,YYYY-MM-DD HH:MM,HH:MM", or run manually with replay_dates.
+on:
+  schedule:
+    - cron: '50 3 * * 1-5'   # 09:20 IST
+    - cron: '58 3 * * 1-5'   # 09:28 IST (backup; GitHub cron is best effort)
+    - cron: '20 4 * * 1-5'   # 09:50 IST (second backup)
+  push:
+    paths:
+      - '.github/kick-call-screener'
+      - '.github/kick-call-replay'
+  workflow_dispatch:
+    inputs:
+      replay_dates:
+        description: 'Replay days YYYY-MM-DD,YYYY-MM-DD (blank = live)'
+        default: ''
+      replay_times:
+        description: 'Replay scan times HH:MM,HH:MM'
+        default: '10:30,13:00'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: call-screener-${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'replay') && 'replay' || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  screener:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install libraries
+        run: pip install --quiet numpy matplotlib adjustText
+      - name: Run screener
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IN_DATES: ${{ inputs.replay_dates }}
+          IN_TIMES: ${{ inputs.replay_times }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -n "$IN_DATES" ]; then
+            python3 scripts/call_screener.py replay "$IN_DATES" "${IN_TIMES:-10:30,13:00}"
+          elif [ "${{ github.event_name }}" = "push" ] && echo "$COMMIT_MSG" | grep -qi replay; then
+            read -r D T < .github/kick-call-replay
+            # replays never post to Telegram
+            TELEGRAM_BOT_TOKEN= python3 scripts/call_screener.py replay "$D" "${T:-10:30,13:00}"
+          else
+            python3 scripts/call_screener.py live
+          fi
+      - name: Save log
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/call_screener_signals.csv data/call_screener_replay.csv data/call_screener_replay.json 2>/dev/null || true
+          git commit -m "Call screener $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done

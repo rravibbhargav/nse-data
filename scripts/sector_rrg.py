@@ -260,6 +260,13 @@ def main():
         log("already sent for", date)
         return
     res = compute(series)
+    # Quadrants for this week, read by the Call momentum screener (call_screener.py)
+    try:
+        json.dump({"week": date.isoformat(),
+                   "quadrants": {k: quadrant(x[-1], y[-1]) for k, (x, y) in res.items()}},
+                  open(os.path.join(OUT, "sector_rrg_quadrants.json"), "w"), indent=1)
+    except Exception as e:
+        log("quadrant save fail", e)
     draw(res, date)
     for k, (x, y) in res.items():
         log(k, round(x[-1], 1), round(y[-1], 1), quadrant(x[-1], y[-1]))
