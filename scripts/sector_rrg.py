@@ -108,41 +108,104 @@ def quadrant(x, y):
     return "Improving" if y >= 100 else "Lagging"
 
 
+QCOL = {"Leading": "#1e8e3e", "Improving": "#1a5fd0", "Weakening": "#d98a00", "Lagging": "#d93025"}
+QBG = {"Leading": "#e3f5e6", "Improving": "#e3edfb", "Weakening": "#fdf1d6", "Lagging": "#fbe4e2"}
+QSUB = {"Leading": "Strong and getting stronger", "Improving": "Weak but picking up",
+        "Weakening": "Strong but losing steam", "Lagging": "Weak and getting weaker"}
+SHOW = 2            # points drawn per sector (this week + last week -> one clean arrow)
+
+
 def draw(res, date):
-    fig, ax = plt.subplots(figsize=(11, 8.5))
-    allx = np.concatenate([v[0] for v in res.values()])
-    ally = np.concatenate([v[1] for v in res.values()])
-    xl = max(abs(allx - 100).max(), 1) * 1.2
-    yl = max(abs(ally - 100).max(), 1) * 1.2
-    ax.axhspan(100, 100 + yl, xmin=.5, color="#c8f0c8", alpha=.6)
-    ax.axhspan(100 - yl, 100, xmin=.5, color="#fff3c0", alpha=.6)
-    ax.axhspan(100 - yl, 100, xmax=.5, color="#f6c8c8", alpha=.6)
-    ax.axhspan(100, 100 + yl, xmax=.5, color="#c8dcf6", alpha=.6)
-    ax.axhline(100, color="k", lw=.8)
-    ax.axvline(100, color="k", lw=.8)
-    ax.set_xlim(100 - xl, 100 + xl)
-    ax.set_ylim(100 - yl, 100 + yl)
-    for t, (x, y, c) in {"LEADING": (.98, .97, "g"), "WEAKENING": (.98, .03, "#b8860b"),
-                         "LAGGING": (.02, .03, "r"), "IMPROVING": (.02, .97, "b")}.items():
-        ax.text(x, y, t, transform=ax.transAxes, ha="right" if x > .5 else "left",
-                va="top" if y > .5 else "bottom", color=c, fontsize=13, fontweight="bold", alpha=.8)
-    cmap = plt.get_cmap("tab20")
-    for i, (k, (x, y)) in enumerate(res.items()):
-        c = cmap(i % 20)
-        ax.plot(x, y, "-", color=c, lw=1.5, alpha=.8)
-        ax.scatter(x[:-1], y[:-1], s=12, color=c)
-        ax.scatter(x[-1], y[-1], s=100, color=c, edgecolor="k", zorder=5)
-        ax.annotate(k, (x[-1], y[-1]), xytext=(6, 5), textcoords="offset points",
-                    fontsize=10, fontweight="bold", color=c)
-    ax.set_xlabel("RS-Ratio (sector vs NIFTY 50)")
-    ax.set_ylabel("RS-Momentum")
-    ax.set_title(f"SKT Sector Rotation (Weekly) - week ending {date:%d %b %Y}\n"
-                 f"tail = last {TAIL} weeks | big dot = latest", fontsize=12)
-    fig.text(.5, .01, "Educational analysis only - not a buy/sell recommendation. "
-             "SKT Investments, SEBI RA INH000029494", ha="center", fontsize=8)
-    plt.tight_layout(rect=(0, .02, 1, 1))
+    from matplotlib.patches import FancyBboxPatch
+    try:
+        from adjustText import adjust_text
+    except Exception:
+        adjust_text = None
+    fig = plt.figure(figsize=(10, 13.2), facecolor="white")
+    gs = fig.add_gridspec(2, 1, height_ratios=[8.2, 4.2], hspace=0.14,
+                          left=.07, right=.97, top=.90, bottom=.045)
+    ax = fig.add_subplot(gs[0])
+    pts = {k: (x[-SHOW:], y[-SHOW:]) for k, (x, y) in res.items()}
+    allx = np.concatenate([v[0] for v in pts.values()])
+    ally = np.concatenate([v[1] for v in pts.values()])
+    xl = max(abs(allx - 100).max(), 1.5) * 1.3
+    yl = max(abs(ally - 100).max(), 1.5) * 1.55
+    X0, X1, Y0, Y1 = 100 - xl, 100 + xl, 100 - yl, 100 + yl
+    ax.set_xlim(X0, X1)
+    ax.set_ylim(Y0, Y1)
+    ax.fill_between([100, X1], 100, Y1, color=QBG["Leading"], zorder=0)
+    ax.fill_between([X0, 100], 100, Y1, color=QBG["Improving"], zorder=0)
+    ax.fill_between([100, X1], Y0, 100, color=QBG["Weakening"], zorder=0)
+    ax.fill_between([X0, 100], Y0, 100, color=QBG["Lagging"], zorder=0)
+    ax.axhline(100, color="#555", lw=1)
+    ax.axvline(100, color="#555", lw=1)
+    for name, (fx, fy, ha, va) in {"Leading": (.98, .985, "right", "top"),
+                                   "Improving": (.02, .985, "left", "top"),
+                                   "Weakening": (.98, .015, "right", "bottom"),
+                                   "Lagging": (.02, .015, "left", "bottom")}.items():
+        ax.text(fx, fy, name.upper(), transform=ax.transAxes, ha=ha, va=va,
+                color=QCOL[name], fontsize=17, fontweight="bold", alpha=.9)
+        ax.text(fx, fy + (-.04 if va == "top" else .04), QSUB[name], transform=ax.transAxes,
+                ha=ha, va=va, color=QCOL[name], fontsize=10, alpha=.85)
+    texts = []
+    for k, (x, y) in pts.items():
+        col = QCOL[quadrant(x[-1], y[-1])]
+        ax.scatter(x[:-1], y[:-1], s=28, color=col, alpha=.35, zorder=3)
+        ax.annotate("", xy=(x[-1], y[-1]), xytext=(x[-2], y[-2]), zorder=3,
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8, alpha=.85,
+                                    shrinkA=0, shrinkB=5, mutation_scale=14))
+        ax.scatter(x[-1], y[-1], s=150, color=col, edgecolor="white", linewidth=1.8, zorder=5)
+        t = ax.text(x[-1], y[-1], k, fontsize=12, fontweight="bold", color="#222", zorder=6,
+                    bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=col, lw=1, alpha=.92))
+        texts.append(t)
+    if adjust_text:
+        adjust_text(texts, ax=ax, x=allx[-len(pts):] if False else [p[0][-1] for p in pts.values()],
+                    y=[p[1][-1] for p in pts.values()],
+                    arrowprops=dict(arrowstyle="-", color="#777", lw=.7),
+                    expand=(1.3, 1.5), force_text=(0.5, 0.8), force_static=(0.3, 0.5))
+    else:
+        for t in texts:
+            t.set_position((t.get_position()[0] + xl * .02, t.get_position()[1] + yl * .025))
+    ax.set_xlabel("RS-Ratio  (right = stronger than NIFTY 50, left = weaker)", fontsize=11)
+    ax.set_ylabel("RS-Momentum  (up = gaining speed, down = losing speed)", fontsize=11)
+    ax.tick_params(labelsize=10)
+    ax.grid(True, color="white", lw=.8, alpha=.7, zorder=1)
+    for sp in ax.spines.values():
+        sp.set_color("#999")
+    fig.text(.5, .955, "SKT Sector Rotation  |  Weekly", ha="center", fontsize=21, fontweight="bold")
+    fig.text(.5, .925, f"Week ending {date:%d %b %Y}   |   big dot = this week, arrow = move since last week", ha="center", fontsize=11, color="#444")
+    # bottom panel: sector list per quadrant
+    bx = fig.add_subplot(gs[1])
+    bx.set_xlim(0, 2)
+    bx.set_ylim(0, 2)
+    bx.axis("off")
+    groups = {q: [] for q in QCOL}
+    for k, (x, y) in res.items():
+        q = quadrant(x[-1], y[-1])
+        prev = quadrant(x[-2], y[-2]) if len(x) > 1 else q
+        groups[q].append((x[-1], k, prev))
+    cells = {"Leading": (1, 1), "Improving": (0, 1), "Weakening": (1, 0), "Lagging": (0, 0)}
+    for q, (cx, cy) in cells.items():
+        x0, y0, w, h = cx + .02, cy + .03, .96, .94
+        bx.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=.04",
+                                    fc=QBG[q], ec=QCOL[q], lw=1.6))
+        bx.text(x0 + .04, y0 + h - .06, q.upper(), color=QCOL[q], fontsize=14,
+                fontweight="bold", va="top")
+        items = sorted(groups[q], reverse=True)
+        if not items:
+            bx.text(x0 + .04, y0 + h - .30, "none", fontsize=12, color="#666", va="top")
+        for i, (rx, k, prev) in enumerate(items[:6]):
+            moved = f"   (from {prev})" if prev != q else ""
+            bx.text(x0 + .04, y0 + h - .27 - i * .125, k, fontsize=12.5, fontweight="bold",
+                    color="#222", va="top")
+            if moved:
+                bx.text(x0 + .40, y0 + h - .275 - i * .125, moved.strip(), fontsize=9.5,
+                        color=QCOL[q], va="top", style="italic")
+    fig.text(.5, .015, "Educational analysis only - not a buy/sell recommendation. Past performance is "
+             "not indicative of future results.\nSKT Investments  |  SEBI RA INH000029494",
+             ha="center", fontsize=9, color="#444")
     os.makedirs(OUT, exist_ok=True)
-    plt.savefig(PNG, dpi=120)
+    plt.savefig(PNG, dpi=110, facecolor="white")
     plt.close(fig)
 
 
