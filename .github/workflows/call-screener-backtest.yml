@@ -8,6 +8,10 @@ on:
     paths:
       - '.github/kick-call-backtest'
   workflow_dispatch:
+    inputs:
+      ranges:
+        description: 'JSON list of date ranges, e.g. ["2026-11-03","2026-12-02"]'
+        default: ''
 
 permissions:
   contents: write
@@ -19,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        range: ['2026-10-01..2026-10-31', '2026-11-01..2026-11-30', '2026-12-01..2026-12-18']
+        range: ${{ fromJSON(inputs.ranges != '' && inputs.ranges || '["2026-10-01..2026-10-31","2026-11-01..2026-11-30","2026-12-01..2026-12-18"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
