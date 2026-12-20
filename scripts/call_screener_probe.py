@@ -29,17 +29,16 @@ def dhan(path, body):
 
 
 
-base = ["open", "high", "low", "close", "strike", "spot"]
-cases = [("13","OPTIDX","WEEK","1",base), ("13","OPTIDX","WEEK","1",base+["iv"]), ("13","OPTIDX","WEEK","1",base+["oi"]),
-         ("13","OPTIDX","WEEK","1",base+["volume"]), ("13","OPTIDX","MONTH","1",base), ("2885","OPTSTK","MONTH","1",base),
-         ("2885","OPTSTK","MONTH","1",base+["iv","oi","volume"]), ("2885","OPTSTK","MONTH","0",base)]
-for frm, to in (("2026-12-15","2026-12-16"), ("2025-12-01","2025-12-02")):
-    for sid, inst, flag, code, rd in cases:
-        b = {"exchangeSegment": "NSE_FNO", "interval": "1", "securityId": sid, "instrument": inst,
-             "expiryFlag": flag, "expiryCode": code, "strike": "ATM", "drvOptionType": "CALL",
-             "requiredData": rd, "fromDate": frm, "toDate": to}
-        d = dhan("/charts/rollingoption", b)
-        ce = ((d or {}).get("data") or {}).get("ce") or {}
-        print("RO", frm, sid, inst, flag, code, rd[6:], "n", len(ce.get("timestamp", []) or []),
-              {k: (v[-1:] if isinstance(v, list) else v) for k, v in ce.items() if k != "timestamp"} if ce else str(d)[:140], flush=True)
-        time.sleep(1)
+
+base = ["open", "high", "low", "close", "iv", "strike", "spot"]
+for iv, frm, to in (("1","2026-12-08","2026-12-13"), ("5","2026-12-08","2026-12-13"), ("60","2026-12-08","2026-12-13"),
+                    ("60","2026-11-18","2026-12-18"), ("15","2026-12-15","2026-12-16"), ("60","2026-12-15","2026-12-16"),
+                    ("1","2026-12-15","2026-12-20"), ("1","2026-11-20","2026-12-19"), ("1","2026-12-01","2026-12-10")):
+    b = {"exchangeSegment": "NSE_FNO", "interval": iv, "securityId": "2885", "instrument": "OPTSTK",
+         "expiryFlag": "MONTH", "expiryCode": "1", "strike": "ATM", "drvOptionType": "CALL",
+         "requiredData": base, "fromDate": frm, "toDate": to}
+    d = dhan("/charts/rollingoption", b)
+    ce = ((d or {}).get("data") or {}).get("ce") or {}
+    ts = ce.get("timestamp") or []
+    print("RO", iv, frm, to, "n", len(ts), "days", len({dt.datetime.utcfromtimestamp(t).date() for t in ts}), "" if ce else str(d)[:120], flush=True)
+    time.sleep(1)
