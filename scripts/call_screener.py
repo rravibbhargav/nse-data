@@ -636,6 +636,8 @@ def evaluate(uni, prep, nifty_px, day, t, live, prev_day=None, today_bars=None):
     """Run every filter. Returns (passed list, funnel counts)."""
     eq, lots = scrip()
     funnel = {"universe": len(uni), "price/RS/VWAP/volume": 0, "Call build-up": 0, "IV + liquidity": 0}
+    if not nifty_px:
+        return [], funnel
     stage = []
     for sym, secs in uni.items():
         st = prep.get(sym)
@@ -851,7 +853,11 @@ def backtest(dates, step=15):
             taken, t = set(), at(day, SCAN_START)
             while t <= at(day, SCAN_END):
                 nifty_px = nifty_state(n_hist, nb, t)
-                res, funnel = evaluate(uni, prep, nifty_px, day, t, False, prev_day=prev_day, today_bars=bars)
+                try:
+                    res, funnel = evaluate(uni, prep, nifty_px, day, t, False, prev_day=prev_day, today_bars=bars)
+                except Exception as e:
+                    log("bt scan failed", day, f"{t:%H:%M}", repr(e)[:200])
+                    res = []
                 for x in res:
                     if x["sym"] in taken:
                         continue
