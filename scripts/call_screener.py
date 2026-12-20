@@ -884,10 +884,54 @@ def backtest(dates, step=15):
     print(summ([x for x in trades if not x.get("pe_writing")], "without Put writing"), flush=True)
 
 
+
+def paths():
+    """For every trade in data/call_screener_bt_*.json, save the picked Call strike's 1-min path
+    (after entry, to 15:20) to data/call_screener_paths.json, so exits can be tested offline."""
+    import glob
+    eq, _ = scrip()
+    seen, trades = set(), []
+    for f in sorted(glob.glob("data/call_screener_bt_*.json")):
+        for x in json.load(open(f)).get("trades", []):
+            k = (x["date"], x["sym"])
+            if k not in seen:
+                seen.add(k); trades.append(x)
+    rels = ["ATM-2", "ATM-1", "ATM", "ATM+1", "ATM+2", "ATM+3", "ATM+4", "ATM-3"]
+    out = []
+    for i, x in enumerate(trades):
+        day = dt.date.fromisoformat(x["date"])
+        hh, mm = map(int, x["time"].split(":"))
+        t = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=IST)
+        exps = month_expiries(day)
+        code = next((j + 1 for j, e in enumerate(exps) if e.isoformat() == x["expiry"]), None)
+        path = []
+        if code and x["sym"] in eq:
+            for r in rels:
+                try:
+                    rows = rolling(eq[x["sym"]], day, r, "CALL", code)
+                except Exception as e:
+                    log(x["sym"], r, "err", e); rows = []
+                path += [b for b in rows if b["strike"] == x["strike"] and b.get("c")
+                         and t < b["t"] <= t.replace(hour=15, minute=20)]
+        dedup = {}
+        for b in path:
+            dedup.setdefault(b["t"], b)
+        pts = [[f"{b['t']:%H:%M}", b.get("h") or b["c"], b.get("l") or b["c"], b["c"]]
+               for _, b in sorted(dedup.items())]
+        out.append(dict(date=x["date"], time=x["time"], sym=x["sym"], strike=x["strike"],
+                        expiry=x["expiry"], lot=x.get("lot"), entry=x["prem"], pe_writing=x.get("pe_writing"),
+                        sectors=x.get("sectors"), path=pts))
+        print(i + 1, len(trades), x["date"], x["sym"], x["strike"], "bars", len(pts), flush=True)
+    json.dump(out, open("data/call_screener_paths.json", "w"))
+    print("PATHS DONE", len(out), "empty", sum(1 for o in out if not o["path"]))
+
+
 def main():
     if not TOK:
         sys.exit("DHAN_ACCESS_TOKEN missing")
     mode = sys.argv[1] if len(sys.argv) > 1 else "live"
+    if mode == "paths":
+        return paths()
     if mode == "replay":
         dates = [dt.date.fromisoformat(x.strip()) for x in sys.argv[2].split(",") if x.strip()]
         times = [tuple(int(p) for p in x.strip().split(":")) for x in
