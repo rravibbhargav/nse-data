@@ -1,0 +1,46 @@
+name: SKT call screener IV history
+
+# Stores each F&O stock's daily ATM Call IV (Dhan) for the screener's IV Rank.
+# First run backfills about a year; the daily run after the close adds one day.
+on:
+  schedule:
+    - cron: '0 11 * * 1-5'     # 16:30 IST
+  push:
+    paths:
+      - '.github/kick-call-iv'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: call-iv-history
+  cancel-in-progress: false
+
+jobs:
+  iv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Update IV history
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: python3 scripts/call_iv_history.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/stock_iv_daily.csv || true
+          git commit -m "Stock IV history $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
