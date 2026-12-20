@@ -1,0 +1,18 @@
+name: Call screener probe
+on:
+  push:
+    paths:
+      - '.github/kick-call-probe'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: python3 scripts/call_screener_probe.py
