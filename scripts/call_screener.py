@@ -180,7 +180,8 @@ def rolling(sid, day, rel, opt, code, fields=("open", "high", "low", "close", "i
         if x.date() != day:
             continue
         g = lambda k: (s.get(k) or [None] * (i + 1))[i]
-        out.append(dict(t=x, c=g("close"), iv=g("iv"), oi=g("oi"), strike=g("strike"), spot=g("spot")))
+        out.append(dict(t=x, c=g("close"), h=g("high"), l=g("low"), iv=g("iv"), oi=g("oi"), strike=g("strike"),
+                            spot=g("spot")))
     _ROLL[key] = out
     return out
 
@@ -538,8 +539,34 @@ def option_checks_replay(sym, sid, lot, day, prev_day, t):
             and x["t"] <= t.replace(hour=15, minute=20)]
     late.sort(key=lambda x: x["t"])
     day_hi = max((x["c"] for x in late if x["t"] > t), default=None)
-    outcome = dict(prem_1520=late[-1]["c"] if late else None, prem_high_after=day_hi)
+    outcome = dict(prem_1520=late[-1]["c"] if late else None, prem_high_after=day_hi, lot=lot)
+    outcome.update(simulate(row["c"] if row else None, [x for x in late if x["t"] > t]))
     return True, info, "", outcome
+
+
+TGT_PCT = float(os.environ.get("TGT_PCT", "25"))     # test exit: premium +25%
+SL_PCT = float(os.environ.get("SL_PCT", "20"))       # test exit: premium -20%
+
+
+def simulate(entry, bars):
+    """Exit at +TGT_PCT% / -SL_PCT% on the Call premium (1-min high/low), else at the 15:20 close.
+    If one bar touches both, the stop is taken first (conservative)."""
+    if not entry or not bars:
+        return dict(exit=None, exit_why="no data", exit_time=None, ret=None)
+    seen, path = set(), []
+    for x in sorted(bars, key=lambda x: x["t"]):
+        if x["t"] not in seen:
+            seen.add(x["t"]); path.append(x)
+    tp, sl = entry * (1 + TGT_PCT / 100), entry * (1 - SL_PCT / 100)
+    for x in path:
+        lo, hi = x.get("l") or x["c"], x.get("h") or x["c"]
+        if lo <= sl:
+            return dict(exit=round(sl, 2), exit_why="stop", exit_time=f"{x['t']:%H:%M}", ret=-SL_PCT)
+        if hi >= tp:
+            return dict(exit=round(tp, 2), exit_why="target", exit_time=f"{x['t']:%H:%M}", ret=TGT_PCT)
+    last = path[-1]
+    return dict(exit=last["c"], exit_why="15:20", exit_time=f"{last['t']:%H:%M}",
+                ret=round((last["c"] / entry - 1) * 100, 2))
 
 
 # ---------------------------------------------------------------- final filters + score
@@ -787,6 +814,70 @@ def replay(dates, times):
     print("\n".join(["REPLAY SUMMARY"] + lines), flush=True)
 
 
+def daterange(spec):
+    out = []
+    for part in spec.split(","):
+        part = part.strip()
+        if ".." in part:
+            a, b = (dt.date.fromisoformat(x) for x in part.split(".."))
+            while a <= b:
+                if a.weekday() < 5:
+                    out.append(a)
+                a += dt.timedelta(days=1)
+        elif part:
+            out.append(dt.date.fromisoformat(part))
+    return out
+
+
+def backtest(dates, step=15):
+    """Live-like test: scans every `step` min 09:45-14:45, each stock taken once a day at its first
+    signal, exit by simulate(). Put writing is recorded, not required, so both variants come from one run."""
+    eq, _ = scrip()
+    tag = f"{dates[0]:%m%d}_{dates[-1]:%m%d}"
+    out_path = f"data/call_screener_bt_{tag}.json"
+    trades, days = [], []
+    for day in dates:
+        try:
+            lead, wk, uni = universe(day)
+            if not uni:
+                days.append(dict(day=day.isoformat(), lead=lead, trades=0)); continue
+            n_hist, prep = prepare(day, uni)
+            prev_day = n_hist[-1]["t"].date() if n_hist else None
+            nb = [b for b in intraday(NIFTY["sid"], NIFTY["seg"], NIFTY["inst"], day, day + dt.timedelta(days=1))
+                  if b["t"].date() == day]
+            if not nb:
+                log("no Nifty bars (holiday?)", day); continue
+            bars = {s: st["today"] for s, st in prep.items()}
+            taken, t = set(), at(day, SCAN_START)
+            while t <= at(day, SCAN_END):
+                nifty_px = nifty_state(n_hist, nb, t)
+                res, funnel = evaluate(uni, prep, nifty_px, day, t, False, prev_day=prev_day, today_bars=bars)
+                for x in res:
+                    if x["sym"] in taken:
+                        continue
+                    taken.add(x["sym"])
+                    x.update(date=day.isoformat(), time=f"{t:%H:%M}", lead=lead)
+                    trades.append({k: v for k, v in x.items() if k != "_day"})
+                t += dt.timedelta(minutes=step)
+            days.append(dict(day=day.isoformat(), lead=lead, trades=len(taken)))
+            log("bt", day, "lead", lead, "trades", sorted(taken))
+        except Exception as e:
+            log("bt day failed", day, repr(e)[:200])
+            days.append(dict(day=day.isoformat(), error=repr(e)[:200]))
+        json.dump(dict(days=days, trades=trades, tgt=TGT_PCT, sl=SL_PCT), open(out_path, "w"), indent=1, default=str)
+    def summ(ts, name):
+        r = [x["ret"] for x in ts if x.get("ret") is not None]
+        if not r:
+            return f"{name}: 0 trades"
+        w = sum(1 for v in r if v > 0)
+        return (f"{name}: {len(r)} trades, win {w} ({w / len(r) * 100:.0f}%), avg {sum(r) / len(r):+.1f}%, "
+                f"total {sum(r):+.0f}%, worst {min(r):+.1f}%")
+    print("BACKTEST SUMMARY", out_path, flush=True)
+    print(summ(trades, "all"), flush=True)
+    print(summ([x for x in trades if x.get("pe_writing")], "with Put writing"), flush=True)
+    print(summ([x for x in trades if not x.get("pe_writing")], "without Put writing"), flush=True)
+
+
 def main():
     if not TOK:
         sys.exit("DHAN_ACCESS_TOKEN missing")
@@ -796,6 +887,8 @@ def main():
         times = [tuple(int(p) for p in x.strip().split(":")) for x in
                  (sys.argv[3] if len(sys.argv) > 3 else "10:30,13:00").split(",") if x.strip()]
         replay(dates, times)
+    elif mode == "backtest":
+        backtest(daterange(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 15)
     else:
         live()
 

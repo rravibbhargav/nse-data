@@ -1,0 +1,49 @@
+name: SKT call screener backtest
+
+# Live-like test of the Call momentum screener on past days (scans every 15 min,
+# one entry per stock per day, exit at +TGT_PCT% / -SL_PCT% on the premium or 15:20).
+# Start: push .github/kick-call-backtest. Never posts to Telegram.
+on:
+  push:
+    paths:
+      - '.github/kick-call-backtest'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ['2026-10-01..2026-10-31', '2026-11-01..2026-11-30', '2026-12-01..2026-12-18']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install libraries
+        run: pip install --quiet numpy matplotlib adjustText
+      - name: Backtest
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TGT_PCT: '25'
+          SL_PCT: '20'
+        run: python3 scripts/call_screener.py backtest "${{ matrix.range }}" 15
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/call_screener_bt_*.json || true
+          git commit -m "Call screener backtest ${{ matrix.range }}" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 20 + 5))
+          done
