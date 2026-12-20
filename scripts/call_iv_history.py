@@ -65,7 +65,7 @@ def fno_universe():
 INTERVAL, WINDOW = None, None
 
 
-def chunk(sid, frm, to):
+def chunk(sid, frm, to, quiet=False):
     b = {"exchangeSegment": "NSE_FNO", "interval": INTERVAL, "securityId": str(sid),
          "instrument": "OPTSTK", "expiryFlag": "MONTH", "expiryCode": "1", "strike": "ATM",
          "drvOptionType": "CALL", "requiredData": FIELDS,
@@ -77,8 +77,11 @@ def chunk(sid, frm, to):
         if "DH-904" in str(d) or "Rate" in str(d):
             time.sleep(3 + attempt * 4)
             continue
+        if quiet or "DH-905" in str(d):
+            break
         time.sleep(2)
-    log("fail", sid, frm, str(d)[:120])
+    if not quiet:
+        log("fail", sid, frm, str(d)[:120])
     return None
 
 
@@ -98,15 +101,29 @@ def daily_last(ce):
 
 
 def pick_interval(sid):
+    """Dhan accepts only short date ranges on this endpoint (from D to D+1 returns
+    2 days), so find the widest window that works on known past trading days."""
     global INTERVAL, WINDOW
-    end = dt.date.today()
-    for iv, win in (("60", 30), ("25", 30), ("15", 30), ("5", 10), ("1", 1)):
-        INTERVAL, WINDOW = iv, win
-        ce = chunk(sid, end - dt.timedelta(days=win), end)
-        if ce and ce.get("timestamp"):
-            log("interval", iv, "window", win, "bars", len(ce["timestamp"]))
-            return True
+    probe = dt.date(2026, 12, 15)          # a Tuesday with data
+    for iv in ("60", "25", "15"):
+        for win in (4, 2, 1):
+            INTERVAL, WINDOW = iv, win
+            ce = chunk(sid, probe, probe + dt.timedelta(days=win), quiet=True)
+            if ce and ce.get("timestamp"):
+                log("interval", iv, "window", win, "bars", len(ce["timestamp"]))
+                return True
     return False
+
+
+def save(rows):
+    rows.sort(key=lambda r: (r["symbol"], r["date"]))
+    os.makedirs("data", exist_ok=True)
+    tmp = OUT + ".tmp"
+    with open(tmp, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "symbol", "iv", "spot", "strike"])
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(tmp, OUT)
 
 
 def main():
@@ -127,12 +144,18 @@ def main():
     today = dt.datetime.now(IST).date()
     start_default = today - dt.timedelta(days=DAYS_BACK)
     jobs = []
+    # Backfill samples every BACKFILL_STEP days (enough for a 1-year min/max range);
+    # recent gaps are filled day by day.
+    step_bf = max(WINDOW + 1, int(os.environ.get("BACKFILL_STEP", "4")))
     for sym, sid in uni.items():
         a = have.get(sym, start_default - dt.timedelta(days=1)) + dt.timedelta(days=1)
         while a <= today:
-            b = min(a + dt.timedelta(days=WINDOW), today + dt.timedelta(days=1))
+            if a.weekday() >= 5:
+                a += dt.timedelta(days=1)
+                continue
+            b = a + dt.timedelta(days=WINDOW)
             jobs.append((sym, sid, a, b))
-            a = b
+            a = a + dt.timedelta(days=(step_bf if (today - a).days > 12 else WINDOW + 1))
     log("calls", len(jobs))
 
     def run(j):
@@ -143,7 +166,7 @@ def main():
 
     new = 0
     seen = {(r["date"], r["symbol"]) for r in rows}
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for k, (sym, ce) in enumerate(ex.map(run, jobs), 1):
             if ce:
                 for d, (iv, spot, strike) in daily_last(ce).items():
@@ -155,12 +178,9 @@ def main():
                     new += 1
             if k % 200 == 0:
                 log(k, "/", len(jobs), "new rows", new)
-    rows.sort(key=lambda r: (r["symbol"], r["date"]))
-    os.makedirs("data", exist_ok=True)
-    with open(OUT, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["date", "symbol", "iv", "spot", "strike"])
-        w.writeheader()
-        w.writerows(rows)
+            if k % 1500 == 0:
+                save(rows)          # a killed job still keeps what it fetched
+    save(rows)
     log("done, new rows", new, "total", len(rows), "symbols", len({r["symbol"] for r in rows}))
 
 
