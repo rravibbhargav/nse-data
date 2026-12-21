@@ -140,8 +140,17 @@ def main():
                 d = dt.date.fromisoformat(r["date"])
                 have[r["symbol"]] = max(have.get(r["symbol"], d), d)
     if not pick_interval(uni.get("RELIANCE", "2885")):
+        INTERVAL_TEST = post({"exchangeSegment": "NSE_FNO", "interval": "60", "securityId": uni.get("RELIANCE", "2885"),
+                              "instrument": "OPTSTK", "expiryFlag": "MONTH", "expiryCode": "1", "strike": "ATM",
+                              "drvOptionType": "CALL", "requiredData": FIELDS,
+                              "fromDate": "2026-12-15", "toDate": "2026-12-16"})
+        if "DH-901" in str(INTERVAL_TEST) or "Invalid_Authentication" in str(INTERVAL_TEST):
+            log("Dhan token expired (DH-901); skipped. The next run adds the missing days.")
+            return
         sys.exit("rollingoption: no interval accepted")
-    today = dt.datetime.now(IST).date()
+    now_ = dt.datetime.now(IST)
+    # before the close, stop at yesterday so a half-day IV is never stored for today
+    today = now_.date() if (now_.hour, now_.minute) >= (15, 30) else now_.date() - dt.timedelta(days=1)
     start_default = today - dt.timedelta(days=DAYS_BACK)
     jobs = []
     # Backfill samples every BACKFILL_STEP days (enough for a 1-year min/max range);

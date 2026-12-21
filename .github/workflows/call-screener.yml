@@ -10,6 +10,11 @@ on:
     - cron: '50 3 * * 1-5'   # 09:20 IST
     - cron: '58 3 * * 1-5'   # 09:28 IST (backup; GitHub cron is best effort)
     - cron: '20 4 * * 1-5'   # 09:50 IST (second backup)
+  # GitHub cron can run hours late (21 Dec: all three ran after 16:45 IST), so also
+  # start whenever the intraday paper job starts; that job is kicked daily at ~09:15 IST.
+  workflow_run:
+    workflows: ["SKT Nifty50 HA-BB intraday paper"]
+    types: [requested]
   push:
     paths:
       - '.github/kick-call-screener'
@@ -59,6 +64,10 @@ jobs:
             # replays never post to Telegram
             TELEGRAM_BOT_TOKEN= python3 scripts/call_screener.py replay "$D" "${T:-10:30,13:00}"
           else
+            # add yesterday's IV first (the evening IV job can run after the token expires)
+            if [ "$(TZ=Asia/Kolkata date +%H)" -lt 10 ]; then
+              timeout 20m python3 scripts/call_iv_history.py || echo "IV update skipped"
+            fi
             python3 scripts/call_screener.py live
           fi
       - name: Save log
@@ -66,7 +75,7 @@ jobs:
         run: |
           git config user.name "nse-bot"
           git config user.email "nse-bot@users.noreply.github.com"
-          for f in data/call_screener_signals.csv data/call_screener_replay.csv data/call_screener_replay.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/call_screener_signals.csv data/call_screener_replay.csv data/call_screener_replay.json data/stock_iv_daily.csv; do [ -f "$f" ] && git add "$f"; done
           git commit -m "Call screener $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && exit 0
