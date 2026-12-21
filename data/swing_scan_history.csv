@@ -89,3 +89,6 @@ date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,a
 2026-12-18,RBLBANK,Financial Services,49.7,418.25,0.71,418.25,403.85,3.44,439.85,454.25,3.19,62.1,33.2,7.9,5.9,10.8,-2.6,220.8,False,"near 52W high, vol 3.2x, RS +5.9%"
 2026-12-18,STARHEALTH,Financial Services,43.4,628.4,1.81,628.4,583.7,7.11,695.45,740.15,1.97,67.4,28.2,12.3,10.2,15.4,-2.7,28.0,False,"near 52W high, vol 2.0x, RS +10.2%"
 2026-12-18,CGCL,Financial Services,38.3,257.74,5.16,257.74,212.05,17.73,326.27,371.96,1.55,67.1,26.0,7.4,5.4,20.2,-10.3,155.8,True,"20D breakout, vol 1.5x, RS +5.4%"
+2026-12-21,AUROPHARMA,Healthcare,57.6,1939.2,0.51,1939.2,1855.4,4.32,2064.9,2148.7,1.61,64.1,38.3,7.4,8.6,5.4,-2.0,230.6,False,"near 52W high, tight base 5.4%, vol 1.6x, RS +8.6%"
+2026-12-21,ACUTAAS,Healthcare,56.1,4356.1,2.41,4356.1,4145.6,4.83,4671.85,4882.35,1.77,66.8,30.0,9.5,10.8,5.2,-0.9,176.7,False,"near 52W high, tight base 5.2%, vol 1.8x, RS +10.8%"
+2026-12-21,ENGINERSIN,Construction,53.5,325.65,7.33,325.65,295.55,9.24,370.8,400.9,3.02,63.5,23.1,5.9,7.2,9.1,-1.9,103.0,True,"20D breakout, near 52W high, vol 3.0x, RS +7.2%"
