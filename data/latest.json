@@ -1,187 +1,187 @@
 {
- "date_iso": "2026-12-18",
- "date_disp": "18-12-2026",
+ "date_iso": "2026-12-21",
+ "date_disp": "21-12-2026",
  "trading_day": true,
- "generated_at": "2026-12-21T04:04:55.793290+05:30",
+ "generated_at": "2026-12-22T01:57:29.831092+05:30",
  "mode": "push",
  "breadth": {
-  "total": 2803,
-  "adv": 1358,
-  "dec": 1407,
-  "unch": 38,
-  "avg_move": 0.07,
-  "pct_red": 50.2,
-  "ad_ratio": 0.97,
-  "turnover_lakh_cr": 1.49
+  "total": 2821,
+  "adv": 769,
+  "dec": 2028,
+  "unch": 24,
+  "avg_move": -0.85,
+  "pct_red": 71.9,
+  "ad_ratio": 0.38,
+  "turnover_lakh_cr": 1.24
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 110,
-  "lows_count": 169,
+  "highs_count": 99,
+  "lows_count": 216,
   "top_highs": [
    {
     "symbol": "WCART-RE",
-    "pChange": 50.0
+    "pChange": 33.33
+   },
+   {
+    "symbol": "BELRISE",
+    "pChange": 15.46
    },
    {
     "symbol": "MANAKSIA",
+    "pChange": 10.0
+   },
+   {
+    "symbol": "MASTER",
+    "pChange": 10.0
+   },
+   {
+    "symbol": "GRANDOAK",
     "pChange": 9.99
-   },
-   {
-    "symbol": "SETL",
-    "pChange": 9.97
-   },
-   {
-    "symbol": "PARAGMILK",
-    "pChange": 9.32
-   },
-   {
-    "symbol": "URBANCO",
-    "pChange": 7.79
    }
   ],
   "top_lows": [
    {
-    "symbol": "SHANTHALA",
-    "pChange": -15.52
+    "symbol": "WHITEFORCE",
+    "pChange": -13.33
    },
    {
-    "symbol": "WAAREEINDO",
-    "pChange": -10.52
+    "symbol": "VOGL",
+    "pChange": -7.68
    },
    {
-    "symbol": "SHREESIDHI",
-    "pChange": -9.99
+    "symbol": "SAYAJIIND",
+    "pChange": -7.4
    },
    {
-    "symbol": "WAAREEENER",
-    "pChange": -8.28
+    "symbol": "ORIENTALTL",
+    "pChange": -7.28
    },
    {
-    "symbol": "GEMAROMA",
-    "pChange": -8.09
+    "symbol": "ABCIND",
+    "pChange": -7.23
    }
   ],
-  "effective_for": "18-Dec-2026",
+  "effective_for": "21-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-17",
-   "highs_count": 78,
-   "lows_count": 206
+   "date_iso": "2026-12-18",
+   "highs_count": 112,
+   "lows_count": 171
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 165,
-  "cross_count": 132,
+  "count": 107,
+  "cross_count": 78,
   "items": [
    {
-    "symbol": "LENSKART",
-    "value_cr": 817.94,
-    "client": "STEADVIEW CAPITAL MAURITIUS LIMITED",
+    "symbol": "ADANIENT",
+    "value_cr": 4837.55,
+    "client": "GOLDMAN SACHS TRUST II GOLDMAN SACHS GQG PARTNERS INTL OPPOR",
     "side": "SELL",
-    "qty": 11520222,
-    "price": 710.0,
+    "qty": 22154316,
+    "price": 2183.57,
     "cross": false
    },
    {
-    "symbol": "ATOMBERG",
-    "value_cr": 141.48,
-    "client": "FIDELITY FUNDS - INDIA FOCUS FUND",
-    "side": "BUY",
-    "qty": 8139148,
-    "price": 173.83,
-    "cross": false
-   },
-   {
-    "symbol": "SAMBHV",
-    "value_cr": 27.6,
-    "client": "MAHINDRA  MANULIFE MUTUAL FUND SMALL CAP FUND",
-    "side": "BUY",
-    "qty": 1500000,
-    "price": 184.0,
-    "cross": false
-   },
-   {
-    "symbol": "SAMBHV",
-    "value_cr": 27.6,
-    "client": "ARCHANA GOYAL",
+    "symbol": "ADANIENT",
+    "value_cr": 1864.61,
+    "client": "GQG PARTNERS EMERGING MARKETS EQUITY FUND",
     "side": "SELL",
-    "qty": 1500000,
-    "price": 184.0,
+    "qty": 8539255,
+    "price": 2183.57,
     "cross": false
    },
    {
-    "symbol": "MIIL",
-    "value_cr": 15.29,
-    "client": "PIYUSH SECURITIES PRIVATE LIMITED",
+    "symbol": "ANURAS",
+    "value_cr": 91.32,
+    "client": "JAINAM BROKING LIMITED",
     "side": "SELL",
-    "qty": 196000,
-    "price": 780.12,
+    "qty": 633563,
+    "price": 1441.31,
     "cross": false
    },
    {
-    "symbol": "KRSNAA",
-    "value_cr": 10.52,
-    "client": "HDFC LIFE INSURANCE COMPANY LIMITED",
+    "symbol": "ONIXSOLAR",
+    "value_cr": 28.84,
+    "client": "ONIX RENEWABLE LIMITED",
+    "side": "BUY",
+    "qty": 915000,
+    "price": 315.19,
+    "cross": false
+   },
+   {
+    "symbol": "MVKAGRO",
+    "value_cr": 17.17,
+    "client": "ABHISHEK ASHVINBHAI KAMDAR HUF",
     "side": "SELL",
-    "qty": 184477,
-    "price": 570.37,
+    "qty": 999000,
+    "price": 171.85,
     "cross": false
    },
    {
-    "symbol": "GUJVICTORY",
-    "value_cr": 6.54,
-    "client": "SETU SECURITIES PRIVATE LIMITED",
+    "symbol": "MVKAGRO",
+    "value_cr": 16.62,
+    "client": "ONIX RENEWABLE LIMITED",
     "side": "BUY",
-    "qty": 400000,
-    "price": 163.52,
+    "qty": 966300,
+    "price": 172.04,
     "cross": false
    },
    {
-    "symbol": "MKJEWELS",
-    "value_cr": 6.16,
-    "client": "SAPAN ANIL SHAH HUF",
-    "side": "BUY",
-    "qty": 374100,
-    "price": 164.53,
-    "cross": false
-   },
-   {
-    "symbol": "HTEL",
-    "value_cr": 5.27,
-    "client": "ARK GLOBAL EMERGING COMPANIES LP",
-    "side": "BUY",
-    "qty": 659300,
-    "price": 79.89,
-    "cross": false
-   },
-   {
-    "symbol": "CHAVDA",
-    "value_cr": 5.03,
-    "client": "APURVA JAIN",
+    "symbol": "MVELECTRO",
+    "value_cr": 11.09,
+    "client": "DEVARAJULU SATHYAMOORTHI",
     "side": "SELL",
-    "qty": 1006000,
-    "price": 50.0,
+    "qty": 150000,
+    "price": 739.51,
     "cross": false
    },
    {
-    "symbol": "MOS",
-    "value_cr": 4.37,
-    "client": "PIYUSH VINODRAI PAREKH",
-    "side": "BUY",
-    "qty": 5540000,
-    "price": 7.88,
-    "cross": false
-   },
-   {
-    "symbol": "PRIORITY",
-    "value_cr": 3.64,
-    "client": "WHITEOAK CAPITAL EQUITY FUND",
+    "symbol": "JSIPL",
+    "value_cr": 7.75,
+    "client": "CRAFT EMERGING MARKET FUND PCC-CITADEL CAPITAL FUND",
     "side": "SELL",
-    "qty": 155845,
-    "price": 233.54,
+    "qty": 500000,
+    "price": 155.0,
+    "cross": false
+   },
+   {
+    "symbol": "MEHTAHITEC",
+    "value_cr": 7.61,
+    "client": "GOLDENDUNES LAND DEVELOPERS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 330000,
+    "price": 230.75,
+    "cross": false
+   },
+   {
+    "symbol": "MEHTAHITEC",
+    "value_cr": 6.76,
+    "client": "SUNRISE INVESTMENT OPPORTUNITIES FUND",
+    "side": "SELL",
+    "qty": 293047,
+    "price": 230.75,
+    "cross": false
+   },
+   {
+    "symbol": "FEDDERSHOL",
+    "value_cr": 5.48,
+    "client": "SKYLINE INVESTMENTS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 1025000,
+    "price": 53.5,
+    "cross": false
+   },
+   {
+    "symbol": "JSIPL",
+    "value_cr": 5.42,
+    "client": "NEOMILE GROWTH FUND - SERIES I",
+    "side": "BUY",
+    "qty": 350000,
+    "price": 155.0,
     "cross": false
    }
   ]
@@ -189,185 +189,103 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 20,
+  "count": 0,
   "cross_count": 0,
-  "items": [
-   {
-    "symbol": "LENSKART",
-    "value_cr": 817.94,
-    "client": "STEADVIEW CAPITAL MAURITIUS LIMITED",
-    "side": "SELL",
-    "qty": 11520222,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 142.0,
-    "client": "SOCIETE GENERALE",
-    "side": "BUY",
-    "qty": 2000000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 92.3,
-    "client": "AXIS MUTUAL FUND",
-    "side": "BUY",
-    "qty": 1300000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 92.3,
-    "client": "MAX LIFE INSURANCE COMPANY LIMITED",
-    "side": "BUY",
-    "qty": 1300000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 83.6,
-    "client": "LTR FOCUS FUND",
-    "side": "SELL",
-    "qty": 1177480,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 81.49,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-    "side": "BUY",
-    "qty": 1147702,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 78.1,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-    "side": "BUY",
-    "qty": 1100000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 67.45,
-    "client": "KOTAK MAHINDRA MUTUAL FUND",
-    "side": "BUY",
-    "qty": 950000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 56.8,
-    "client": "BAJAJ ALLIANZ LIFE INSURANCE COMPANY LIMITED",
-    "side": "BUY",
-    "qty": 800000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 49.7,
-    "client": "HDFC MUTUAL FUND",
-    "side": "BUY",
-    "qty": 700000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 46.86,
-    "client": "EDELWEISS MUTUAL FUND",
-    "side": "BUY",
-    "qty": 660000,
-    "price": 710.0,
-    "cross": false
-   },
-   {
-    "symbol": "LENSKART",
-    "value_cr": 39.76,
-    "client": "SBI MUTUAL FUND",
-    "side": "BUY",
-    "qty": 560000,
-    "price": 710.0,
-    "cross": false
-   }
-  ]
+  "items": []
  },
  "price_band": {
   "ok": true,
-  "count": 0,
+  "count": 9,
   "first_run": false,
-  "changed": []
+  "changed": [
+   {
+    "symbol": "APSISAERO",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "ACSTECH",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "PERMAGN",
+    "old": "20",
+    "new": "5"
+   },
+   {
+    "symbol": "SUMEETINDS",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "DHRUV",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "MANAKALUCO",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "AJPACK",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "MATANGI",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "WCART-RE",
+    "old": "40",
+    "new": "20"
+   }
+  ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "09 Dec\u201317 Dec",
+  "window": "10 Dec\u201318 Dec",
   "matches": [
    {
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "cat": "a",
-    "symbol": "E2E",
+    "symbol": "EMUDHRA",
     "band": 5.0,
-    "prev_close": 428.45,
-    "open": 445.0,
-    "high": 449.85,
-    "low": 437.0,
-    "close": 449.85,
-    "uc": 449.85,
+    "prev_close": 582.25,
+    "open": 553.15,
+    "high": 611.35,
+    "low": 553.15,
+    "close": 611.35,
+    "uc": 611.35,
     "dist_pct": 0.0,
-    "deliv_pct": 45.63,
-    "qty": 2029680,
-    "turnover_lacs": 9098.18,
-    "lc_days": "11 Dec (lock), 14 Dec (lock), 15 Dec",
-    "lc_count": 3,
-    "window": "09 Dec\u201317 Dec"
+    "deliv_pct": 45.88,
+    "qty": 585935,
+    "turnover_lacs": 3439.6,
+    "lc_days": "17 Dec (lock), 18 Dec (lock)",
+    "lc_count": 2,
+    "window": "10 Dec\u201318 Dec"
    },
    {
-    "date": "2026-12-18",
-    "cat": "a",
+    "date": "2026-12-21",
+    "cat": "b",
     "symbol": "ESDS",
     "band": 5.0,
-    "prev_close": 967.3,
-    "open": 1000.0,
-    "high": 1015.6,
-    "low": 992.9,
-    "close": 1015.6,
-    "uc": 1015.6,
-    "dist_pct": 0.0,
-    "deliv_pct": 52.02,
-    "qty": 294372,
-    "turnover_lacs": 2979.43,
+    "prev_close": 1015.6,
+    "open": 1066.3,
+    "high": 1066.3,
+    "low": 1016.2,
+    "close": 1044.7,
+    "uc": 1066.3,
+    "dist_pct": 2.03,
+    "deliv_pct": 37.48,
+    "qty": 873349,
+    "turnover_lacs": 9140.08,
     "lc_days": "11 Dec (lock), 14 Dec (lock)",
     "lc_count": 2,
-    "window": "09 Dec\u201317 Dec"
-   },
-   {
-    "date": "2026-12-18",
-    "cat": "b",
-    "symbol": "BIRLACABLE",
-    "band": 5.0,
-    "prev_close": 268.3,
-    "open": 274.8,
-    "high": 281.7,
-    "low": 261.95,
-    "close": 267.8,
-    "uc": 281.7,
-    "dist_pct": 4.93,
-    "deliv_pct": 43.5,
-    "qty": 422146,
-    "turnover_lacs": 1166.73,
-    "lc_days": "11 Dec (lock)",
-    "lc_count": 1,
-    "window": "09 Dec\u201317 Dec"
+    "window": "10 Dec\u201318 Dec"
    }
   ]
  }
