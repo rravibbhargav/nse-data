@@ -1,6 +1,6 @@
 {
  "day": "2026-12-22",
- "at": "16:04",
+ "at": "16:05",
  "mode": "futures",
  "syms": {
   "CRUDEOIL": {
@@ -19,7 +19,16 @@
      "584773"
     ]
    ],
-   "err": "chain: {'data': {'808': 'Authentication Failed - Client ID or Token invalid'}, 'status': 'failed'}"
+   "chain_px": 7542,
+   "ltp": 7695.0,
+   "hist_last": [
+    "16:00",
+    7706.0
+   ],
+   "fut": "19JAN",
+   "fut_expiry": "2027-01-19",
+   "spot": 7695.0,
+   "hist_bars": 141
   },
   "NATURALGAS": {
    "under": "578249",
@@ -37,8 +46,17 @@
      "583829"
     ]
    ],
-   "err": "chain: {'data': {'808': 'Authentication Failed - Client ID or Token invalid'}, 'status': 'failed'}"
+   "chain_px": 323.1,
+   "ltp": 333.5,
+   "hist_last": [
+    "16:00",
+    333.4
+   ],
+   "fut": "28DEC",
+   "fut_expiry": "2026-12-28",
+   "spot": 333.5,
+   "hist_bars": 141
   }
  },
- "ok": false
+ "ok": true
 }
