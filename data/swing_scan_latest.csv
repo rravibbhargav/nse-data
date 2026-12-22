@@ -1,7 +1,4 @@
 date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,adx,ret_1m,rs_excess,tight_range_pct,pct_from_52w,turnover_cr,breakout_20d,reasons
-2026-12-22,LTTS,Information Technology,73.4,4709.8,4.46,4709.8,4370.0,7.21,5219.5,5559.3,2.57,69.2,37.8,15.4,18.1,5.5,-0.6,53.7,True,"20D breakout, near 52W high, tight base 5.5%, vol 2.6x, RS +18.1%"
-2026-12-22,LAURUSLABS,Healthcare,66.7,2860.0,6.3,2860.0,2653.05,7.24,3170.42,3377.37,2.45,66.4,27.8,24.6,27.4,7.1,0.0,655.2,True,"20D breakout, near 52W high, tight base 7.1%, vol 2.4x, RS +27.4%"
-2026-12-22,ACUTAAS,Healthcare,63.3,4443.5,2.01,4443.5,4145.6,6.7,4890.35,5188.25,1.92,70.3,31.0,15.9,18.7,6.0,-0.5,186.4,True,"20D breakout, near 52W high, tight base 6.0%, vol 1.9x, RS +18.7%"
-2026-12-22,STARHEALTH,Financial Services,59.5,636.65,0.7,636.65,599.05,5.91,693.05,730.65,2.51,69.8,31.1,14.5,17.2,7.8,-1.4,32.1,False,"near 52W high, tight base 7.8%, vol 2.5x, RS +17.2%"
-2026-12-22,ENGINERSIN,Construction,54.3,327.7,0.63,327.7,295.55,9.81,375.92,408.07,3.12,64.3,24.6,10.5,13.2,12.3,-2.0,120.4,False,"near 52W high, vol 3.1x, RS +13.2%"
-2026-12-22,FSL,Services,54.1,304.9,1.97,304.9,289.0,5.21,328.75,344.65,1.74,61.2,20.1,8.3,11.1,4.7,-14.8,28.7,True,"20D breakout, tight base 4.7%, vol 1.7x, RS +11.1%"
+2026-12-21,AUROPHARMA,Healthcare,55.8,1939.2,0.51,1939.2,1855.4,4.32,2064.9,2148.7,1.61,64.1,38.3,7.4,7.3,5.4,-2.0,230.6,False,"near 52W high, tight base 5.4%, vol 1.6x, RS +7.3%"
+2026-12-21,ACUTAAS,Healthcare,54.3,4356.1,2.41,4356.1,4145.6,4.83,4671.85,4882.35,1.77,66.8,30.0,9.5,9.4,5.2,-0.9,176.7,False,"near 52W high, tight base 5.2%, vol 1.8x, RS +9.4%"
+2026-12-21,ENGINERSIN,Construction,51.7,325.65,7.33,325.65,295.55,9.24,370.8,400.9,3.02,63.5,23.1,5.9,5.8,9.1,-1.9,103.0,True,"20D breakout, near 52W high, vol 3.0x, RS +5.8%"
