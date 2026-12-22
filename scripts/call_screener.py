@@ -92,12 +92,21 @@ def tg(msg):
     log("TG:", msg.replace("\n", " | ")[:400])
     if not (TG_TOKEN and TG_CHAT):
         return
-    subprocess.run(["curl", "-s", "-o", "/dev/null", "-m", "20", "-X", "POST",
-                    f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-                    "--form-string", f"chat_id={TG_CHAT}",
-                    "--form-string", "parse_mode=HTML",
-                    "--form-string", "disable_web_page_preview=true",
-                    "--form-string", f"text={msg}"], capture_output=True, timeout=30)
+    for attempt in (1, 2):
+        try:
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", "20", "-X", "POST",
+                                f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
+                                "--form-string", f"chat_id={TG_CHAT}",
+                                "--form-string", "parse_mode=HTML",
+                                "--form-string", "disable_web_page_preview=true",
+                                "--form-string", f"text={msg}"], capture_output=True, text=True, timeout=30)
+            code = (r.stdout or "").strip()
+        except Exception as e:
+            code = type(e).__name__
+        if code == "200":
+            return
+        log(f"TG send failed (attempt {attempt}): {code}")
+        time.sleep(3)
 
 
 # ---------------------------------------------------------------- Dhan
