@@ -1,0 +1,4 @@
+date,time,sym,sectors,ltp,chg,nchg,rs_today,rs5,pdh,vwap,volr,expiry,dte,strike,delta,prem,iv,ivr,iv_days,iv_term,ce_oi_chg,ce_prem_chg,pe_oi_chg,pe_writing,oi_lots,spread,score,prem_1520,prem_high_after,stock_1520
+2026-12-22,09:45,LAURUSLABS,"Healthcare, Pharma",2795.0,3.88,-0.52,4.4,0.71,2748.9,2791.69,4.69,2026-12-29,7,2800.0,0.5,51.35,33.1,20,121,0.73,73.6,204.6,55.2,True,2484,1.07,18.66,,,
+2026-12-22,10:00,BIOCON,"Healthcare, Pharma",435.9,0.25,-0.53,0.78,5.37,435.4,434.68,1.65,2026-12-29,7,435.0,0.56,7.1,24.0,8,123,0.82,3.5,24.6,1.0,True,629,2.12,8.41,,,
+2026-12-22,10:15,GLENMARK,"Healthcare, Pharma",3331.7,1.27,-0.55,1.82,9.91,3325.0,3317.9,1.63,2026-12-29,7,3340.0,0.51,67.75,35.9,17,123,0.96,70.2,37.1,117.4,True,362,3.05,12.92,,,
