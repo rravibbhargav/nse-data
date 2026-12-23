@@ -98,3 +98,6 @@ date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,a
 2026-12-22,STARHEALTH,Financial Services,59.5,636.65,0.7,636.65,599.05,5.91,693.05,730.65,2.51,69.8,31.1,14.5,17.2,7.8,-1.4,32.1,False,"near 52W high, tight base 7.8%, vol 2.5x, RS +17.2%"
 2026-12-22,ENGINERSIN,Construction,54.3,327.7,0.63,327.7,295.55,9.81,375.92,408.07,3.12,64.3,24.6,10.5,13.2,12.3,-2.0,120.4,False,"near 52W high, vol 3.1x, RS +13.2%"
 2026-12-22,FSL,Services,54.1,304.9,1.97,304.9,289.0,5.21,328.75,344.65,1.74,61.2,20.1,8.3,11.1,4.7,-14.8,28.7,True,"20D breakout, tight base 4.7%, vol 1.7x, RS +11.1%"
+2026-12-23,AEGISVOPAK,Oil Gas & Consumable Fuels,68.2,320.0,2.93,320.0,303.05,5.3,345.42,362.38,3.33,70.3,37.4,13.9,14.8,7.5,-1.8,27.6,False,"near 52W high, tight base 7.5%, vol 3.3x, RS +14.8%"
+2026-12-23,NEULANDLAB,Healthcare,57.3,23865.0,5.02,23865.0,21305.0,10.73,27705.0,30265.0,1.57,70.2,36.7,16.1,17.0,10.4,-1.5,97.3,True,"20D breakout, near 52W high, vol 1.6x, RS +17.0%"
+2026-12-23,ACUTAAS,Healthcare,56.0,4525.0,1.83,4525.0,4145.6,8.38,5094.1,5473.5,1.53,73.2,32.5,16.8,17.6,7.8,-0.9,194.1,True,"20D breakout, near 52W high, tight base 7.8%, vol 1.5x, RS +17.6%"
