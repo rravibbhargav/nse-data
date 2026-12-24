@@ -1,4 +1,2 @@
 date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,adx,ret_1m,rs_excess,tight_range_pct,pct_from_52w,turnover_cr,breakout_20d,reasons
-2026-12-23,AEGISVOPAK,Oil Gas & Consumable Fuels,68.2,320.0,2.93,320.0,303.05,5.3,345.42,362.38,3.33,70.3,37.4,13.9,14.8,7.5,-1.8,27.6,False,"near 52W high, tight base 7.5%, vol 3.3x, RS +14.8%"
-2026-12-23,NEULANDLAB,Healthcare,57.3,23865.0,5.02,23865.0,21305.0,10.73,27705.0,30265.0,1.57,70.2,36.7,16.1,17.0,10.4,-1.5,97.3,True,"20D breakout, near 52W high, vol 1.6x, RS +17.0%"
-2026-12-23,ACUTAAS,Healthcare,56.0,4525.0,1.83,4525.0,4145.6,8.38,5094.1,5473.5,1.53,73.2,32.5,16.8,17.6,7.8,-0.9,194.1,True,"20D breakout, near 52W high, tight base 7.8%, vol 1.5x, RS +17.6%"
+2026-12-24,ENGINERSIN,Construction,60.2,333.65,2.76,333.65,295.55,11.42,390.8,428.9,3.46,65.9,27.5,15.7,18.1,13.2,-2.7,146.7,False,"near 52W high, vol 3.5x, RS +18.1%"

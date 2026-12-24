@@ -1,7 +1,7 @@
 {
- "date_iso": "2026-12-23",
- "date_disp": "23 Dec 2026",
- "generated_at": "2026-12-23T23:26:20+05:30",
+ "date_iso": "2026-12-24",
+ "date_disp": "24 Dec 2026",
+ "generated_at": "2026-12-25T02:17:45+05:30",
  "params": {
   "MIN_PRICE": 100.0,
   "MIN_MCAP_CR": 1000.0,
@@ -32,7 +32,7 @@
   "TOP_N": 12
  },
  "stats": {
-  "scanned": 747,
+  "scanned": 744,
   "tech_pass": 0,
   "fund_pass": 0,
   "main_tier": 0,
