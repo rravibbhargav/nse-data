@@ -1,0 +1,66 @@
+name: SKT Squeeze screener (paper)
+
+# Paper alerts only, places NO orders. F&O stock call options whose own 15-min Heikin Ashi
+# SuperTrend(10,3) line sat flat and green for 25 or 40 candles in a quiet base, then broke out
+# with volume. Alerts say "Squeeze 25" / "Squeeze 40". Scans every 15 min, 09:45-14:45 IST.
+# Uses the same DHAN_ACCESS_TOKEN and Telegram secrets as the call momentum screener.
+# Replay (test past days, no Telegram): run manually with replay_dates.
+on:
+  schedule:
+    - cron: '52 3 * * 1-5'   # 09:22 IST
+    - cron: '0 4 * * 1-5'    # 09:30 IST (backup; GitHub cron is best effort)
+    - cron: '22 4 * * 1-5'   # 09:52 IST (second backup)
+  workflow_run:
+    workflows: ["SKT Nifty50 HA-BB intraday paper"]
+    types: [requested]
+  push:
+    paths:
+      - '.github/kick-squeeze'
+  workflow_dispatch:
+    inputs:
+      replay_dates:
+        description: 'Replay days YYYY-MM-DD,YYYY-MM-DD (blank = live)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: squeeze-screener-${{ inputs.replay_dates != '' && 'replay' || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  screener:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run squeeze screener
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IN_DATES: ${{ inputs.replay_dates }}
+        run: |
+          if [ -n "$IN_DATES" ]; then
+            TELEGRAM_BOT_TOKEN= python3 scripts/squeeze_screener.py replay "$IN_DATES"
+          else
+            python3 scripts/squeeze_screener.py live
+          fi
+      - name: Save signals
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          [ -f data/squeeze_signals.csv ] && git add data/squeeze_signals.csv
+          git commit -m "Squeeze screener $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
