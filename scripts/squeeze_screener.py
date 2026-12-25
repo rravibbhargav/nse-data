@@ -257,7 +257,7 @@ def replay(dates):
         data = fetch_all(cons, day)
         t = at(day, SCAN_START)
         sent = set()
-        while t <= at(day, SCAN_END) + dt.timedelta(minutes=1):
+        while t <= at(day, (15, 30)):          # replay also shows 15:00-15:30 hits
             for x in scan(cons, data, t, day):
                 if x["sym"] in sent:
                     continue
