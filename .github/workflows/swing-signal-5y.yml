@@ -1,0 +1,37 @@
+name: Swing signal backtest 5-year data (one-off)
+# Runs only on pushes to the swing-signal-backtest branch.
+# Does not touch the live SKT Swing Scanner, its Sheet, or Telegram.
+on:
+  push:
+    branches: [swing-signal-backtest]
+    paths:
+      - 'backtests/swing_signal_fetch5.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swing-signal-backtest-5y
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install libraries
+        run: pip install --quiet pandas numpy yfinance
+      - name: Fetch data
+        run: python3 backtests/swing_signal_fetch5.py
+      - name: Save to branch
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git pull --rebase origin swing-signal-backtest || true
+          git add backtests/data
+          git commit -m "Swing signal backtest 5-year data $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          git push origin HEAD:swing-signal-backtest
