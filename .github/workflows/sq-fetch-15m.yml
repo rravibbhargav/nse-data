@@ -1,0 +1,38 @@
+name: Option squeeze research data 15m
+
+# Research only: Dhan 15-min stock candles + Laurus 2800 CE and saves them on the
+# squeeze-data branch (not main). No Telegram, no orders.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch
+        env:
+          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+        run: python3 scripts/sq_fetch_15m.py /tmp/sqout
+      - name: Save to squeeze-data branch
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/br && mkdir /tmp/br && cd /tmp/br && git init -q
+            git remote add origin "$(git -C $GITHUB_WORKSPACE remote get-url origin)"
+            git -C $GITHUB_WORKSPACE config --get-regexp 'http.*extraheader' | while read k v; do git config "$k" "$v"; done
+            git config user.name "nse-bot"; git config user.email "nse-bot@users.noreply.github.com"
+            if git fetch -q --depth 1 origin squeeze-data; then git checkout -q -b squeeze-data FETCH_HEAD; else git checkout -q --orphan squeeze-data; fi
+            mkdir -p squeeze && cp /tmp/sqout/* squeeze/
+            git add squeeze && git commit -q -m "squeeze 15m data" || exit 0
+            git push origin squeeze-data && exit 0
+            cd $GITHUB_WORKSPACE; sleep $((RANDOM % 30 + 10))
+          done
+          exit 1
