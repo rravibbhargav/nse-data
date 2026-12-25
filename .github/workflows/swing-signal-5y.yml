@@ -6,6 +6,7 @@ on:
     branches: [swing-signal-backtest]
     paths:
       - 'backtests/swing_signal_fetch5.py'
+      - 'backtests/swing_signal_fetch5b.py'
 
 permissions:
   contents: write
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +27,7 @@ jobs:
       - name: Install libraries
         run: pip install --quiet pandas numpy yfinance
       - name: Fetch data
-        run: python3 backtests/swing_signal_fetch5.py
+        run: python3 backtests/swing_signal_fetch5b.py
       - name: Save to branch
         run: |
           git config user.name "nse-bot"
