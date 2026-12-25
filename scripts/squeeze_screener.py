@@ -113,6 +113,7 @@ def contracts(day):
                 rows.append(dict(sym=sym, sid=r["SEM_SMST_SECURITY_ID"], exp=exp,
                                  strike=float(r.get("SEM_STRIKE_PRICE") or 0), lot=lots[sym]))
     spots = {}
+    log("candidate CE contracts", len(rows))
     for sym in sorted({r["sym"] for r in rows}):
         d = cs.daily(eqmap[sym], "NSE_EQ", "EQUITY", day)
         if d:
@@ -193,8 +194,11 @@ def save(rows):
 
 
 def fetch_all(cons, day):
+    t0 = time.time()
     with ThreadPoolExecutor(3) as ex:
-        return dict(zip([k["sid"] for k in cons], ex.map(lambda k: fetch(k, day), cons)))
+        out = dict(zip([k["sid"] for k in cons], ex.map(lambda k: fetch(k, day), cons)))
+    log("fetched", len(cons), "contracts in", round(time.time() - t0), "s;", sum(1 for v in out.values() if v), "with bars")
+    return out
 
 
 def at(day, hm):
