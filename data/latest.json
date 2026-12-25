@@ -1,7 +1,432 @@
 {
- "date_iso": "2026-12-25",
- "date_disp": "25-12-2026",
- "trading_day": false,
- "generated_at": "2026-12-26T00:32:37.154330+05:30",
- "mode": "schedule"
+ "date_iso": "2026-12-24",
+ "date_disp": "24-12-2026",
+ "trading_day": true,
+ "generated_at": "2026-12-26T01:08:15.210566+05:30",
+ "mode": "push",
+ "breadth": {
+  "total": 2814,
+  "adv": 1025,
+  "dec": 1751,
+  "unch": 38,
+  "avg_move": -0.31,
+  "pct_red": 62.2,
+  "ad_ratio": 0.59,
+  "turnover_lakh_cr": 0.93
+ },
+ "week52": {
+  "ok": true,
+  "source": "archive",
+  "highs_count": 55,
+  "lows_count": 194,
+  "top_highs": [
+   {
+    "symbol": "WCART-RE",
+    "pChange": 16.67
+   },
+   {
+    "symbol": "PRISMOYO",
+    "pChange": 14.33
+   },
+   {
+    "symbol": "FINEORG",
+    "pChange": 10.02
+   },
+   {
+    "symbol": "SAICAPI",
+    "pChange": 10.0
+   },
+   {
+    "symbol": "INDTONER",
+    "pChange": 9.16
+   }
+  ],
+  "top_lows": [
+   {
+    "symbol": "AIRPRO",
+    "pChange": -17.94
+   },
+   {
+    "symbol": "BABAFP",
+    "pChange": -10.31
+   },
+   {
+    "symbol": "ISHAN",
+    "pChange": -10.0
+   },
+   {
+    "symbol": "NARMADA",
+    "pChange": -9.95
+   },
+   {
+    "symbol": "MOTISONS",
+    "pChange": -9.94
+   }
+  ],
+  "effective_for": "24-Dec-2026",
+  "prev_day": {
+   "date_iso": "2026-12-23",
+   "highs_count": 66,
+   "lows_count": 245
+  }
+ },
+ "bulk_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 175,
+  "cross_count": 140,
+  "items": [
+   {
+    "symbol": "TVSSCS",
+    "value_cr": 186.25,
+    "client": "MAHOGANY SINGAPORE COMPANY PTE. LIMITED",
+    "side": "SELL",
+    "qty": 18114625,
+    "price": 102.82,
+    "cross": false
+   },
+   {
+    "symbol": "ZOTA",
+    "value_cr": 67.15,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 489571,
+    "price": 1371.6,
+    "cross": false
+   },
+   {
+    "symbol": "ZOTA",
+    "value_cr": 67.15,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 489571,
+    "price": 1371.6,
+    "cross": false
+   },
+   {
+    "symbol": "TVSSCS",
+    "value_cr": 30.12,
+    "client": "PELICAN PORTFOLIO SERVICES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 2901000,
+    "price": 103.81,
+    "cross": false
+   },
+   {
+    "symbol": "SILLVERTON",
+    "value_cr": 27.58,
+    "client": "FINQORA ENTERPRISES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 3784251,
+    "price": 72.87,
+    "cross": false
+   },
+   {
+    "symbol": "SHALPAINTS",
+    "value_cr": 26.63,
+    "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+    "side": "SELL",
+    "qty": 2500000,
+    "price": 106.51,
+    "cross": false
+   },
+   {
+    "symbol": "APPLCONTNR",
+    "value_cr": 17.95,
+    "client": "RGSL INVESTMENT LVF 1",
+    "side": "SELL",
+    "qty": 211145,
+    "price": 850.0,
+    "cross": false
+   },
+   {
+    "symbol": "UJINPHARMA",
+    "value_cr": 15.5,
+    "client": "RGSL INVESTMENT LVF 1",
+    "side": "SELL",
+    "qty": 933733,
+    "price": 166.0,
+    "cross": false
+   },
+   {
+    "symbol": "APPLCONTNR",
+    "value_cr": 15.06,
+    "client": "MADHUSILICA PVT.LTD.",
+    "side": "BUY",
+    "qty": 177000,
+    "price": 850.84,
+    "cross": false
+   },
+   {
+    "symbol": "MANAKCOAT",
+    "value_cr": 14.45,
+    "client": "CAPRI GLOBAL VENTURES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 1030000,
+    "price": 140.32,
+    "cross": false
+   },
+   {
+    "symbol": "HARITIND",
+    "value_cr": 13.87,
+    "client": "ZEAL GLOBAL OPPORTUNITIES FUND",
+    "side": "BUY",
+    "qty": 1216800,
+    "price": 114.0,
+    "cross": false
+   },
+   {
+    "symbol": "MUFIN",
+    "value_cr": 12.29,
+    "client": "VELOCE OPPORTUNITIES FUND - II",
+    "side": "SELL",
+    "qty": 1023451,
+    "price": 120.08,
+    "cross": false
+   }
+  ]
+ },
+ "block_deals": {
+  "ok": true,
+  "source": "archive",
+  "count": 12,
+  "cross_count": 0,
+  "items": [
+   {
+    "symbol": "DIVISLAB",
+    "value_cr": 87.67,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 68025,
+    "price": 12888.0,
+    "cross": false
+   },
+   {
+    "symbol": "DIVISLAB",
+    "value_cr": 87.67,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 68025,
+    "price": 12888.0,
+    "cross": false
+   },
+   {
+    "symbol": "ZOTA",
+    "value_cr": 67.15,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 489571,
+    "price": 1371.6,
+    "cross": false
+   },
+   {
+    "symbol": "ZOTA",
+    "value_cr": 67.15,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 489571,
+    "price": 1371.6,
+    "cross": false
+   },
+   {
+    "symbol": "TITAN",
+    "value_cr": 52.31,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 108905,
+    "price": 4802.9,
+    "cross": false
+   },
+   {
+    "symbol": "TITAN",
+    "value_cr": 52.31,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 108905,
+    "price": 4802.9,
+    "cross": false
+   },
+   {
+    "symbol": "RELIANCE",
+    "value_cr": 41.37,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 337692,
+    "price": 1225.2,
+    "cross": false
+   },
+   {
+    "symbol": "RELIANCE",
+    "value_cr": 41.37,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 337692,
+    "price": 1225.2,
+    "cross": false
+   },
+   {
+    "symbol": "M&MFIN",
+    "value_cr": 32.35,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 1273502,
+    "price": 254.05,
+    "cross": false
+   },
+   {
+    "symbol": "M&MFIN",
+    "value_cr": 32.35,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 1273502,
+    "price": 254.05,
+    "cross": false
+   },
+   {
+    "symbol": "DMART",
+    "value_cr": 31.2,
+    "client": "VALIANT CAPITAL MASTER FUND L P",
+    "side": "BUY",
+    "qty": 91382,
+    "price": 3414.0,
+    "cross": false
+   },
+   {
+    "symbol": "DMART",
+    "value_cr": 31.2,
+    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
+    "side": "SELL",
+    "qty": 91382,
+    "price": 3414.0,
+    "cross": false
+   }
+  ]
+ },
+ "price_band": {
+  "ok": true,
+  "count": 23,
+  "first_run": false,
+  "changed": [
+   {
+    "symbol": "AKANKSHA",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "AVROIND",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "BHAGYANGR",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "DHRUV",
+    "old": "10",
+    "new": "5"
+   },
+   {
+    "symbol": "SUPREMEENG",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "UHTL",
+    "old": "2",
+    "new": "5"
+   },
+   {
+    "symbol": "ABINFRA",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "AIRPRO",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "ALKALI",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "ISFT",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "KLL",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "MANUGRAPH",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "SHALPAINTS",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "ALMONDZ",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "CORDSCABLE",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "MARC",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "PATILAUTOM",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "SBTAPES",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "TIERAMET",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "TIJARIA",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "UCAL",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "UCL",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "VISAKAIND",
+    "old": "5",
+    "new": "20"
+   }
+  ]
+ },
+ "sector_moves": {},
+ "lcuc": {
+  "window": "15 Dec\u201323 Dec",
+  "matches": []
+ }
 }
