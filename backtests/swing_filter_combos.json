@@ -1,0 +1,6 @@
+{"X1 RS(4a) + Delivery(5b)": ["4a RS: 3 aur 6 mahine Nifty se upar", "5b Delivery % >= apna 20-din avg"],
+ "X2 RS(4a) + Pullback(1)": ["4a RS: 3 aur 6 mahine Nifty se upar", "1 Pullback entry (3 din me level tak aaye)"],
+ "X3 Delivery(5b) + Pullback(1)": ["5b Delivery % >= apna 20-din avg", "1 Pullback entry (3 din me level tak aaye)"],
+ "X4 RS(4a) + Delivery(5b) + Pullback(1)": ["4a RS: 3 aur 6 mahine Nifty se upar", "5b Delivery % >= apna 20-din avg", "1 Pullback entry (3 din me level tak aaye)"],
+ "X5 RS(4a) + Close top 25%(3)": ["4a RS: 3 aur 6 mahine Nifty se upar", "3 Close top 25% of day range"],
+ "X6 RS(4a) + Delivery(5b) + Close top 25%(3)": ["4a RS: 3 aur 6 mahine Nifty se upar", "5b Delivery % >= apna 20-din avg", "3 Close top 25% of day range"]}
