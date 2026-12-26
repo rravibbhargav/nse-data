@@ -2,7 +2,8 @@ name: SKT Squeeze screener (paper)
 
 # Paper alerts only, places NO orders. F&O stock call options whose own 15-min Heikin Ashi
 # SuperTrend(10,3) line sat flat and green for 25 or 40 candles in a quiet base, then broke out
-# with volume. Alerts say "Squeeze 25" / "Squeeze 40". Scans every 15 min, 09:45-14:45 IST.
+# with volume. Alerts say "Squeeze 25" / "Squeeze 40". Scans every 15 min, 09:45-15:15 IST. Near the 6 h job limit the
+# run hands over to a fresh run (resume=1) for the last scans.
 # Uses the same DHAN_ACCESS_TOKEN and Telegram secrets as the call momentum screener.
 # Replay (test past days, no Telegram): run manually with replay_dates.
 on:
@@ -21,9 +22,13 @@ on:
       replay_dates:
         description: 'Replay days YYYY-MM-DD,YYYY-MM-DD (blank = live)'
         default: ''
+      resume:
+        description: 'Internal: 1 = continue today after a handover'
+        default: ''
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: squeeze-screener-${{ inputs.replay_dates != '' && 'replay' || 'live' }}
@@ -46,6 +51,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IN_DATES: ${{ inputs.replay_dates }}
+          SQ_RESUME: ${{ inputs.resume }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$IN_DATES" ]; then
             TELEGRAM_BOT_TOKEN= python3 scripts/squeeze_screener.py replay "$IN_DATES"

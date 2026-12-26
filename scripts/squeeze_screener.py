@@ -8,13 +8,13 @@ option-squeeze-screener): on a stock CALL option's own 15-min chart, Heikin Ashi
 - premium range inside the flat <= 1.5x (quiet base),
 - then the line lifts and the candle closes above the whole base with volume >= 2.5x the base average.
 Universe: CE, 4-13% OTM, 12-35 days to expiry, premium >=2 and <=1.2% of stock price.
-Alerts: "Squeeze 25" / "Squeeze 40" (both if the flat was 40+). Scans every 15 min 09:45-14:45 IST.
+Alerts: "Squeeze 25" / "Squeeze 40" (both if the flat was 40+). Scans every 15 min 09:45-15:15 IST.
 
 Usage: squeeze_screener.py live
        squeeze_screener.py replay YYYY-MM-DD[,YYYY-MM-DD]   (no Telegram, prints what would fire)
 Env: DHAN_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 """
-import csv, datetime as dt, os, sys, time
+import csv, datetime as dt, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 sys.path.insert(0, os.path.dirname(__file__))
@@ -22,7 +22,10 @@ import call_screener as cs
 
 IST = cs.IST
 EPS, NS, MIN_BARS = 0.002, (25, 40), 60
-SCAN_START, SCAN_END, SCAN_EVERY = (9, 45), (14, 45), 15
+SCAN_START, SCAN_END, SCAN_EVERY = (9, 45), (15, 15), 15
+T0 = time.time()
+MAX_RUN = 5 * 3600 + 25 * 60     # GitHub stops a job at 6 h, so hand over to a fresh job before that
+RESUME = os.environ.get("SQ_RESUME") == "1"
 SIGNALS_CSV = "data/squeeze_signals.csv"
 COOLDOWN_DAYS = 7
 FOOT = "<i>Private research screener (paper). Not a buy/sell recommendation. No orders placed.</i>"
@@ -224,6 +227,15 @@ def live():
         t += dt.timedelta(minutes=SCAN_EVERY)
     started, total, scans = False, [], 0
     while t <= at(day, SCAN_END):
+        wait = (t + dt.timedelta(seconds=20) - cs.now()).total_seconds()
+        if time.time() - T0 + max(wait, 0) + 600 > MAX_RUN:
+            log("handing over to a fresh job")
+            r = subprocess.run(["gh", "workflow", "run", "squeeze-screener.yml", "-f", "resume=1"],
+                               capture_output=True, text=True)
+            log("handover", r.returncode, r.stderr[:200])
+            if r.returncode != 0:
+                tg(f"<b>Squeeze screener</b> | {day:%d %b}\nAfternoon scans start nahi ho paaye (job handover fail).")
+            return
         while cs.now() < t + dt.timedelta(seconds=20):
             time.sleep(10)
         scans += 1
@@ -237,9 +249,10 @@ def live():
             t += dt.timedelta(minutes=SCAN_EVERY); continue
         if not started:
             started = True
-            tg(f"<b>Squeeze screener</b> | {day:%d %b}\n{len(cons)} call contracts "
-               f"({len({k['sym'] for k in cons})} stocks) scan mein. Har {SCAN_EVERY} min, 9:45 se 2:45 tak. "
-               f"Har alert par likha hoga Squeeze 25 ya Squeeze 40.\n{FOOT}")
+            if not RESUME:
+                tg(f"<b>Squeeze screener</b> | {day:%d %b}\n{len(cons)} call contracts "
+                   f"({len({k['sym'] for k in cons})} stocks) scan mein. Har {SCAN_EVERY} min, 9:45 se 3:15 tak. "
+                   f"Har alert par likha hoga Squeeze 25 ya Squeeze 40.\n{FOOT}")
         hits = [x for x in scan(cons, data, cs.now(), day) if x["sym"] not in skip]
         log("scan", f"{t:%H:%M}", "fetch", round(time.time() - t0), "s", [(x["sym"], x["levels"]) for x in hits])
         if hits:
@@ -249,7 +262,9 @@ def live():
             skip.update(x["sym"] for x in hits)
             total += hits
         t += dt.timedelta(minutes=SCAN_EVERY)
-    names = ", ".join(f"{x['sym']} ({tag(x)})" for x in total) or "koi nahi"
+    names = ", ".join(f"{r['stock']} ({r['rule']})" for r in csv.DictReader(open(SIGNALS_CSV))
+                      if r["date"] == str(day)) if os.path.exists(SIGNALS_CSV) else ""
+    names = names or "koi nahi"
     tg(f"<b>Squeeze screener</b> | {day:%d %b} band\n{scans} scan hue. Aaj ke alert: {escape(names)}\n{FOOT}")
 
 
