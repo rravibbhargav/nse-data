@@ -1,0 +1,32 @@
+name: RRG Improving backtest data (one-off)
+# Research only. Runs only on pushes to the rrg-improving-backtest branch.
+# Does not touch the live sector RRG, Telegram or any sheet.
+on:
+  push:
+    branches: [rrg-improving-backtest]
+    paths:
+      - 'backtests/rrg/rrg_fetch.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rrg-improving-backtest
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: python3 backtests/rrg/rrg_fetch.py
+      - name: Save to branch
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git pull --rebase origin rrg-improving-backtest || true
+          git add backtests/rrg/data
+          git commit -m "RRG improving backtest data $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          git push origin HEAD:rrg-improving-backtest
