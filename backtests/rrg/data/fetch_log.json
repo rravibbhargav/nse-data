@@ -1,0 +1,23 @@
+{
+ "ok": 1970,
+ "missing": 114,
+ "err": [],
+ "lists": {
+  "NIFTY BANK": true,
+  "NIFTY FINANCIAL SERVICES": true,
+  "NIFTY IT": true,
+  "NIFTY PHARMA": true,
+  "NIFTY AUTO": true,
+  "NIFTY FMCG": true,
+  "NIFTY METAL": true,
+  "NIFTY REALTY": true,
+  "NIFTY ENERGY": true,
+  "NIFTY MEDIA": true,
+  "NIFTY PSU BANK": true,
+  "NIFTY PRIVATE BANK": true,
+  "NIFTY CONSUMER DURABLES": true,
+  "NIFTY OIL & GAS": true,
+  "NIFTY HEALTHCARE INDEX": true,
+  "NIFTY 500": true
+ }
+}

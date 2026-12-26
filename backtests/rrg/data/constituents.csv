@@ -1,0 +1,741 @@
+index,symbol,industry
+NIFTY BANK,AUBANK,Financial Services
+NIFTY BANK,AXISBANK,Financial Services
+NIFTY BANK,BANKBARODA,Financial Services
+NIFTY BANK,CANBK,Financial Services
+NIFTY BANK,FEDERALBNK,Financial Services
+NIFTY BANK,HDFCBANK,Financial Services
+NIFTY BANK,ICICIBANK,Financial Services
+NIFTY BANK,IDFCFIRSTB,Financial Services
+NIFTY BANK,INDUSINDBK,Financial Services
+NIFTY BANK,KOTAKBANK,Financial Services
+NIFTY BANK,PNB,Financial Services
+NIFTY BANK,SBIN,Financial Services
+NIFTY BANK,UNIONBANK,Financial Services
+NIFTY BANK,YESBANK,Financial Services
+NIFTY FINANCIAL SERVICES,AXISBANK,Financial Services
+NIFTY FINANCIAL SERVICES,BSE,Financial Services
+NIFTY FINANCIAL SERVICES,BAJFINANCE,Financial Services
+NIFTY FINANCIAL SERVICES,BAJAJFINSV,Financial Services
+NIFTY FINANCIAL SERVICES,CHOLAFIN,Financial Services
+NIFTY FINANCIAL SERVICES,HDFCBANK,Financial Services
+NIFTY FINANCIAL SERVICES,HDFCLIFE,Financial Services
+NIFTY FINANCIAL SERVICES,ICICIBANK,Financial Services
+NIFTY FINANCIAL SERVICES,ICICIGI,Financial Services
+NIFTY FINANCIAL SERVICES,JIOFIN,Financial Services
+NIFTY FINANCIAL SERVICES,KOTAKBANK,Financial Services
+NIFTY FINANCIAL SERVICES,LICHSGFIN,Financial Services
+NIFTY FINANCIAL SERVICES,MFSL,Financial Services
+NIFTY FINANCIAL SERVICES,MUTHOOTFIN,Financial Services
+NIFTY FINANCIAL SERVICES,PFC,Financial Services
+NIFTY FINANCIAL SERVICES,RECLTD,Financial Services
+NIFTY FINANCIAL SERVICES,SBICARD,Financial Services
+NIFTY FINANCIAL SERVICES,SBILIFE,Financial Services
+NIFTY FINANCIAL SERVICES,SHRIRAMFIN,Financial Services
+NIFTY FINANCIAL SERVICES,SBIN,Financial Services
+NIFTY IT,COFORGE,Information Technology
+NIFTY IT,HCLTECH,Information Technology
+NIFTY IT,INFY,Information Technology
+NIFTY IT,LTM,Information Technology
+NIFTY IT,MPHASIS,Information Technology
+NIFTY IT,OFSS,Information Technology
+NIFTY IT,PERSISTENT,Information Technology
+NIFTY IT,TCS,Information Technology
+NIFTY IT,TECHM,Information Technology
+NIFTY IT,WIPRO,Information Technology
+NIFTY PHARMA,ABBOTINDIA,Healthcare
+NIFTY PHARMA,AJANTPHARM,Healthcare
+NIFTY PHARMA,ALKEM,Healthcare
+NIFTY PHARMA,AUROPHARMA,Healthcare
+NIFTY PHARMA,BIOCON,Healthcare
+NIFTY PHARMA,CIPLA,Healthcare
+NIFTY PHARMA,DIVISLAB,Healthcare
+NIFTY PHARMA,DRREDDY,Healthcare
+NIFTY PHARMA,GLAND,Healthcare
+NIFTY PHARMA,GLENMARK,Healthcare
+NIFTY PHARMA,IPCALAB,Healthcare
+NIFTY PHARMA,LAURUSLABS,Healthcare
+NIFTY PHARMA,LUPIN,Healthcare
+NIFTY PHARMA,MANKIND,Healthcare
+NIFTY PHARMA,PPLPHARMA,Healthcare
+NIFTY PHARMA,SAILIFE,Healthcare
+NIFTY PHARMA,SUNPHARMA,Healthcare
+NIFTY PHARMA,TORNTPHARM,Healthcare
+NIFTY PHARMA,WOCKPHARMA,Healthcare
+NIFTY PHARMA,ZYDUSLIFE,Healthcare
+NIFTY AUTO,ASHOKLEY,Capital Goods
+NIFTY AUTO,BAJAJ-AUTO,Automobile and Auto Components
+NIFTY AUTO,BHARATFORG,Automobile and Auto Components
+NIFTY AUTO,BOSCHLTD,Automobile and Auto Components
+NIFTY AUTO,EICHERMOT,Automobile and Auto Components
+NIFTY AUTO,HEROMOTOCO,Automobile and Auto Components
+NIFTY AUTO,HYUNDAI,Automobile and Auto Components
+NIFTY AUTO,M&M,Automobile and Auto Components
+NIFTY AUTO,MARUTI,Automobile and Auto Components
+NIFTY AUTO,MOTHERSON,Automobile and Auto Components
+NIFTY AUTO,SONACOMS,Automobile and Auto Components
+NIFTY AUTO,TVSMOTOR,Automobile and Auto Components
+NIFTY AUTO,TMPV,Automobile and Auto Components
+NIFTY AUTO,TIINDIA,Automobile and Auto Components
+NIFTY AUTO,UNOMINDA,Automobile and Auto Components
+NIFTY FMCG,BRITANNIA,Fast Moving Consumer Goods
+NIFTY FMCG,COLPAL,Fast Moving Consumer Goods
+NIFTY FMCG,DABUR,Fast Moving Consumer Goods
+NIFTY FMCG,GODFRYPHLP,Fast Moving Consumer Goods
+NIFTY FMCG,GODREJCP,Fast Moving Consumer Goods
+NIFTY FMCG,HINDUNILVR,Fast Moving Consumer Goods
+NIFTY FMCG,ITC,Fast Moving Consumer Goods
+NIFTY FMCG,MARICO,Fast Moving Consumer Goods
+NIFTY FMCG,NESTLEIND,Fast Moving Consumer Goods
+NIFTY FMCG,PATANJALI,Fast Moving Consumer Goods
+NIFTY FMCG,RADICO,Fast Moving Consumer Goods
+NIFTY FMCG,TATACONSUM,Fast Moving Consumer Goods
+NIFTY FMCG,UBL,Fast Moving Consumer Goods
+NIFTY FMCG,UNITDSPR,Fast Moving Consumer Goods
+NIFTY FMCG,VBL,Fast Moving Consumer Goods
+NIFTY METAL,APLAPOLLO,Capital Goods
+NIFTY METAL,ADANIENT,Metals & Mining
+NIFTY METAL,HINDALCO,Metals & Mining
+NIFTY METAL,HINDCOPPER,Metals & Mining
+NIFTY METAL,HINDZINC,Metals & Mining
+NIFTY METAL,JSWSTEEL,Metals & Mining
+NIFTY METAL,JSL,Metals & Mining
+NIFTY METAL,JINDALSTEL,Metals & Mining
+NIFTY METAL,LLOYDSME,Metals & Mining
+NIFTY METAL,NMDC,Metals & Mining
+NIFTY METAL,NATIONALUM,Metals & Mining
+NIFTY METAL,SAIL,Metals & Mining
+NIFTY METAL,TATASTEEL,Metals & Mining
+NIFTY METAL,VAML,Metals & Mining
+NIFTY METAL,VEDL,Metals & Mining
+NIFTY REALTY,ABREL,Realty
+NIFTY REALTY,ANANTRAJ,Realty
+NIFTY REALTY,BRIGADE,Realty
+NIFTY REALTY,DLF,Realty
+NIFTY REALTY,GODREJPROP,Realty
+NIFTY REALTY,LODHA,Realty
+NIFTY REALTY,OBEROIRLTY,Realty
+NIFTY REALTY,PHOENIXLTD,Realty
+NIFTY REALTY,PRESTIGE,Realty
+NIFTY REALTY,SOBHA,Realty
+NIFTY ENERGY,ABB,Capital Goods
+NIFTY ENERGY,ADANIENSOL,Power
+NIFTY ENERGY,ADANIGREEN,Power
+NIFTY ENERGY,ADANIPOWER,Power
+NIFTY ENERGY,ATGL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,AEGISLOG,Oil Gas & Consumable Fuels
+NIFTY ENERGY,BHEL,Capital Goods
+NIFTY ENERGY,BPCL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,CESC,Power
+NIFTY ENERGY,CGPOWER,Capital Goods
+NIFTY ENERGY,CASTROLIND,Oil Gas & Consumable Fuels
+NIFTY ENERGY,COALINDIA,Oil Gas & Consumable Fuels
+NIFTY ENERGY,GAIL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,GVT&D,Capital Goods
+NIFTY ENERGY,HINDPETRO,Oil Gas & Consumable Fuels
+NIFTY ENERGY,POWERINDIA,Capital Goods
+NIFTY ENERGY,IOC,Oil Gas & Consumable Fuels
+NIFTY ENERGY,IGL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,INOXWIND,Capital Goods
+NIFTY ENERGY,JSWENERGY,Power
+NIFTY ENERGY,JPPOWER,Power
+NIFTY ENERGY,MGL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,NHPC,Power
+NIFTY ENERGY,NLCINDIA,Power
+NIFTY ENERGY,NTPCGREEN,Power
+NIFTY ENERGY,NTPC,Power
+NIFTY ENERGY,NAVA,Power
+NIFTY ENERGY,ONGC,Oil Gas & Consumable Fuels
+NIFTY ENERGY,OIL,Oil Gas & Consumable Fuels
+NIFTY ENERGY,PETRONET,Oil Gas & Consumable Fuels
+NIFTY ENERGY,POWERGRID,Power
+NIFTY ENERGY,RELIANCE,Oil Gas & Consumable Fuels
+NIFTY ENERGY,RPOWER,Power
+NIFTY ENERGY,ENRIN,Capital Goods
+NIFTY ENERGY,SIEMENS,Capital Goods
+NIFTY ENERGY,SUZLON,Capital Goods
+NIFTY ENERGY,TDPOWERSYS,Capital Goods
+NIFTY ENERGY,TATAPOWER,Power
+NIFTY ENERGY,THERMAX,Capital Goods
+NIFTY ENERGY,TORNTPOWER,Power
+NIFTY MEDIA,DBCORP,Media Entertainment & Publication
+NIFTY MEDIA,MPSLTD,Media Entertainment & Publication
+NIFTY MEDIA,NAZARA,Media Entertainment & Publication
+NIFTY MEDIA,NETWORK18,Media Entertainment & Publication
+NIFTY MEDIA,PVRINOX,Media Entertainment & Publication
+NIFTY MEDIA,PFOCUS,Media Entertainment & Publication
+NIFTY MEDIA,SAREGAMA,Media Entertainment & Publication
+NIFTY MEDIA,SUNTV,Media Entertainment & Publication
+NIFTY MEDIA,TIPSMUSIC,Media Entertainment & Publication
+NIFTY MEDIA,ZEEL,Media Entertainment & Publication
+NIFTY PSU BANK,BANKBARODA,Financial Services
+NIFTY PSU BANK,BANKINDIA,Financial Services
+NIFTY PSU BANK,MAHABANK,Financial Services
+NIFTY PSU BANK,CANBK,Financial Services
+NIFTY PSU BANK,CENTRALBK,Financial Services
+NIFTY PSU BANK,INDIANB,Financial Services
+NIFTY PSU BANK,IOB,Financial Services
+NIFTY PSU BANK,PSB,Financial Services
+NIFTY PSU BANK,PNB,Financial Services
+NIFTY PSU BANK,SBIN,Financial Services
+NIFTY PSU BANK,UCOBANK,Financial Services
+NIFTY PSU BANK,UNIONBANK,Financial Services
+NIFTY PRIVATE BANK,AXISBANK,Financial Services
+NIFTY PRIVATE BANK,BANDHANBNK,Financial Services
+NIFTY PRIVATE BANK,FEDERALBNK,Financial Services
+NIFTY PRIVATE BANK,HDFCBANK,Financial Services
+NIFTY PRIVATE BANK,ICICIBANK,Financial Services
+NIFTY PRIVATE BANK,IDFCFIRSTB,Financial Services
+NIFTY PRIVATE BANK,INDUSINDBK,Financial Services
+NIFTY PRIVATE BANK,KOTAKBANK,Financial Services
+NIFTY PRIVATE BANK,RBLBANK,Financial Services
+NIFTY PRIVATE BANK,YESBANK,Financial Services
+NIFTY CONSUMER DURABLES,AMBER,Consumer Durables
+NIFTY CONSUMER DURABLES,BATAINDIA,Consumer Durables
+NIFTY CONSUMER DURABLES,BLUESTARCO,Consumer Durables
+NIFTY CONSUMER DURABLES,CROMPTON,Consumer Durables
+NIFTY CONSUMER DURABLES,DIXON,Consumer Durables
+NIFTY CONSUMER DURABLES,HAVELLS,Consumer Durables
+NIFTY CONSUMER DURABLES,KAJARIACER,Consumer Durables
+NIFTY CONSUMER DURABLES,KALYANKJIL,Consumer Durables
+NIFTY CONSUMER DURABLES,LGEINDIA,Consumer Durables
+NIFTY CONSUMER DURABLES,PGEL,Consumer Durables
+NIFTY CONSUMER DURABLES,THANGAMAYL,Consumer Durables
+NIFTY CONSUMER DURABLES,TITAN,Consumer Durables
+NIFTY CONSUMER DURABLES,VOLTAS,Consumer Durables
+NIFTY CONSUMER DURABLES,WHIRLPOOL,Consumer Durables
+NIFTY OIL & GAS,ATGL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,AEGISLOG,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,AEGISVOPAK,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,BPCL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,CASTROLIND,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,CHENNPETRO,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,GAIL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,HINDPETRO,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,IOC,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,IGL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,MGL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,ONGC,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,OIL,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,PETRONET,Oil Gas & Consumable Fuels
+NIFTY OIL & GAS,RELIANCE,Oil Gas & Consumable Fuels
+NIFTY HEALTHCARE INDEX,ABBOTINDIA,Healthcare
+NIFTY HEALTHCARE INDEX,ALKEM,Healthcare
+NIFTY HEALTHCARE INDEX,APOLLOHOSP,Healthcare
+NIFTY HEALTHCARE INDEX,AUROPHARMA,Healthcare
+NIFTY HEALTHCARE INDEX,BIOCON,Healthcare
+NIFTY HEALTHCARE INDEX,CIPLA,Healthcare
+NIFTY HEALTHCARE INDEX,DIVISLAB,Healthcare
+NIFTY HEALTHCARE INDEX,DRREDDY,Healthcare
+NIFTY HEALTHCARE INDEX,FORTIS,Healthcare
+NIFTY HEALTHCARE INDEX,GLAND,Healthcare
+NIFTY HEALTHCARE INDEX,GLENMARK,Healthcare
+NIFTY HEALTHCARE INDEX,IPCALAB,Healthcare
+NIFTY HEALTHCARE INDEX,KIMS,Healthcare
+NIFTY HEALTHCARE INDEX,LAURUSLABS,Healthcare
+NIFTY HEALTHCARE INDEX,LUPIN,Healthcare
+NIFTY HEALTHCARE INDEX,MANKIND,Healthcare
+NIFTY HEALTHCARE INDEX,MAXHEALTH,Healthcare
+NIFTY HEALTHCARE INDEX,SUNPHARMA,Healthcare
+NIFTY HEALTHCARE INDEX,TORNTPHARM,Healthcare
+NIFTY HEALTHCARE INDEX,ZYDUSLIFE,Healthcare
+NIFTY 500,360ONE,Financial Services
+NIFTY 500,ABB,Capital Goods
+NIFTY 500,ACC,Construction Materials
+NIFTY 500,ACMESOLAR,Power
+NIFTY 500,AIAENG,Capital Goods
+NIFTY 500,APLAPOLLO,Capital Goods
+NIFTY 500,AUBANK,Financial Services
+NIFTY 500,AWL,Fast Moving Consumer Goods
+NIFTY 500,AADHARHFC,Financial Services
+NIFTY 500,AARTIIND,Chemicals
+NIFTY 500,AAVAS,Financial Services
+NIFTY 500,ABBOTINDIA,Healthcare
+NIFTY 500,ACE,Capital Goods
+NIFTY 500,ACUTAAS,Healthcare
+NIFTY 500,ADANIENSOL,Power
+NIFTY 500,ADANIENT,Metals & Mining
+NIFTY 500,ADANIGREEN,Power
+NIFTY 500,ADANIPORTS,Services
+NIFTY 500,ADANIPOWER,Power
+NIFTY 500,ATGL,Oil Gas & Consumable Fuels
+NIFTY 500,ABCAPITAL,Financial Services
+NIFTY 500,ABREL,Realty
+NIFTY 500,ABSLAMC,Financial Services
+NIFTY 500,CPPLUS,Capital Goods
+NIFTY 500,AEGISLOG,Oil Gas & Consumable Fuels
+NIFTY 500,AEGISVOPAK,Oil Gas & Consumable Fuels
+NIFTY 500,AETHER,Chemicals
+NIFTY 500,AFCONS,Construction
+NIFTY 500,AFFLE,Information Technology
+NIFTY 500,AJANTPHARM,Healthcare
+NIFTY 500,ALKEM,Healthcare
+NIFTY 500,ABDL,Fast Moving Consumer Goods
+NIFTY 500,ARE&M,Automobile and Auto Components
+NIFTY 500,AMBER,Consumer Durables
+NIFTY 500,AMBUJACEM,Construction Materials
+NIFTY 500,ANANDRATHI,Financial Services
+NIFTY 500,ANANTRAJ,Realty
+NIFTY 500,ANGELONE,Financial Services
+NIFTY 500,ANTHEM,Healthcare
+NIFTY 500,ANURAS,Chemicals
+NIFTY 500,APARINDS,Capital Goods
+NIFTY 500,APOLLOHOSP,Healthcare
+NIFTY 500,APOLLOTYRE,Automobile and Auto Components
+NIFTY 500,APTUS,Financial Services
+NIFTY 500,ASAHIINDIA,Automobile and Auto Components
+NIFTY 500,ASHOKLEY,Capital Goods
+NIFTY 500,ASIANPAINT,Consumer Durables
+NIFTY 500,ASTERDM,Healthcare
+NIFTY 500,ASTRAL,Capital Goods
+NIFTY 500,ATHERENERG,Automobile and Auto Components
+NIFTY 500,ATUL,Chemicals
+NIFTY 500,AUROPHARMA,Healthcare
+NIFTY 500,AIIL,Financial Services
+NIFTY 500,AVANTIFEED,Fast Moving Consumer Goods
+NIFTY 500,DMART,Consumer Services
+NIFTY 500,AXISBANK,Financial Services
+NIFTY 500,AZAD,Capital Goods
+NIFTY 500,BEML,Capital Goods
+NIFTY 500,BLS,Consumer Services
+NIFTY 500,BSE,Financial Services
+NIFTY 500,BAGMANE,Realty
+NIFTY 500,BAJAJ-AUTO,Automobile and Auto Components
+NIFTY 500,BAJFINANCE,Financial Services
+NIFTY 500,BAJAJFINSV,Financial Services
+NIFTY 500,BAJAJHLDNG,Financial Services
+NIFTY 500,BAJAJHFL,Financial Services
+NIFTY 500,BALKRISIND,Automobile and Auto Components
+NIFTY 500,BALRAMCHIN,Fast Moving Consumer Goods
+NIFTY 500,BANDHANBNK,Financial Services
+NIFTY 500,BANKBARODA,Financial Services
+NIFTY 500,BANKINDIA,Financial Services
+NIFTY 500,MAHABANK,Financial Services
+NIFTY 500,BATAINDIA,Consumer Durables
+NIFTY 500,BELRISE,Automobile and Auto Components
+NIFTY 500,BERGEPAINT,Consumer Durables
+NIFTY 500,BHARATCOAL,Oil Gas & Consumable Fuels
+NIFTY 500,BDL,Capital Goods
+NIFTY 500,BEL,Capital Goods
+NIFTY 500,BHARATFORG,Automobile and Auto Components
+NIFTY 500,BHEL,Capital Goods
+NIFTY 500,BPCL,Oil Gas & Consumable Fuels
+NIFTY 500,BHARTIARTL,Telecommunication
+NIFTY 500,BHARTIHEXA,Telecommunication
+NIFTY 500,GROWW,Financial Services
+NIFTY 500,BIOCON,Healthcare
+NIFTY 500,BSOFT,Information Technology
+NIFTY 500,BBOX,Information Technology
+NIFTY 500,BLUESTARCO,Consumer Durables
+NIFTY 500,BOSCHLTD,Automobile and Auto Components
+NIFTY 500,FIRSTCRY,Consumer Services
+NIFTY 500,BRIGADE,Realty
+NIFTY 500,BRITANNIA,Fast Moving Consumer Goods
+NIFTY 500,BIRET,Realty
+NIFTY 500,CCL,Fast Moving Consumer Goods
+NIFTY 500,CESC,Power
+NIFTY 500,CGPOWER,Capital Goods
+NIFTY 500,CIEINDIA,Automobile and Auto Components
+NIFTY 500,CRISIL,Financial Services
+NIFTY 500,CANFINHOME,Financial Services
+NIFTY 500,CANBK,Financial Services
+NIFTY 500,CANHLIFE,Financial Services
+NIFTY 500,CAPLIPOINT,Healthcare
+NIFTY 500,CGCL,Financial Services
+NIFTY 500,CARBORUNIV,Capital Goods
+NIFTY 500,CARTRADE,Consumer Services
+NIFTY 500,CASTROLIND,Oil Gas & Consumable Fuels
+NIFTY 500,CEATLTD,Automobile and Auto Components
+NIFTY 500,CEMPRO,Construction
+NIFTY 500,CENTRALBK,Financial Services
+NIFTY 500,CDSL,Financial Services
+NIFTY 500,CMPDI,Services
+NIFTY 500,CHAMBLFERT,Chemicals
+NIFTY 500,CHENNPETRO,Oil Gas & Consumable Fuels
+NIFTY 500,CHOICEIN,Financial Services
+NIFTY 500,CHOLAHLDNG,Financial Services
+NIFTY 500,CHOLAFIN,Financial Services
+NIFTY 500,CIPLA,Healthcare
+NIFTY 500,CUB,Financial Services
+NIFTY 500,CLEANMAX,Power
+NIFTY 500,CLEAN,Chemicals
+NIFTY 500,COALINDIA,Oil Gas & Consumable Fuels
+NIFTY 500,COCHINSHIP,Capital Goods
+NIFTY 500,COFORGE,Information Technology
+NIFTY 500,COHANCE,Healthcare
+NIFTY 500,COLPAL,Fast Moving Consumer Goods
+NIFTY 500,CAMS,Financial Services
+NIFTY 500,CONCORDBIO,Healthcare
+NIFTY 500,CONCOR,Services
+NIFTY 500,COROMANDEL,Chemicals
+NIFTY 500,CRAFTSMAN,Automobile and Auto Components
+NIFTY 500,CREDITACC,Financial Services
+NIFTY 500,CROMPTON,Consumer Durables
+NIFTY 500,CUMMINSIND,Capital Goods
+NIFTY 500,CUPID,Fast Moving Consumer Goods
+NIFTY 500,CYIENT,Information Technology
+NIFTY 500,DLF,Realty
+NIFTY 500,DOMS,Fast Moving Consumer Goods
+NIFTY 500,DABUR,Fast Moving Consumer Goods
+NIFTY 500,DALBHARAT,Construction Materials
+NIFTY 500,DATAPATTNS,Capital Goods
+NIFTY 500,DEEPAKFERT,Chemicals
+NIFTY 500,DEEPAKNTR,Chemicals
+NIFTY 500,DELHIVERY,Services
+NIFTY 500,DEVYANI,Consumer Services
+NIFTY 500,DIVISLAB,Healthcare
+NIFTY 500,DIXON,Consumer Durables
+NIFTY 500,LALPATHLAB,Healthcare
+NIFTY 500,DRREDDY,Healthcare
+NIFTY 500,EIDPARRY,Fast Moving Consumer Goods
+NIFTY 500,EIHOTEL,Consumer Services
+NIFTY 500,EMBASSY,Realty
+NIFTY 500,EICHERMOT,Automobile and Auto Components
+NIFTY 500,ELECON,Capital Goods
+NIFTY 500,ELGIEQUIP,Capital Goods
+NIFTY 500,EMAMILTD,Fast Moving Consumer Goods
+NIFTY 500,EMCURE,Healthcare
+NIFTY 500,EMMVEE,Capital Goods
+NIFTY 500,ENDURANCE,Automobile and Auto Components
+NIFTY 500,ENGINERSIN,Construction
+NIFTY 500,ESCORTS,Capital Goods
+NIFTY 500,ETERNAL,Consumer Services
+NIFTY 500,EXIDEIND,Automobile and Auto Components
+NIFTY 500,NYKAA,Consumer Services
+NIFTY 500,FEDERALBNK,Financial Services
+NIFTY 500,FACT,Chemicals
+NIFTY 500,FINCABLES,Capital Goods
+NIFTY 500,FSL,Services
+NIFTY 500,FIVESTAR,Financial Services
+NIFTY 500,FORCEMOT,Automobile and Auto Components
+NIFTY 500,FORTIS,Healthcare
+NIFTY 500,FRACTAL,Information Technology
+NIFTY 500,GAIL,Oil Gas & Consumable Fuels
+NIFTY 500,GVT&D,Capital Goods
+NIFTY 500,GMRAIRPORT,Services
+NIFTY 500,GABRIEL,Automobile and Auto Components
+NIFTY 500,GALLANTT,Capital Goods
+NIFTY 500,GRSE,Capital Goods
+NIFTY 500,GICRE,Financial Services
+NIFTY 500,GILLETTE,Fast Moving Consumer Goods
+NIFTY 500,GLAND,Healthcare
+NIFTY 500,GLAXO,Healthcare
+NIFTY 500,GLENMARK,Healthcare
+NIFTY 500,MEDANTA,Healthcare
+NIFTY 500,GPIL,Capital Goods
+NIFTY 500,GODFRYPHLP,Fast Moving Consumer Goods
+NIFTY 500,GODREJCP,Fast Moving Consumer Goods
+NIFTY 500,GODREJIND,Diversified
+NIFTY 500,GODREJPROP,Realty
+NIFTY 500,GRANULES,Healthcare
+NIFTY 500,GRAPHITE,Capital Goods
+NIFTY 500,GRASIM,Construction Materials
+NIFTY 500,GRAVITA,Metals & Mining
+NIFTY 500,GESHIP,Services
+NIFTY 500,FLUOROCHEM,Chemicals
+NIFTY 500,GMDCLTD,Metals & Mining
+NIFTY 500,HBLENGINE,Capital Goods
+NIFTY 500,HCLTECH,Information Technology
+NIFTY 500,HDBFS,Financial Services
+NIFTY 500,HDFCAMC,Financial Services
+NIFTY 500,HDFCBANK,Financial Services
+NIFTY 500,HDFCLIFE,Financial Services
+NIFTY 500,HEGAM,Capital Goods
+NIFTY 500,HFCL,Telecommunication
+NIFTY 500,HAVELLS,Consumer Durables
+NIFTY 500,HEROMOTOCO,Automobile and Auto Components
+NIFTY 500,HEXT,Information Technology
+NIFTY 500,HSCL,Chemicals
+NIFTY 500,HINDALCO,Metals & Mining
+NIFTY 500,HAL,Capital Goods
+NIFTY 500,HINDCOPPER,Metals & Mining
+NIFTY 500,HINDPETRO,Oil Gas & Consumable Fuels
+NIFTY 500,HINDUNILVR,Fast Moving Consumer Goods
+NIFTY 500,HINDZINC,Metals & Mining
+NIFTY 500,POWERINDIA,Capital Goods
+NIFTY 500,HOMEFIRST,Financial Services
+NIFTY 500,HONASA,Fast Moving Consumer Goods
+NIFTY 500,HONAUT,Capital Goods
+NIFTY 500,HUDCO,Financial Services
+NIFTY 500,HYUNDAI,Automobile and Auto Components
+NIFTY 500,ICICIBANK,Financial Services
+NIFTY 500,ICICILIFE,Financial Services
+NIFTY 500,ICICIGI,Financial Services
+NIFTY 500,ICICIAMC,Financial Services
+NIFTY 500,IDBI,Financial Services
+NIFTY 500,IDFCFIRSTB,Financial Services
+NIFTY 500,IFCI,Financial Services
+NIFTY 500,IIFL,Financial Services
+NIFTY 500,INOXINDIA,Capital Goods
+NIFTY 500,IRB,Construction
+NIFTY 500,IRCON,Construction
+NIFTY 500,ITCHOTELS,Consumer Services
+NIFTY 500,ITC,Fast Moving Consumer Goods
+NIFTY 500,ITI,Telecommunication
+NIFTY 500,INDIACEM,Construction Materials
+NIFTY 500,INDIAMART,Consumer Services
+NIFTY 500,INDIANB,Financial Services
+NIFTY 500,IEX,Financial Services
+NIFTY 500,INDHOTEL,Consumer Services
+NIFTY 500,IOC,Oil Gas & Consumable Fuels
+NIFTY 500,IOB,Financial Services
+NIFTY 500,IRCTC,Consumer Services
+NIFTY 500,IRFC,Financial Services
+NIFTY 500,IREDA,Financial Services
+NIFTY 500,IGL,Oil Gas & Consumable Fuels
+NIFTY 500,INDUSTOWER,Telecommunication
+NIFTY 500,INDUSINDBK,Financial Services
+NIFTY 500,NAUKRI,Consumer Services
+NIFTY 500,INFY,Information Technology
+NIFTY 500,INOXWIND,Capital Goods
+NIFTY 500,INTELLECT,Information Technology
+NIFTY 500,INDIGO,Services
+NIFTY 500,IGIL,Services
+NIFTY 500,IKS,Information Technology
+NIFTY 500,IPCALAB,Healthcare
+NIFTY 500,JKCEMENT,Construction Materials
+NIFTY 500,JBMA,Automobile and Auto Components
+NIFTY 500,JKTYRE,Automobile and Auto Components
+NIFTY 500,JMFINANCIL,Financial Services
+NIFTY 500,JSWCEMENT,Construction Materials
+NIFTY 500,JSWENERGY,Power
+NIFTY 500,JSWINFRA,Services
+NIFTY 500,JSWSTEEL,Metals & Mining
+NIFTY 500,JAINREC,Metals & Mining
+NIFTY 500,JPPOWER,Power
+NIFTY 500,J&KBANK,Financial Services
+NIFTY 500,JINDALSAW,Capital Goods
+NIFTY 500,JSL,Metals & Mining
+NIFTY 500,JINDALSTEL,Metals & Mining
+NIFTY 500,JIOFIN,Financial Services
+NIFTY 500,JUBLFOOD,Consumer Services
+NIFTY 500,JUBLINGREA,Chemicals
+NIFTY 500,JWL,Capital Goods
+NIFTY 500,JYOTICNC,Capital Goods
+NIFTY 500,KPRMILL,Textiles
+NIFTY 500,KEI,Capital Goods
+NIFTY 500,KPITTECH,Information Technology
+NIFTY 500,KSB,Capital Goods
+NIFTY 500,KAJARIACER,Consumer Durables
+NIFTY 500,KPIL,Construction
+NIFTY 500,KALYANKJIL,Consumer Durables
+NIFTY 500,KARURVYSYA,Financial Services
+NIFTY 500,KAYNES,Capital Goods
+NIFTY 500,KEC,Construction
+NIFTY 500,KFINTECH,Financial Services
+NIFTY 500,KIRLOSBROS,Capital Goods
+NIFTY 500,KIRLOSENG,Capital Goods
+NIFTY 500,KOTAKBANK,Financial Services
+NIFTY 500,KIMS,Healthcare
+NIFTY 500,LTF,Financial Services
+NIFTY 500,LTTS,Information Technology
+NIFTY 500,LGEINDIA,Consumer Durables
+NIFTY 500,LICHSGFIN,Financial Services
+NIFTY 500,LTFOODS,Fast Moving Consumer Goods
+NIFTY 500,LTM,Information Technology
+NIFTY 500,LT,Construction
+NIFTY 500,LAURUSLABS,Healthcare
+NIFTY 500,LEMONTREE,Consumer Services
+NIFTY 500,LENSKART,Consumer Services
+NIFTY 500,LICI,Financial Services
+NIFTY 500,LINDEINDIA,Chemicals
+NIFTY 500,LLOYDSME,Metals & Mining
+NIFTY 500,LODHA,Realty
+NIFTY 500,LUPIN,Healthcare
+NIFTY 500,MMTC,Services
+NIFTY 500,MRF,Automobile and Auto Components
+NIFTY 500,MTARTECH,Capital Goods
+NIFTY 500,MGL,Oil Gas & Consumable Fuels
+NIFTY 500,M&MFIN,Financial Services
+NIFTY 500,M&M,Automobile and Auto Components
+NIFTY 500,MANAPPURAM,Financial Services
+NIFTY 500,MRPL,Oil Gas & Consumable Fuels
+NIFTY 500,MANKIND,Healthcare
+NIFTY 500,MARICO,Fast Moving Consumer Goods
+NIFTY 500,MARUTI,Automobile and Auto Components
+NIFTY 500,MFSL,Financial Services
+NIFTY 500,MAXHEALTH,Healthcare
+NIFTY 500,MAZDOCK,Capital Goods
+NIFTY 500,MEESHO,Consumer Services
+NIFTY 500,MINDACORP,Automobile and Auto Components
+NIFTY 500,MSUMI,Automobile and Auto Components
+NIFTY 500,MOTILALOFS,Financial Services
+NIFTY 500,MPHASIS,Information Technology
+NIFTY 500,MCX,Financial Services
+NIFTY 500,MUTHOOTFIN,Financial Services
+NIFTY 500,NATCOPHARM,Healthcare
+NIFTY 500,NBCC,Construction
+NIFTY 500,NCC,Construction
+NIFTY 500,NHPC,Power
+NIFTY 500,NLCINDIA,Power
+NIFTY 500,NMDC,Metals & Mining
+NIFTY 500,NSLNISP,Metals & Mining
+NIFTY 500,NTPCGREEN,Power
+NIFTY 500,NTPC,Power
+NIFTY 500,NH,Healthcare
+NIFTY 500,NATIONALUM,Metals & Mining
+NIFTY 500,NAVA,Power
+NIFTY 500,NAVINFLUOR,Chemicals
+NIFTY 500,NESTLEIND,Fast Moving Consumer Goods
+NIFTY 500,NETWEB,Information Technology
+NIFTY 500,NEULANDLAB,Healthcare
+NIFTY 500,NAM-INDIA,Financial Services
+NIFTY 500,NUVAMA,Financial Services
+NIFTY 500,NUVOCO,Construction Materials
+NIFTY 500,OBEROIRLTY,Realty
+NIFTY 500,ONGC,Oil Gas & Consumable Fuels
+NIFTY 500,OIL,Oil Gas & Consumable Fuels
+NIFTY 500,OLAELEC,Automobile and Auto Components
+NIFTY 500,OLECTRA,Automobile and Auto Components
+NIFTY 500,PAYTM,Financial Services
+NIFTY 500,ONESOURCE,Healthcare
+NIFTY 500,OFSS,Information Technology
+NIFTY 500,POLICYBZR,Financial Services
+NIFTY 500,PCBL,Chemicals
+NIFTY 500,PGEL,Consumer Durables
+NIFTY 500,PIIND,Chemicals
+NIFTY 500,PNBHOUSING,Financial Services
+NIFTY 500,PTCIL,Capital Goods
+NIFTY 500,PVRINOX,Media Entertainment & Publication
+NIFTY 500,PAGEIND,Textiles
+NIFTY 500,PARADEEP,Chemicals
+NIFTY 500,PATANJALI,Fast Moving Consumer Goods
+NIFTY 500,PERSISTENT,Information Technology
+NIFTY 500,PETRONET,Oil Gas & Consumable Fuels
+NIFTY 500,PHOENIXLTD,Realty
+NIFTY 500,PWL,Consumer Services
+NIFTY 500,PIDILITIND,Chemicals
+NIFTY 500,PINELABS,Financial Services
+NIFTY 500,PIRAMALFIN,Financial Services
+NIFTY 500,PPLPHARMA,Healthcare
+NIFTY 500,POLYMED,Healthcare
+NIFTY 500,POLYCAB,Capital Goods
+NIFTY 500,POONAWALLA,Financial Services
+NIFTY 500,PFC,Financial Services
+NIFTY 500,POWERGRID,Power
+NIFTY 500,PREMIERENE,Capital Goods
+NIFTY 500,PRESTIGE,Realty
+NIFTY 500,PFOCUS,Media Entertainment & Publication
+NIFTY 500,PRIVISCL,Chemicals
+NIFTY 500,PNB,Financial Services
+NIFTY 500,RRKABEL,Capital Goods
+NIFTY 500,RBLBANK,Financial Services
+NIFTY 500,RECLTD,Financial Services
+NIFTY 500,RHIM,Capital Goods
+NIFTY 500,RITES,Construction
+NIFTY 500,RADICO,Fast Moving Consumer Goods
+NIFTY 500,RVNL,Construction
+NIFTY 500,RAILTEL,Telecommunication
+NIFTY 500,RAINBOW,Healthcare
+NIFTY 500,RKFORGE,Automobile and Auto Components
+NIFTY 500,REDINGTON,Services
+NIFTY 500,RELIANCE,Oil Gas & Consumable Fuels
+NIFTY 500,RPOWER,Power
+NIFTY 500,RUBICON,Healthcare
+NIFTY 500,SBICARD,Financial Services
+NIFTY 500,SBILIFE,Financial Services
+NIFTY 500,SJVN,Power
+NIFTY 500,SHRIPISTON,Automobile and Auto Components
+NIFTY 500,SRF,Chemicals
+NIFTY 500,SAGILITY,Information Technology
+NIFTY 500,SAILIFE,Healthcare
+NIFTY 500,SAMMAANCAP,Financial Services
+NIFTY 500,MOTHERSON,Automobile and Auto Components
+NIFTY 500,SANSERA,Automobile and Auto Components
+NIFTY 500,SARDAEN,Metals & Mining
+NIFTY 500,SCHAEFFLER,Automobile and Auto Components
+NIFTY 500,SCHNEIDER,Capital Goods
+NIFTY 500,SCI,Services
+NIFTY 500,SHREECEM,Construction Materials
+NIFTY 500,SHRIRAMFIN,Financial Services
+NIFTY 500,SHYAMMETL,Capital Goods
+NIFTY 500,ENRIN,Capital Goods
+NIFTY 500,SIEMENS,Capital Goods
+NIFTY 500,SIGNATURE,Realty
+NIFTY 500,SOBHA,Realty
+NIFTY 500,SOLARINDS,Chemicals
+NIFTY 500,SONACOMS,Automobile and Auto Components
+NIFTY 500,STARHEALTH,Financial Services
+NIFTY 500,SBIN,Financial Services
+NIFTY 500,SAIL,Metals & Mining
+NIFTY 500,STLTECH,Telecommunication
+NIFTY 500,SUMICHEM,Chemicals
+NIFTY 500,SUNPHARMA,Healthcare
+NIFTY 500,SUNTV,Media Entertainment & Publication
+NIFTY 500,SUNDARMFIN,Financial Services
+NIFTY 500,SUPREMEIND,Capital Goods
+NIFTY 500,SUZLON,Capital Goods
+NIFTY 500,SWANCORP,Chemicals
+NIFTY 500,SWIGGY,Consumer Services
+NIFTY 500,SYNGENE,Healthcare
+NIFTY 500,SYRMA,Capital Goods
+NIFTY 500,TBOTEK,Consumer Services
+NIFTY 500,TDPOWERSYS,Capital Goods
+NIFTY 500,TVSMOTOR,Automobile and Auto Components
+NIFTY 500,TATACAP,Financial Services
+NIFTY 500,TATACHEM,Chemicals
+NIFTY 500,TATACOMM,Telecommunication
+NIFTY 500,TCS,Information Technology
+NIFTY 500,TATACONSUM,Fast Moving Consumer Goods
+NIFTY 500,TATAELXSI,Information Technology
+NIFTY 500,TATAINVEST,Financial Services
+NIFTY 500,TMCV,Capital Goods
+NIFTY 500,TMPV,Automobile and Auto Components
+NIFTY 500,TATAPOWER,Power
+NIFTY 500,TATASTEEL,Metals & Mining
+NIFTY 500,TATATECH,Information Technology
+NIFTY 500,TTML,Telecommunication
+NIFTY 500,TECHM,Information Technology
+NIFTY 500,TECHNOE,Construction
+NIFTY 500,TEGA,Capital Goods
+NIFTY 500,TEJASNET,Telecommunication
+NIFTY 500,TENNIND,Automobile and Auto Components
+NIFTY 500,THANGAMAYL,Consumer Durables
+NIFTY 500,NIACL,Financial Services
+NIFTY 500,RAMCOCEM,Construction Materials
+NIFTY 500,THERMAX,Capital Goods
+NIFTY 500,TIMKEN,Capital Goods
+NIFTY 500,TITAGARH,Capital Goods
+NIFTY 500,TITAN,Consumer Durables
+NIFTY 500,TORNTPHARM,Healthcare
+NIFTY 500,TORNTPOWER,Power
+NIFTY 500,TARIL,Capital Goods
+NIFTY 500,TRENT,Consumer Services
+NIFTY 500,TRIDENT,Textiles
+NIFTY 500,TRITURBINE,Capital Goods
+NIFTY 500,TIINDIA,Automobile and Auto Components
+NIFTY 500,UCOBANK,Financial Services
+NIFTY 500,UNOMINDA,Automobile and Auto Components
+NIFTY 500,UPL,Chemicals
+NIFTY 500,UTIAMC,Financial Services
+NIFTY 500,ULTRACEMCO,Construction Materials
+NIFTY 500,UNIONBANK,Financial Services
+NIFTY 500,UBL,Fast Moving Consumer Goods
+NIFTY 500,UNITDSPR,Fast Moving Consumer Goods
+NIFTY 500,URBANCO,Consumer Services
+NIFTY 500,USHAMART,Capital Goods
+NIFTY 500,VTL,Textiles
+NIFTY 500,VBL,Fast Moving Consumer Goods
+NIFTY 500,VAML,Metals & Mining
+NIFTY 500,VISL,Metals & Mining
+NIFTY 500,VEDL,Metals & Mining
+NIFTY 500,VOGL,Oil Gas & Consumable Fuels
+NIFTY 500,VEDPOWER,Power
+NIFTY 500,VIJAYA,Healthcare
+NIFTY 500,VMM,Consumer Services
+NIFTY 500,IDEA,Telecommunication
+NIFTY 500,VOLTAS,Consumer Durables
+NIFTY 500,WAAREEENER,Capital Goods
+NIFTY 500,WELCORP,Capital Goods
+NIFTY 500,WELSPUNLIV,Textiles
+NIFTY 500,WHIRLPOOL,Consumer Durables
+NIFTY 500,WIPRO,Information Technology
+NIFTY 500,WOCKPHARMA,Healthcare
+NIFTY 500,YESBANK,Financial Services
+NIFTY 500,ZFCVINDIA,Automobile and Auto Components
+NIFTY 500,ZEEL,Media Entertainment & Publication
+NIFTY 500,ZENTEC,Capital Goods
+NIFTY 500,ZENSARTECH,Information Technology
+NIFTY 500,ZYDUSLIFE,Healthcare
+NIFTY 500,ZYDUSWELL,Fast Moving Consumer Goods
+NIFTY 500,ECLERX,Services
