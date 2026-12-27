@@ -33,6 +33,9 @@ def log(*a):
     print(*a, flush=True)
 
 
+LAST_HTTP = {"code": ""}
+
+
 def curl_get(url, referer="https://www.nseindia.com/", retries=5, delay=4):
     for _ in range(retries):
         try:
@@ -43,6 +46,7 @@ def curl_get(url, referer="https://www.nseindia.com/", retries=5, delay=4):
             out = r.stdout
             if "\n__S__" in out:
                 body, st = out.rsplit("\n__S__", 1)
+                LAST_HTTP["code"] = st.strip() + (" html" if body.lstrip().startswith("<") else "")
                 if st.strip() == "200" and body.strip() and not body.lstrip().startswith("<"):
                     return body
         except Exception:
@@ -89,39 +93,101 @@ def prev_weekday(d):
     return d
 
 
-def find_today():
+# NSE trading holidays (weekdays) jo pakke pata hain. Is list me na ho aur
+# bhavcopy na mile to job ab "holiday" NAHI likhta -- "fetch_failed" likhta
+# hai, aur agla retry run (workflow ke extra crons) data dobara laata hai.
+# 24-12-2026 ki galti: NSE archive ne GitHub runner ko raat bhar data nahi
+# diya, aur job ne asli trading day ko trading_day=false (chhutti) likh diya.
+NSE_HOLIDAYS = {
+    "2026-12-25",   # Christmas
+    "2027-01-26",   # Republic Day
+}
+
+
+def target_date():
     now = datetime.now(IST)
     d = now.date()
+    if STRICT and now.hour < 12:
+        # GitHub ka scheduled run kabhi kai ghante late shuru hota hai (24-12
+        # ka 18:15 wala run 00:45 IST pe chala). Subah 12 baje se pehle ka
+        # STRICT run pichhli shaam ka hi run hai -- us din ko report karo.
+        d = d - timedelta(days=1)
+    return d
+
+
+def already_done(d):
+    """Isi din ka sahi data pehle hi likha ja chuka hai? (retry runs ke liye)"""
+    try:
+        j = json.load(open(os.path.join(OUT_DIR, "latest.json")))
+    except Exception:
+        return False
+    return (j.get("date_iso") == d.strftime("%Y-%m-%d") and j.get("mode") != "push"
+            and (j.get("trading_day") is True and (j.get("week52") or {}).get("ok") is True
+                 or j.get("trading_day") is False and j.get("holiday_reason") == "listed"))
+
+
+def find_today():
+    """Returns (date, rows, status). status: ok / weekend / holiday /
+    holiday_inferred / fetch_failed."""
+    now = datetime.now(IST)
+    d = target_date()
     if STRICT:
-        # BUG FIX: GitHub Actions scheduled triggers can queue and start
-        # late. The cron fires at 18:15 IST, but if the run itself doesn't
-        # actually start until after midnight IST, `now.date()` has already
-        # rolled over to the NEXT calendar day. This job then searches for a
-        # bhavcopy on that future date (which never exists yet), times out,
-        # and silently reports "no trading data" for the wrong date --
-        # quietly skipping the real trading day it was meant to cover.
-        # A STRICT run starting in the early hours (well before NSE's own
-        # bhavcopy publish window) is almost certainly a delayed firing of
-        # the previous evening's job, not a legitimate run for that new day,
-        # so roll back to the trading day it was actually scheduled for.
-        if now.hour < 12:
-            d = d - timedelta(days=1)
+        if d.weekday() >= 5:
+            return d, None, "weekend"
+        if d.strftime("%Y-%m-%d") in NSE_HOLIDAYS:
+            return d, None, "holiday"
         deadline = time.time() + 25 * 60
         while True:
-            rows = get_bhav(d, retries=2) if d.weekday() < 5 else None
+            rows = get_bhav(d, retries=2)
             if rows:
-                return d, rows
-            if d.weekday() >= 5 or time.time() > deadline:
-                return d, None
-            log("bhavcopy not published yet, waiting 60s ...")
+                return d, rows, "ok"
+            if time.time() > deadline:
+                break
+            log("bhavcopy not available yet (http %s), waiting 60s ..." % LAST_HTTP["code"])
             time.sleep(60)
+        # Archive tak pahunch hai bhi ya nahi? Pichhle trading day ki file
+        # aa jaye to archive chal raha hai. Raat 23:00 ke baad bhi aaj ki file
+        # na ho to woh asli chhutti hai (bhavcopy shaam ko hi aa jaati hai).
+        prev = get_bhav(prev_weekday(d), retries=2)
+        late = datetime.now(IST).date() > d or datetime.now(IST).hour >= 23
+        if prev and late:
+            return d, None, "holiday_inferred"
+        log("bhavcopy fetch failed for", d, "(archive reachable: %s, last http %s)"
+            % (bool(prev), LAST_HTTP["code"]))
+        return d, None, "fetch_failed"
     for _ in range(10):
         if d.weekday() < 5:
             rows = get_bhav(d, retries=2)
             if rows:
-                return d, rows
+                return d, rows, "ok"
         d -= timedelta(days=1)
-    return d, None
+    return d, None, "fetch_failed"
+
+
+NIFTY50_SNAPSHOT = os.path.join(OUT_DIR, "nifty50_list.csv")
+
+
+def refresh_nifty50_snapshot():
+    """Intraday breadth paper engine ke liye Nifty 50 list ki saved copy taaza
+    rakho (agar subah NSE list na de to engine is copy se chalta hai)."""
+    for url in (f"{ARCHIVE}/content/indices/ind_nifty50list.csv",
+                "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv"):
+        t = curl_get(url, retries=2)
+        if not t:
+            continue
+        try:
+            syms = [(r.get("Symbol") or "").strip() for r in parse_csv(t)]
+        except Exception:
+            syms = []
+        if len([x for x in syms if x]) < 45:
+            continue
+        old = open(NIFTY50_SNAPSHOT).read() if os.path.exists(NIFTY50_SNAPSHOT) else ""
+        if t.strip() != old.strip():
+            open(NIFTY50_SNAPSHOT, "w").write(t if t.endswith("\n") else t + "\n")
+            log("nifty50 snapshot updated")
+        return True
+    log("nifty50 snapshot refresh failed (old copy kept)")
+    return False
 
 
 # ---------- helpers for numbers ----------
@@ -450,13 +516,41 @@ def lc_uc_screen(days):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     now = datetime.now(IST)
-    d, rows = find_today()
+    refresh_nifty50_snapshot()
+    if STRICT and target_date() == now.date() and (now.hour, now.minute) < (17, 30):
+        # Bahut late chala retry run (12:00-17:30 IST): aaj ki bhavcopy abhi
+        # aati hi nahi, aur kal ka sahi data overwrite nahi karna.
+        log("too early for today's bhavcopy - leaving latest.json as it is")
+        return
+    if STRICT and already_done(target_date()):
+        log("latest.json already has good data for", target_date(), "- nothing to do")
+        return
+    d, rows, status = find_today()
     out_path = os.path.join(OUT_DIR, "latest.json")
     if not rows:
         res = {"date_iso": d.strftime("%Y-%m-%d"), "date_disp": d.strftime("%d-%m-%Y"),
-               "trading_day": False, "generated_at": now.isoformat(), "mode": MODE}
+               "generated_at": now.isoformat(), "mode": MODE, "status": status}
+        if status in ("weekend", "holiday", "holiday_inferred"):
+            res["trading_day"] = False
+            res["holiday_reason"] = {"holiday": "listed", "weekend": "weekend"}.get(
+                status, "inferred: archive reachable, no bhavcopy by 23:00 IST")
+            log("No trading data for", d, "-", status)
+        else:
+            try:
+                old = json.load(open(out_path))
+            except Exception:
+                old = {}
+            if old.get("date_iso") == res["date_iso"] and old.get("trading_day") is True:
+                log("FETCH FAILED for", d, "- keeping the earlier good file for this date")
+                return
+            # Data nahi aaya -- yeh chhutti NAHI hai. trading_day=null rakho
+            # taaki report job ise holiday na samjhe; agla retry run bharega.
+            res["trading_day"] = None
+            res["fetch_failed"] = True
+            res["note"] = ("NSE archive se bhavcopy nahi mili (block/delay). "
+                           "Yeh holiday nahi hai; workflow ka agla retry run data bharega.")
+            log("FETCH FAILED for", d, "- written as fetch_failed (not a holiday)")
         json.dump(res, open(out_path, "w"), indent=1)
-        log("No trading data for", d)
         return
     log("Trading day:", d)
 
@@ -477,7 +571,7 @@ def main():
     prev_date = days[1][0] if len(days) > 1 else None
     res = {
         "date_iso": d.strftime("%Y-%m-%d"), "date_disp": date_disp,
-        "trading_day": True, "generated_at": now.isoformat(), "mode": MODE,
+        "trading_day": True, "status": "ok", "generated_at": now.isoformat(), "mode": MODE,
         "breadth": compute_breadth(eq_today),
         "week52": fetch_52wk(d, rows, prev_date),
         "bulk_deals": fetch_deals(d, "bulk"),

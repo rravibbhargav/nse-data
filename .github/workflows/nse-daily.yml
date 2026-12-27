@@ -2,6 +2,15 @@ name: NSE daily data
 on:
   schedule:
     - cron: '45 12 * * 1-5'   # 18:15 IST, Monday to Friday
+    # Retry runs (added 27-12-2026): GitHub ka cron kai ghante late chalta hai
+    # aur NSE archive kabhi runner ko block karta hai (24-12-2026 dono hua).
+    # Har retry pehle dekhta hai ki latest.json me us din ka sahi data hai ya
+    # nahi -- hai to turant ruk jaata hai, nahi to dobara laata hai. Sab runs
+    # 6:32 AM IST ki report se pehle khatam.
+    - cron: '30 15 * * 1-5'   # 21:00 IST
+    - cron: '0 18 * * 1-5'    # 23:30 IST
+    - cron: '0 21 * * 1-5'    # 02:30 IST (next day; reports previous day)
+    - cron: '15 23 * * 1-5'   # 04:45 IST (next day; reports previous day)
   workflow_dispatch:
   push:
     paths:

@@ -61,47 +61,120 @@ def log(*a):
 ARCHIVE = "https://nsearchives.nseindia.com"
 DHAN_CLIENT = os.environ.get("DHAN_CLIENT_ID", "")
 
-INDEX_FILES = {
-    "NIFTY 50": ("ind_nifty50list.csv",),
-}
+def _looks_like_csv(path, header_word="Symbol"):
+    """NSE block/rate-limit pe CSV ki jagah HTML 'Access Denied' page aata hai
+    (200 bytes se bada). Use asli file maan lena 24-12-2026 ki galti thi."""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            head = f.read(2048)
+    except Exception:
+        return False
+    if head.lstrip().startswith("<") or "<html" in head.lower():
+        return False
+    return header_word.lower() in head.lower()
 
 
-def archive_file(rel, cache_key, retries=8):
+def archive_file(rel, cache_key, retries=8, base=ARCHIVE, header_word="Symbol"):
     """nsearchives se file /tmp me laao; path return karo ('' = fail).
     GitHub Actions ke runner IP ko NSE kabhi-kabhi thodi der block/rate-limit
     karta hai (intermittent), isliye retries zyada aur backoff badhta hua
-    rakha hai -- taaki ek-do second ke blips se pura din ka skip na ho."""
+    rakha hai -- taaki ek-do second ke blips se pura din ka skip na ho.
+    Fix 27-12-2026: sirf asli CSV hi cache/return hoti hai. Pehle block page
+    (HTML) bhi '>200 bytes' maan ke cache ho jaata tha aur har retry wahi
+    kharab file dobara padhta tha -- network pe dobara jaata hi nahi tha."""
     p = f"/tmp/nsearch_{cache_key}"
-    if os.path.exists(p) and os.path.getsize(p) > 200:
-        return p
-    for i in range(retries):
-        subprocess.run(["curl", "-s", "-m", "30", "-o", p, "-A", UA,
-                        "-H", "Referer: https://www.nseindia.com/",
-                        f"{ARCHIVE}{rel}"],
-                       capture_output=True, timeout=45)
-        if os.path.exists(p) and os.path.getsize(p) > 200:
+    if os.path.exists(p):
+        if os.path.getsize(p) > 200 and _looks_like_csv(p, header_word):
             return p
+        os.remove(p)
+    for i in range(retries):
+        r = subprocess.run(["curl", "-s", "-m", "30", "-o", p, "-w", "%{http_code}",
+                            "-A", UA, "-H", "Referer: https://www.nseindia.com/",
+                            f"{base}{rel}"],
+                           capture_output=True, text=True, timeout=45)
+        if (os.path.exists(p) and os.path.getsize(p) > 200
+                and _looks_like_csv(p, header_word)):
+            return p
+        log(f"archive try {i + 1} fail ({base}{rel}) http={r.stdout.strip() or '?'}")
+        if os.path.exists(p):
+            os.remove(p)
         time.sleep(min(3 + i * 2, 15))
-    log("archive fail", rel)
+    log("archive fail", base + rel)
     return ""
 
 
+# Nifty 50 list ke liye 2 online source, phir repo me save ki hui copy.
+# Har successful download data/nifty50_list.csv ko taaza kar deta hai, aur
+# NSE daily job (scripts/nse_daily.py) bhi roz shaam ise refresh karta hai.
+NIFTY50_SNAPSHOT = os.path.join(OUT_DIR, "nifty50_list.csv")
+INDEX_SOURCES = {
+    "NIFTY 50": (
+        (ARCHIVE, "/content/indices/ind_nifty50list.csv"),
+        ("https://www.niftyindices.com", "/IndexConstituent/ind_nifty50list.csv"),
+    ),
+}
+INDEX_SNAPSHOTS = {"NIFTY 50": NIFTY50_SNAPSHOT}
+
+
+def _symbols_from_csv(p):
+    out = []
+    with open(p, newline="", encoding="utf-8", errors="ignore") as f:
+        for row in csv.DictReader(f):
+            row = {(k or "").strip(): v for k, v in row.items()}
+            s = (row.get("Symbol") or row.get("SYMBOL") or "").strip().upper()
+            if s:
+                out.append(s)
+    return out
+
+
+_MEMBERS = {}
+
+
 def index_members(name):
-    """Index ke constituents (symbols). NSE ki published index CSV se."""
-    for fn in INDEX_FILES.get(name, ()):
-        p = archive_file("/content/indices/" + fn, fn)
+    """Index ke constituents (symbols). NSE ki published index CSV se;
+    dono online source fail hon to repo ki saved copy se. Din me ek baar
+    mil jaye to memory me rakh lete hain (09:30 pe dobara download nahi)."""
+    if _MEMBERS.get(name):
+        return _MEMBERS[name]
+    out = _index_members(name)
+    if out:
+        _MEMBERS[name] = out
+    return out
+
+
+def _index_members(name):
+    snap = INDEX_SNAPSHOTS.get(name)
+    for k, (base, rel) in enumerate(INDEX_SOURCES.get(name, ())):
+        p = archive_file(rel, f"{k}_{rel.rsplit('/', 1)[-1]}", retries=3, base=base)
         if not p:
             continue
-        out = []
         try:
-            with open(p, newline="", encoding="utf-8", errors="ignore") as f:
-                for row in csv.DictReader(f):
-                    s = (row.get("Symbol") or row.get("SYMBOL") or "").strip().upper()
-                    if s:
-                        out.append(s)
+            out = _symbols_from_csv(p)
         except Exception as e:
-            log("index csv parse fail", fn, e)
-        if out:
+            log("index csv parse fail", base + rel, e)
+            out = []
+        if len(out) >= 45:
+            if snap:
+                try:
+                    os.makedirs(os.path.dirname(snap), exist_ok=True)
+                    new = open(p, encoding="utf-8", errors="ignore").read()
+                    old = open(snap, encoding="utf-8", errors="ignore").read() \
+                        if os.path.exists(snap) else ""
+                    if new.strip() != old.strip():
+                        open(snap, "w", encoding="utf-8").write(new)
+                        log("index snapshot updated", snap)
+                except Exception as e:
+                    log("index snapshot save fail", e)
+            return out
+        log("index list too short", base + rel, len(out))
+    if snap and os.path.exists(snap):
+        try:
+            out = _symbols_from_csv(snap)
+        except Exception as e:
+            log("index snapshot parse fail", e)
+            out = []
+        if len(out) >= 45:
+            log(f"index list online nahi mili -- saved copy use ki ({snap}, {len(out)} symbols)")
             return out
     log("index list missing", name)
     return []
@@ -211,7 +284,7 @@ def direction_and_picks():
     barabar (same) -> aaj NO TRADE."""
     universe = index_members("NIFTY 50")
     if not universe:
-        log("universe empty: nsearchives se NIFTY 50 list nahi aayi")
+        log("universe empty: NIFTY 50 list na online mili na saved copy")
         return None
     q = dhan_quote(universe)
     if not q:
@@ -558,6 +631,9 @@ def main():
 
     started = datetime.now(IST)
     today = started.date()
+    # 09:30 se pehle hi Nifty 50 list le lo (online ya saved copy), taaki
+    # direction check time pe ho aur NSE ka blip us minute ko na bigaade.
+    log("Nifty 50 list pehle se:", len(index_members("NIFTY 50")), "symbols")
     while True:
         now = datetime.now(IST)
         if (now.hour, now.minute) >= DIRECTION_CHECK_AT:
