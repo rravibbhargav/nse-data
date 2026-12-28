@@ -1,188 +1,188 @@
 {
- "date_iso": "2026-12-24",
- "date_disp": "24-12-2026",
+ "date_iso": "2026-12-28",
+ "date_disp": "28-12-2026",
  "trading_day": true,
  "status": "ok",
- "generated_at": "2026-12-28T11:33:18.520422+05:30",
- "mode": "push",
+ "generated_at": "2026-12-29T04:30:25.205495+05:30",
+ "mode": "schedule",
  "breadth": {
-  "total": 2814,
-  "adv": 1025,
-  "dec": 1751,
-  "unch": 38,
-  "avg_move": -0.31,
+  "total": 2834,
+  "adv": 1030,
+  "dec": 1762,
+  "unch": 42,
+  "avg_move": -0.58,
   "pct_red": 62.2,
-  "ad_ratio": 0.59,
-  "turnover_lakh_cr": 0.93
+  "ad_ratio": 0.58,
+  "turnover_lakh_cr": 0.85
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 55,
-  "lows_count": 194,
+  "highs_count": 51,
+  "lows_count": 274,
   "top_highs": [
    {
     "symbol": "WCART-RE",
-    "pChange": 16.67
-   },
-   {
-    "symbol": "PRISMOYO",
-    "pChange": 14.33
-   },
-   {
-    "symbol": "FINEORG",
-    "pChange": 10.02
-   },
-   {
-    "symbol": "SAICAPI",
-    "pChange": 10.0
+    "pChange": 14.29
    },
    {
     "symbol": "INDTONER",
-    "pChange": 9.16
+    "pChange": 13.09
+   },
+   {
+    "symbol": "MKJEWELS",
+    "pChange": 9.82
+   },
+   {
+    "symbol": "GALAPREC",
+    "pChange": 7.51
+   },
+   {
+    "symbol": "TOTAL",
+    "pChange": 6.43
    }
   ],
   "top_lows": [
    {
-    "symbol": "AIRPRO",
-    "pChange": -17.94
+    "symbol": "GENCON",
+    "pChange": -19.98
    },
    {
-    "symbol": "BABAFP",
-    "pChange": -10.31
+    "symbol": "ACETEC",
+    "pChange": -19.97
    },
    {
-    "symbol": "ISHAN",
-    "pChange": -10.0
+    "symbol": "JAIPURKURT",
+    "pChange": -19.14
    },
    {
-    "symbol": "NARMADA",
-    "pChange": -9.95
+    "symbol": "TIERAMET",
+    "pChange": -10.17
    },
    {
-    "symbol": "MOTISONS",
-    "pChange": -9.94
+    "symbol": "COMSYN",
+    "pChange": -9.99
    }
   ],
-  "effective_for": "24-Dec-2026",
+  "effective_for": "28-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-23",
-   "highs_count": 66,
-   "lows_count": 245
+   "date_iso": "2026-12-24",
+   "highs_count": 61,
+   "lows_count": 201
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 175,
-  "cross_count": 140,
+  "count": 178,
+  "cross_count": 160,
   "items": [
    {
-    "symbol": "TVSSCS",
-    "value_cr": 186.25,
-    "client": "MAHOGANY SINGAPORE COMPANY PTE. LIMITED",
+    "symbol": "TECHNOCRAF",
+    "value_cr": 15.46,
+    "client": "GOVIND JI GUPTA",
+    "side": "BUY",
+    "qty": 345682,
+    "price": 447.14,
+    "cross": false
+   },
+   {
+    "symbol": "ONEPOINT",
+    "value_cr": 14.14,
+    "client": "PRAKSHAAL ENTERPRISE",
     "side": "SELL",
-    "qty": 18114625,
-    "price": 102.82,
-    "cross": false
-   },
-   {
-    "symbol": "ZOTA",
-    "value_cr": 67.15,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 489571,
-    "price": 1371.6,
-    "cross": false
-   },
-   {
-    "symbol": "ZOTA",
-    "value_cr": 67.15,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 489571,
-    "price": 1371.6,
-    "cross": false
-   },
-   {
-    "symbol": "TVSSCS",
-    "value_cr": 30.12,
-    "client": "PELICAN PORTFOLIO SERVICES PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 2901000,
-    "price": 103.81,
-    "cross": false
-   },
-   {
-    "symbol": "SILLVERTON",
-    "value_cr": 27.58,
-    "client": "FINQORA ENTERPRISES PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 3784251,
-    "price": 72.87,
+    "qty": 1845000,
+    "price": 76.63,
     "cross": false
    },
    {
     "symbol": "SHALPAINTS",
-    "value_cr": 26.63,
+    "value_cr": 10.4,
     "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
     "side": "SELL",
-    "qty": 2500000,
-    "price": 106.51,
+    "qty": 900000,
+    "price": 115.53,
     "cross": false
    },
    {
-    "symbol": "APPLCONTNR",
-    "value_cr": 17.95,
-    "client": "RGSL INVESTMENT LVF 1",
+    "symbol": "SHALPAINTS",
+    "value_cr": 10.17,
+    "client": "SEJALBEN RAKESHKUMAR RATHOD",
     "side": "SELL",
-    "qty": 211145,
-    "price": 850.0,
+    "qty": 880000,
+    "price": 115.53,
     "cross": false
    },
    {
-    "symbol": "UJINPHARMA",
-    "value_cr": 15.5,
-    "client": "RGSL INVESTMENT LVF 1",
+    "symbol": "TECHNOCRAF",
+    "value_cr": 8.71,
+    "client": "LRSD CAPITAL PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 933733,
-    "price": 166.0,
+    "qty": 206910,
+    "price": 420.74,
     "cross": false
    },
    {
-    "symbol": "APPLCONTNR",
-    "value_cr": 15.06,
-    "client": "MADHUSILICA PVT.LTD.",
-    "side": "BUY",
-    "qty": 177000,
-    "price": 850.84,
-    "cross": false
-   },
-   {
-    "symbol": "MANAKCOAT",
-    "value_cr": 14.45,
-    "client": "CAPRI GLOBAL VENTURES PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 1030000,
-    "price": 140.32,
-    "cross": false
-   },
-   {
-    "symbol": "HARITIND",
-    "value_cr": 13.87,
-    "client": "ZEAL GLOBAL OPPORTUNITIES FUND",
-    "side": "BUY",
-    "qty": 1216800,
-    "price": 114.0,
-    "cross": false
-   },
-   {
-    "symbol": "MUFIN",
-    "value_cr": 12.29,
-    "client": "VELOCE OPPORTUNITIES FUND - II",
+    "symbol": "MKJEWELS",
+    "value_cr": 6.1,
+    "client": "VEERBHADRA SALES PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 1023451,
-    "price": 120.08,
+    "qty": 300000,
+    "price": 203.29,
+    "cross": false
+   },
+   {
+    "symbol": "MOTISONS",
+    "value_cr": 4.93,
+    "client": "MOTISONS SHARES LIMITED",
+    "side": "BUY",
+    "qty": 6999805,
+    "price": 7.05,
+    "cross": false
+   },
+   {
+    "symbol": "MOMSBELIEF",
+    "value_cr": 3.78,
+    "client": "PANKAJ VASUDEO CHHAPARWAL",
+    "side": "BUY",
+    "qty": 220000,
+    "price": 171.8,
+    "cross": false
+   },
+   {
+    "symbol": "AFIL",
+    "value_cr": 2.56,
+    "client": "SUBHASH PHOOTARMAL RATHOD",
+    "side": "SELL",
+    "qty": 3610808,
+    "price": 7.08,
+    "cross": false
+   },
+   {
+    "symbol": "MOS",
+    "value_cr": 1.98,
+    "client": "NARESH KUMAR BANSAL",
+    "side": "SELL",
+    "qty": 2472000,
+    "price": 8.0,
+    "cross": false
+   },
+   {
+    "symbol": "MOS",
+    "value_cr": 1.96,
+    "client": "PIYUSH VINODRAI PAREKH",
+    "side": "BUY",
+    "qty": 2448000,
+    "price": 8.0,
+    "cross": false
+   },
+   {
+    "symbol": "BONLON",
+    "value_cr": 1.5,
+    "client": "NEETA ANKIT JHAVERI",
+    "side": "BUY",
+    "qty": 500000,
+    "price": 30.0,
     "cross": false
    }
   ]
@@ -190,122 +190,13 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 12,
+  "count": 0,
   "cross_count": 0,
-  "items": [
-   {
-    "symbol": "DIVISLAB",
-    "value_cr": 87.67,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 68025,
-    "price": 12888.0,
-    "cross": false
-   },
-   {
-    "symbol": "DIVISLAB",
-    "value_cr": 87.67,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 68025,
-    "price": 12888.0,
-    "cross": false
-   },
-   {
-    "symbol": "ZOTA",
-    "value_cr": 67.15,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 489571,
-    "price": 1371.6,
-    "cross": false
-   },
-   {
-    "symbol": "ZOTA",
-    "value_cr": 67.15,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 489571,
-    "price": 1371.6,
-    "cross": false
-   },
-   {
-    "symbol": "TITAN",
-    "value_cr": 52.31,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 108905,
-    "price": 4802.9,
-    "cross": false
-   },
-   {
-    "symbol": "TITAN",
-    "value_cr": 52.31,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 108905,
-    "price": 4802.9,
-    "cross": false
-   },
-   {
-    "symbol": "RELIANCE",
-    "value_cr": 41.37,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 337692,
-    "price": 1225.2,
-    "cross": false
-   },
-   {
-    "symbol": "RELIANCE",
-    "value_cr": 41.37,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 337692,
-    "price": 1225.2,
-    "cross": false
-   },
-   {
-    "symbol": "M&MFIN",
-    "value_cr": 32.35,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 1273502,
-    "price": 254.05,
-    "cross": false
-   },
-   {
-    "symbol": "M&MFIN",
-    "value_cr": 32.35,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 1273502,
-    "price": 254.05,
-    "cross": false
-   },
-   {
-    "symbol": "DMART",
-    "value_cr": 31.2,
-    "client": "VALIANT CAPITAL MASTER FUND L P",
-    "side": "BUY",
-    "qty": 91382,
-    "price": 3414.0,
-    "cross": false
-   },
-   {
-    "symbol": "DMART",
-    "value_cr": 31.2,
-    "client": "VALIANT MAURITIUS PARTNERS LIMITED",
-    "side": "SELL",
-    "qty": 91382,
-    "price": 3414.0,
-    "cross": false
-   }
-  ]
+  "items": []
  },
  "price_band": {
   "ok": true,
-  "count": 23,
+  "count": 32,
   "first_run": false,
   "changed": [
    {
@@ -339,7 +230,17 @@
     "new": "5"
    },
    {
+    "symbol": "WCART-RE",
+    "old": "10",
+    "new": "5"
+   },
+   {
     "symbol": "ABINFRA",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "ACETEC",
     "old": "20",
     "new": "10"
    },
@@ -354,6 +255,21 @@
     "new": "10"
    },
    {
+    "symbol": "ARCIIL",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "ARIHANTCAP",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "GENCON",
+    "old": "20",
+    "new": "10"
+   },
+   {
     "symbol": "ISFT",
     "old": "5",
     "new": "10"
@@ -364,6 +280,11 @@
     "new": "10"
    },
    {
+    "symbol": "LEXUS",
+    "old": "20",
+    "new": "10"
+   },
+   {
     "symbol": "MANUGRAPH",
     "old": "5",
     "new": "10"
@@ -371,6 +292,16 @@
    {
     "symbol": "SHALPAINTS",
     "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "SHIVAUM",
+    "old": "20",
+    "new": "10"
+   },
+   {
+    "symbol": "YOGIRAJ",
+    "old": "5",
     "new": "10"
    },
    {
@@ -395,6 +326,11 @@
    },
    {
     "symbol": "SBTAPES",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "SFABTECH",
     "old": "5",
     "new": "20"
    },
@@ -427,7 +363,27 @@
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "15 Dec\u201323 Dec",
-  "matches": []
+  "window": "16 Dec\u201324 Dec",
+  "matches": [
+   {
+    "date": "2026-12-28",
+    "cat": "a",
+    "symbol": "MANAKSTEEL",
+    "band": 5.0,
+    "prev_close": 161.91,
+    "open": 157.0,
+    "high": 170.0,
+    "low": 153.82,
+    "close": 170.0,
+    "uc": 170.0,
+    "dist_pct": 0.0,
+    "deliv_pct": 56.35,
+    "qty": 243955,
+    "turnover_lacs": 388.41,
+    "lc_days": "22 Dec (lock), 23 Dec (lock), 24 Dec (lock)",
+    "lc_count": 3,
+    "window": "16 Dec\u201324 Dec"
+   }
+  ]
  }
 }
