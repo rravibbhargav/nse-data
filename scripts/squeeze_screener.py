@@ -7,7 +7,9 @@ option-squeeze-screener): on a stock CALL option's own 15-min chart, Heikin Ashi
 - premium at the start of the flat is >=60% of the highest daily close in the 5 days before (no crash),
 - premium range inside the flat <= 1.5x (quiet base),
 - then the line lifts and the candle closes above the whole base with volume >= 2.5x the base average.
-Universe: CE, 4-13% OTM, 12-35 days to expiry, premium >=2 and <=1.2% of stock price.
+Universe: Nifty 100 stocks only (28 Dec 2026 - pehle saare F&O stocks the, 1614 contracts,
+jisse har scan 405 s lagta tha aur Dhan rate-limit (805) se baaki engines bhookhe reh jaate the).
+CE, 4-13% OTM, 12-35 days to expiry, premium >=2 and <=1.2% of stock price.
 Alerts: "Squeeze 25" / "Squeeze 40" (both if the flat was 40+). Scans every 15 min 09:45-15:15 IST.
 
 Usage: squeeze_screener.py live
@@ -27,6 +29,7 @@ T0 = time.time()
 MAX_RUN = 5 * 3600 + 25 * 60     # GitHub stops a job at 6 h, so hand over to a fresh job before that
 RESUME = os.environ.get("SQ_RESUME") == "1"
 SIGNALS_CSV = "data/squeeze_signals.csv"
+NIFTY100_SNAPSHOT = "data/nifty100_list.csv"
 COOLDOWN_DAYS = 7
 FOOT = "<i>Private research screener (paper). Not a buy/sell recommendation. No orders placed.</i>"
 log, tg = cs.log, cs.tg
@@ -95,10 +98,38 @@ def check(bars, i):
 
 
 # ---------------------------------------------------------------- universe
+def nifty100():
+    """Nifty 100 symbols -- NSE archive se, warna repo me saved copy se. set() = dono fail."""
+    syms = [s for s in cs.archive_csv("ind_nifty100list.csv") if s != "SYMBOL"]
+    if len(syms) >= 90:
+        try:
+            with open(NIFTY100_SNAPSHOT, "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["Symbol"])
+                w.writerows([[x] for x in sorted(set(syms))])
+        except Exception as e:
+            log("nifty100 snapshot save fail", e)
+        return set(syms)
+    log("nifty100 online list chhoti/nahi mili", len(syms))
+    try:
+        with open(NIFTY100_SNAPSHOT, newline="", encoding="utf-8", errors="ignore") as f:
+            saved = {(r.get("Symbol") or "").strip().upper() for r in csv.DictReader(f)}
+        saved.discard("")
+        log("nifty100 saved copy use ki", len(saved))
+        return saved
+    except Exception as e:
+        log("nifty100 saved copy bhi nahi mili", e)
+        return set()
+
+
 def contracts(day):
     """Live CE contracts 4-13% OTM, 12-35 DTE. -> list of dict(sym, sid, exp, strike, lot, spot)."""
     eqmap = cs.scrip()[0]
     lots = cs.scrip()[1]
+    univ = nifty100()
+    if not univ:
+        log("universe empty: Nifty 100 list na online mili na saved copy")
+        return []
     rows = []
     with open("/tmp/dhan_scrip.csv", newline="", encoding="utf-8", errors="ignore") as f:
         for r in csv.DictReader(f):
@@ -106,7 +137,7 @@ def contracts(day):
                     or r.get("SEM_OPTION_TYPE") != "CE":
                 continue
             sym = r["SEM_TRADING_SYMBOL"].split("-")[0].strip()
-            if sym not in lots:
+            if sym not in lots or sym not in univ:
                 continue
             try:
                 exp = dt.date.fromisoformat(r.get("SEM_EXPIRY_DATE", "")[:10])
