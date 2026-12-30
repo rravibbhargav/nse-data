@@ -1,188 +1,188 @@
 {
- "date_iso": "2026-12-29",
- "date_disp": "29-12-2026",
+ "date_iso": "2026-12-30",
+ "date_disp": "30-12-2026",
  "trading_day": true,
  "status": "ok",
- "generated_at": "2026-12-30T01:59:05.687266+05:30",
+ "generated_at": "2026-12-31T01:25:14.294542+05:30",
  "mode": "schedule",
  "breadth": {
-  "total": 2833,
-  "adv": 991,
-  "dec": 1791,
-  "unch": 51,
-  "avg_move": -0.39,
-  "pct_red": 63.2,
-  "ad_ratio": 0.55,
-  "turnover_lakh_cr": 0.9
+  "total": 2834,
+  "adv": 520,
+  "dec": 2278,
+  "unch": 36,
+  "avg_move": -1.81,
+  "pct_red": 80.4,
+  "ad_ratio": 0.23,
+  "turnover_lakh_cr": 1.5
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 55,
-  "lows_count": 262,
+  "highs_count": 53,
+  "lows_count": 459,
   "top_highs": [
    {
     "symbol": "CAMLIN-RE1",
-    "pChange": 50.0
+    "pChange": 33.33
    },
    {
-    "symbol": "SCPL",
-    "pChange": 13.86
+    "symbol": "UJINPHARMA",
+    "pChange": 19.32
    },
    {
-    "symbol": "SYNCOMF",
-    "pChange": 12.54
+    "symbol": "MASKINVEST",
+    "pChange": 16.74
+   },
+   {
+    "symbol": "KEN",
+    "pChange": 11.23
    },
    {
     "symbol": "WCART-RE",
-    "pChange": 12.5
-   },
-   {
-    "symbol": "BAJAJHCARE",
-    "pChange": 12.01
+    "pChange": 11.11
    }
   ],
   "top_lows": [
    {
-    "symbol": "HIMALAYAN",
-    "pChange": -11.07
+    "symbol": "PATANJALI",
+    "pChange": -23.08
    },
    {
-    "symbol": "COMSYN",
-    "pChange": -10.0
+    "symbol": "JSLL",
+    "pChange": -19.34
    },
    {
-    "symbol": "AGIIL",
-    "pChange": -9.99
+    "symbol": "BLSPOLY",
+    "pChange": -16.31
    },
    {
-    "symbol": "GENCON",
-    "pChange": -9.99
+    "symbol": "ONIDA",
+    "pChange": -13.46
    },
    {
-    "symbol": "PAPADMALJI",
-    "pChange": -9.99
+    "symbol": "ICELCO",
+    "pChange": -11.65
    }
   ],
-  "effective_for": "29-Dec-2026",
+  "effective_for": "30-Dec-2026",
   "prev_day": {
-   "date_iso": "2026-12-28",
+   "date_iso": "2026-12-29",
    "highs_count": 56,
-   "lows_count": 284
+   "lows_count": 263
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 206,
-  "cross_count": 170,
+  "count": 172,
+  "cross_count": 144,
   "items": [
    {
-    "symbol": "HUBTOWN",
-    "value_cr": 19.38,
+    "symbol": "MPIMANIPAL",
+    "value_cr": 246.74,
+    "client": "AMANSA HOLDING PRIVATE LTD.",
+    "side": "BUY",
+    "qty": 9000000,
+    "price": 274.15,
+    "cross": false
+   },
+   {
+    "symbol": "MPIMANIPAL",
+    "value_cr": 246.74,
+    "client": "TOUCHSTONE TRUST SCHEME IV",
+    "side": "SELL",
+    "qty": 9000000,
+    "price": 274.15,
+    "cross": false
+   },
+   {
+    "symbol": "SBC",
+    "value_cr": 41.62,
+    "client": "DESHAM VENTURES LIMITED",
+    "side": "BUY",
+    "qty": 6313661,
+    "price": 65.92,
+    "cross": false
+   },
+   {
+    "symbol": "TFCILTD",
+    "value_cr": 36.03,
+    "client": "SHREYANS SURANA",
+    "side": "BUY",
+    "qty": 2889450,
+    "price": 124.68,
+    "cross": false
+   },
+   {
+    "symbol": "SUPREET",
+    "value_cr": 33.78,
+    "client": "NEGEN CAPITAL SERVICES PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 2125741,
+    "price": 158.9,
+    "cross": false
+   },
+   {
+    "symbol": "JSLL",
+    "value_cr": 19.46,
+    "client": "OREGANO LIFE PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 871000,
+    "price": 223.47,
+    "cross": false
+   },
+   {
+    "symbol": "SUPREET",
+    "value_cr": 9.95,
+    "client": "RGSL INVESTMENT LVF 1",
+    "side": "SELL",
+    "qty": 650350,
+    "price": 153.0,
+    "cross": false
+   },
+   {
+    "symbol": "MARSONS",
+    "value_cr": 9.05,
+    "client": "STOCK MANDI PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 930000,
+    "price": 97.32,
+    "cross": false
+   },
+   {
+    "symbol": "SHALPAINTS",
+    "value_cr": 7.79,
     "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
     "side": "SELL",
-    "qty": 1500000,
-    "price": 129.18,
+    "qty": 680390,
+    "price": 114.43,
     "cross": false
    },
    {
-    "symbol": "HUBTOWN",
-    "value_cr": 19.38,
-    "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+    "symbol": "KBUILD",
+    "value_cr": 5.38,
+    "client": "VBCUBE VENTURES FUND",
     "side": "SELL",
-    "qty": 1500000,
-    "price": 129.18,
+    "qty": 387241,
+    "price": 138.99,
     "cross": false
    },
    {
-    "symbol": "HUBTOWN",
-    "value_cr": 16.79,
-    "client": "AVANEESH TRADING PRIVATE LIMITED",
+    "symbol": "KBUILD",
+    "value_cr": 5.38,
+    "client": "VBCUBE VENTURES FUND II",
+    "side": "SELL",
+    "qty": 387299,
+    "price": 138.99,
+    "cross": false
+   },
+   {
+    "symbol": "RICHA",
+    "value_cr": 3.99,
+    "client": "SARVAD INFRABUILD LLP",
     "side": "BUY",
-    "qty": 1300000,
-    "price": 129.18,
-    "cross": false
-   },
-   {
-    "symbol": "ONEPOINT",
-    "value_cr": 13.51,
-    "client": "LANCO KONDAPALLI POWER LIMITED",
-    "side": "SELL",
-    "qty": 1952541,
-    "price": 69.21,
-    "cross": false
-   },
-   {
-    "symbol": "HUBTOWN",
-    "value_cr": 12.14,
-    "client": "CRABEL VINTRADE PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 940000,
-    "price": 129.18,
-    "cross": false
-   },
-   {
-    "symbol": "HUBTOWN",
-    "value_cr": 11.75,
-    "client": "PRAKSHAAL ENTERPRISE",
-    "side": "SELL",
-    "qty": 902000,
-    "price": 130.25,
-    "cross": false
-   },
-   {
-    "symbol": "DOLLAR",
-    "value_cr": 9.6,
-    "client": "DOLLAR HOLDINGS PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 400000,
-    "price": 240.05,
-    "cross": false
-   },
-   {
-    "symbol": "ONEPOINT",
-    "value_cr": 9.2,
-    "client": "GKK CAPITAL MARKETS PRIVATE LIMITED",
-    "side": "BUY",
-    "qty": 1500000,
-    "price": 61.34,
-    "cross": false
-   },
-   {
-    "symbol": "DOLLAR",
-    "value_cr": 8.39,
-    "client": "SALASARJI MERCANTILE LLP",
-    "side": "SELL",
-    "qty": 350000,
-    "price": 239.75,
-    "cross": false
-   },
-   {
-    "symbol": "MKJEWELS",
-    "value_cr": 6.76,
-    "client": "MANUJA GAUTAM SHROFF",
-    "side": "BUY",
-    "qty": 342552,
-    "price": 197.39,
-    "cross": false
-   },
-   {
-    "symbol": "TAC",
-    "value_cr": 5.89,
-    "client": "BIRCHWOOD MULTI STGY FND OPENENDED PCC LTD - BIRCHWOOD GLOBA",
-    "side": "BUY",
-    "qty": 187000,
-    "price": 315.08,
-    "cross": false
-   },
-   {
-    "symbol": "TAC",
-    "value_cr": 5.16,
-    "client": "MINERVA VENTURES FUND",
-    "side": "SELL",
-    "qty": 163800,
-    "price": 315.01,
+    "qty": 570000,
+    "price": 70.0,
     "cross": false
    }
   ]
@@ -190,163 +190,168 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 0,
+  "count": 6,
   "cross_count": 0,
-  "items": []
+  "items": [
+   {
+    "symbol": "GMRAIRPORT",
+    "value_cr": 309.06,
+    "client": "GVL INVESTMENTS PVT. LTD",
+    "side": "BUY",
+    "qty": 34000000,
+    "price": 90.9,
+    "cross": false
+   },
+   {
+    "symbol": "GMRAIRPORT",
+    "value_cr": 309.06,
+    "client": "VARALAKSHMI ENTERPRISES LLP",
+    "side": "SELL",
+    "qty": 34000000,
+    "price": 90.9,
+    "cross": false
+   },
+   {
+    "symbol": "MPIMANIPAL",
+    "value_cr": 246.74,
+    "client": "AMANSA HOLDING PRIVATE LTD.",
+    "side": "BUY",
+    "qty": 9000000,
+    "price": 274.15,
+    "cross": false
+   },
+   {
+    "symbol": "MPIMANIPAL",
+    "value_cr": 246.74,
+    "client": "TOUCHSTONE TRUST SCHEME IV",
+    "side": "SELL",
+    "qty": 9000000,
+    "price": 274.15,
+    "cross": false
+   },
+   {
+    "symbol": "DIVISLAB",
+    "value_cr": 94.92,
+    "client": "SOCIETE GENERALE",
+    "side": "BUY",
+    "qty": 75000,
+    "price": 12655.97,
+    "cross": false
+   },
+   {
+    "symbol": "DIVISLAB",
+    "value_cr": 94.92,
+    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "side": "SELL",
+    "qty": 75000,
+    "price": 12655.97,
+    "cross": false
+   }
+  ]
  },
  "price_band": {
   "ok": true,
-  "count": 21,
+  "count": 11,
   "first_run": false,
   "changed": [
    {
-    "symbol": "AEROPLANE",
+    "symbol": "CLCIND",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "AIRPRO",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "AGIIL",
+    "symbol": "ARCIIL",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "COMSYN",
+    "symbol": "HUBTOWN",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "KCK",
+    "symbol": "MOMSBELIEF",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "MANAKALUCO",
+    "symbol": "SAICAPI",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "MARSONS",
-    "old": "10",
-    "new": "5"
+    "symbol": "ARCOTECH",
+    "old": "5",
+    "new": "10"
    },
    {
-    "symbol": "PAPADMALJI",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "RATNAVEER",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "SHREEJISPG",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "SUNSHINE",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "GCSL",
+    "symbol": "BLSPOLY",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "ONEPOINT",
+    "symbol": "PANORAMA",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "TIJARIA",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "MEHTAHITEC",
+    "symbol": "ACOL",
     "old": "5",
     "new": "20"
    },
    {
-    "symbol": "CUPID",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "GROWW",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "HBLENGINE",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "LENSKART",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "LLOYDSME",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "TDPOWERSYS",
-    "old": "20",
-    "new": "No Band"
-   },
-   {
-    "symbol": "WOCKPHARMA",
-    "old": "20",
-    "new": "No Band"
+    "symbol": "CAMLIN-RE1",
+    "old": "40",
+    "new": "20"
    }
   ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "17 Dec\u201328 Dec",
+  "window": "18 Dec\u201329 Dec",
   "matches": [
    {
-    "date": "2026-12-29",
-    "cat": "a",
-    "symbol": "EMUDHRA",
+    "date": "2026-12-30",
+    "cat": "b",
+    "symbol": "UTLSOLAR",
     "band": 5.0,
-    "prev_close": 590.25,
-    "open": 594.75,
-    "high": 619.75,
-    "low": 593.1,
-    "close": 619.75,
-    "uc": 619.75,
-    "dist_pct": 0.0,
-    "deliv_pct": 72.42,
-    "qty": 141461,
-    "turnover_lacs": 869.86,
-    "lc_days": "17 Dec (lock), 18 Dec (lock), 21 Dec, 23 Dec (lock), 24 Dec (lock), 28 Dec",
-    "lc_count": 6,
-    "window": "17 Dec\u201328 Dec"
+    "prev_close": 269.15,
+    "open": 278.0,
+    "high": 282.6,
+    "low": 258.5,
+    "close": 261.85,
+    "uc": 282.6,
+    "dist_pct": 7.34,
+    "deliv_pct": 44.54,
+    "qty": 458481,
+    "turnover_lacs": 1239.89,
+    "lc_days": "18 Dec (lock), 21 Dec (lock), 22 Dec, 24 Dec",
+    "lc_count": 4,
+    "window": "18 Dec\u201329 Dec"
    },
    {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "cat": "b",
-    "symbol": "QUICKHEAL",
+    "symbol": "EMUDHRA",
     "band": 5.0,
-    "prev_close": 233.39,
-    "open": 226.01,
-    "high": 245.05,
-    "low": 221.73,
-    "close": 240.94,
-    "uc": 245.05,
-    "dist_pct": 1.68,
-    "deliv_pct": 27.72,
-    "qty": 5421388,
-    "turnover_lacs": 12750.64,
-    "lc_days": "18 Dec (lock), 21 Dec, 22 Dec (lock), 23 Dec, 24 Dec (lock), 28 Dec (lock)",
-    "lc_count": 6,
-    "window": "17 Dec\u201328 Dec"
+    "prev_close": 619.75,
+    "open": 635.3,
+    "high": 650.7,
+    "low": 590.0,
+    "close": 597.45,
+    "uc": 650.7,
+    "dist_pct": 8.18,
+    "deliv_pct": 44.3,
+    "qty": 724344,
+    "turnover_lacs": 4526.18,
+    "lc_days": "18 Dec (lock), 21 Dec, 23 Dec (lock), 24 Dec (lock), 28 Dec",
+    "lc_count": 5,
+    "window": "18 Dec\u201329 Dec"
    }
   ]
  }
