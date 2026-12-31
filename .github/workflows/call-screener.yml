@@ -11,9 +11,12 @@ on:
     - cron: '58 3 * * 1-5'   # 09:28 IST (backup; GitHub cron is best effort)
     - cron: '20 4 * * 1-5'   # 09:50 IST (second backup)
   # GitHub cron can run hours late (21 Dec: all three ran after 16:45 IST), so also
-  # start whenever the intraday paper job starts; that job is kicked daily at ~09:15 IST.
+  # start whenever the intraday paper job starts (kicked ~09:15 IST, switched off since
+  # 28 Dec) or the HA-BB option paper run starts (push-kicked ~08:21 IST daily). An early
+  # start waits in its own job until 09:10 IST, so the screener job's 6 h clock still
+  # reaches the 14:45 scan.
   workflow_run:
-    workflows: ["SKT Nifty50 HA-BB intraday paper"]
+    workflows: ["SKT Nifty50 HA-BB intraday paper", "SKT HA-BB option paper"]
     types: [requested]
   push:
     paths:
@@ -36,7 +39,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  wait:
+    # only for the early ~08:21 start; skipped for every other trigger
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Wait until 09:10 IST
+        run: |
+          while [ "$(TZ=Asia/Kolkata date +%H%M)" -lt 0910 ] && [ "$(TZ=Asia/Kolkata date +%H%M)" -ge 0600 ]; do sleep 30; done
+          echo "start $(TZ=Asia/Kolkata date +%H:%M)"
   screener:
+    needs: wait
+    if: ${{ !cancelled() && needs.wait.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

@@ -44,7 +44,7 @@ MAX_SPREAD_PCT = 5.0    # bid-ask spread as % of premium
 MIN_OI_LOTS = 200       # open interest of the picked strike, in lots
 SCAN_START, SCAN_END, SCAN_EVERY = (9, 45), (14, 45), 15
 MAX_SHOW = 6            # names per Telegram message
-CHAIN_GAP = 3.6         # seconds between option-chain calls (Dhan ~1 per 3 s)
+# option-chain calls go out only in this screener's own slots, see scripts/dhan_slots.py
 
 SIGNALS_CSV = "data/call_screener_signals.csv"
 REPLAY_CSV = "data/call_screener_replay.csv"
@@ -110,23 +110,20 @@ def tg(msg):
 
 
 # ---------------------------------------------------------------- Dhan
-_last_chain = [0.0]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dhan_slots  # noqa: E402
 
 
 def dhan(path, body, tries=4):
-    if path.startswith("/optionchain"):
-        gap = CHAIN_GAP - (time.time() - _last_chain[0])
-        if gap > 0:
-            time.sleep(gap)
     d = None
     for i in range(tries):
+        if path.startswith("/optionchain"):
+            dhan_slots.wait("call")
         r = subprocess.run(["curl", "-s", "-m", "45", "-X", "POST", "https://api.dhan.co/v2" + path,
                             "-H", "Content-Type: application/json", "-H", "Accept: application/json",
                             "-H", f"access-token: {TOK}", "-H", f"client-id: {CID}",
                             "--data-binary", json.dumps(body)],
                            capture_output=True, text=True, timeout=60)
-        if path.startswith("/optionchain"):
-            _last_chain[0] = time.time()
         try:
             d = json.loads(r.stdout)
         except Exception:
@@ -380,9 +377,19 @@ def stock_checks(st, px, nifty):
 
 
 # ---------------------------------------------------------------- option filters (live)
+_exp_cache = {}
+
+
 def expiries(sid):
+    # expiry dates don't change during the day: ask Dhan once per stock per run,
+    # which halves this screener's option-chain calls
+    if sid in _exp_cache:
+        return _exp_cache[sid]
     d = dhan("/optionchain/expirylist", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO"})
-    return [dt.date.fromisoformat(x) for x in ((d or {}).get("data") or [])]
+    out = [dt.date.fromisoformat(x) for x in ((d or {}).get("data") or [])]
+    if out:
+        _exp_cache[sid] = out
+    return out
 
 
 def chain(sid, exp):

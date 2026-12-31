@@ -117,33 +117,17 @@ def _mark_auth_fail():
     AUTH_FAIL = True
 
 
-# ---- option-chain pacing shared by every engine on the same Dhan token
-# Dhan allows 1 option-chain request every 3 s. HA-BB (this file) and the Wed
-# strangle (which imports this file) run as separate GitHub jobs at the same
-# time and cannot see each other's calls, so on 28 and 30 Dec their Nifty chain
-# calls collided about once a minute and Dhan answered 805 "Too many requests"
-# (287 times on 30 Dec). They now share the wall clock instead: every minute is
-# cut into 15 slots of 4 s. The Wed strangle owns slot 7 (:28-:32 of each
-# minute); HA-BB uses every slot except 6, 7 and 8, so no two calls from the two
-# engines are ever closer than 4 s, and one engine never calls twice in 4 s.
-CHAIN_SLOT = 4.0
-SLOTS_PER_MIN = 15
-CHAIN_SLOTS = {"habb": [i for i in range(SLOTS_PER_MIN) if i not in (6, 7, 8)],
-               "wed": [7]}
+# ---- option-chain pacing: see scripts/dhan_slots.py (HA-BB, Wed strangle and the
+# call screener each call /optionchain only in their own 4-second slots)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dhan_slots  # noqa: E402
+
 CHAIN_OWNER = "habb"     # wed_strangle_paper.py sets this to "wed"
-_last_slot = [None]
 RATE_HITS = [0]
 
 
 def wait_chain_slot():
-    mine = CHAIN_SLOTS.get(CHAIN_OWNER, CHAIN_SLOTS["habb"])
-    while True:
-        t = time.time()
-        n = int(t // CHAIN_SLOT)
-        if n % SLOTS_PER_MIN in mine and n != _last_slot[0] and t - n * CHAIN_SLOT < 0.5:
-            _last_slot[0] = n
-            return
-        time.sleep(max(0.01, (n + 1) * CHAIN_SLOT - t + 0.02))
+    dhan_slots.wait(CHAIN_OWNER)
 
 
 def _rate_report():
