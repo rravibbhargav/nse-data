@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 os.environ.setdefault("HABB_STATE", "/tmp/habb_unused.json")
 spec = importlib.util.spec_from_file_location("hb", "scripts/ha_bb_option_paper.py")
 hb = importlib.util.module_from_spec(spec); spec.loader.exec_module(hb)
+hb.CHAIN_OWNER = "wed"   # own option-chain slot, so it never collides with HA-BB (see hb.wait_chain_slot)
 now, log, tg = hb.now, hb.log, hb.tg
 
 CAPITAL = 600000; LOTS = 6; LOT = 65; QTY = LOTS * LOT
@@ -156,7 +157,7 @@ def main():
                     close(s, px, net, "EXPIRY"); return
         if time.time() - last_ok > 1800 and not warned:
             tg(f"{TAG}\n⚠️ 30 min se Dhan se bhaav nahi aa raha (token check karein)."); warned = True
-        time.sleep(60)
+        time.sleep(50)   # + the wait for its :28 slot = one MTM check a minute, as before
     save(s)
     if PART == "part2":
         tg(f"{TAG} — din ka MTM {now():%d-%b}\nPosition open (expiry {pos['expiry']}). MTM charges ke baad: ₹{pos['last_mtm']:,}")

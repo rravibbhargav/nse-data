@@ -27,6 +27,7 @@ and 3-min candles are built from those samples.
 
 Env: DHAN_ACCESS_TOKEN, DHAN_CLIENT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 """
+import atexit
 import csv
 import json
 import os
@@ -63,7 +64,7 @@ SELL_EXPIRY_TF_MIN = 1  # Nifty SELL side timeframe on expiry day only (BUY stay
 SELL_RR = 2.0           # sell target 1:2
 SL_BUFFER = 1.0
 TICK = 0.05
-POLL_GAP = 3.6          # seconds between any two option-chain calls (limit ~1 / 3s)
+POLL_GAP = 0.5          # short pause after a chain call; the real spacing is wait_chain_slot()
 LOG_CSV = "data/ha_bb_paper_trades.csv"          # BUY trades
 SELL_CSV = "data/ha_bb_selling_trades.csv"       # SELL (Nifty short) trades, own file
 SELL_HDR = ["date", "symbol", "strike", "opt", "signal_time", "fill_time",
@@ -116,9 +117,51 @@ def _mark_auth_fail():
     AUTH_FAIL = True
 
 
+# ---- option-chain pacing shared by every engine on the same Dhan token
+# Dhan allows 1 option-chain request every 3 s. HA-BB (this file) and the Wed
+# strangle (which imports this file) run as separate GitHub jobs at the same
+# time and cannot see each other's calls, so on 28 and 30 Dec their Nifty chain
+# calls collided about once a minute and Dhan answered 805 "Too many requests"
+# (287 times on 30 Dec). They now share the wall clock instead: every minute is
+# cut into 15 slots of 4 s. The Wed strangle owns slot 7 (:28-:32 of each
+# minute); HA-BB uses every slot except 6, 7 and 8, so no two calls from the two
+# engines are ever closer than 4 s, and one engine never calls twice in 4 s.
+CHAIN_SLOT = 4.0
+SLOTS_PER_MIN = 15
+CHAIN_SLOTS = {"habb": [i for i in range(SLOTS_PER_MIN) if i not in (6, 7, 8)],
+               "wed": [7]}
+CHAIN_OWNER = "habb"     # wed_strangle_paper.py sets this to "wed"
+_last_slot = [None]
+RATE_HITS = [0]
+
+
+def wait_chain_slot():
+    mine = CHAIN_SLOTS.get(CHAIN_OWNER, CHAIN_SLOTS["habb"])
+    while True:
+        t = time.time()
+        n = int(t // CHAIN_SLOT)
+        if n % SLOTS_PER_MIN in mine and n != _last_slot[0] and t - n * CHAIN_SLOT < 0.5:
+            _last_slot[0] = n
+            return
+        time.sleep(max(0.01, (n + 1) * CHAIN_SLOT - t + 0.02))
+
+
+def _rate_report():
+    if RATE_HITS[0]:
+        log("Dhan rate-limit (805) replies this run:", RATE_HITS[0])
+    else:
+        log("Dhan rate-limit (805) replies this run: 0")
+
+
+atexit.register(_rate_report)
+
+
 def dhan(path, body, retries=3):
     data = json.dumps(body)
+    is_chain = path.startswith("/optionchain")
     for i in range(retries):
+        if is_chain:
+            wait_chain_slot()
         try:
             r = subprocess.run(
                 ["curl", "-s", "-m", "30", "-X", "POST",
@@ -134,7 +177,11 @@ def dhan(path, body, retries=3):
                 log("api failed", path, str(d)[:140])
                 if "808" in str(d.get("data", "")) or "Authentication Failed" in str(d):
                     _mark_auth_fail()
-                time.sleep(4)
+                if "805" in str(d.get("data", "")) or "Too many" in str(d):
+                    RATE_HITS[0] += 1
+                    time.sleep(4 * (i + 1))     # back off longer each time, then the next free slot
+                else:
+                    time.sleep(4)
                 continue
             return d
         except Exception as e:
