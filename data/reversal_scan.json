@@ -1,7 +1,7 @@
 {
- "date_iso": "2026-12-31",
- "date_disp": "31 Dec 2026",
- "generated_at": "2026-12-31T19:09:17+05:30",
+ "date_iso": "2027-01-01",
+ "date_disp": "01 Jan 2027",
+ "generated_at": "2027-01-01T19:09:22+05:30",
  "params": {
   "MIN_PRICE": 100.0,
   "MIN_MCAP_CR": 1000.0,

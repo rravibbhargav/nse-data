@@ -113,3 +113,5 @@ date,symbol,industry,score,close,chg_pct,entry,sl,risk_pct,t1,t2,vol_ratio,rsi,a
 2026-12-30,SONACOMS,Automobile and Auto Components,69.3,1034.0,2.38,1034.0,961.4,7.02,1142.9,1215.5,2.85,68.9,28.2,12.5,16.4,5.7,0.0,195.1,True,"20D breakout, near 52W high, tight base 5.7%, vol 2.8x, RS +16.4%"
 2026-12-30,TORNTPHARM,Healthcare,46.1,5187.5,0.73,5187.5,5028.5,3.07,5426.0,5585.0,1.52,60.3,37.5,0.2,4.1,5.8,-2.5,151.8,False,"near 52W high, tight base 5.8%, vol 1.5x, RS +4.1%"
 2026-12-30,BAJFINANCE,Financial Services,45.6,1115.4,2.3,1115.4,1043.6,6.44,1223.1,1294.9,2.17,58.9,22.5,1.6,5.5,6.4,-5.2,669.4,True,"20D breakout, tight base 6.4%, vol 2.2x, RS +5.5%"
+2027-01-01,EICHERMOT,Automobile and Auto Components,70.9,8846.0,4.25,8846.0,8247.0,6.77,9744.5,10343.5,3.25,74.5,38.5,9.2,11.0,3.4,-0.8,310.2,True,"20D breakout, near 52W high, tight base 3.4%, vol 3.3x, RS +11.0%"
+2027-01-01,MEESHO,Consumer Services,56.9,289.15,4.03,289.15,260.0,10.08,332.87,362.02,2.69,72.4,32.1,11.8,13.6,10.7,-2.5,315.8,True,"20D breakout, near 52W high, vol 2.7x, RS +13.6%"
