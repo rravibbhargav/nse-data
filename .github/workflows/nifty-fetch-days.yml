@@ -18,12 +18,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Fetch
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           DAYS: ${{ github.event.inputs.days }}
         run: python3 scripts/nifty_fetch_days.py
       - name: Save

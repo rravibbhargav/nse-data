@@ -31,6 +31,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # always latest data, so the "already sent" check sees earlier runs
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -50,7 +57,7 @@ jobs:
           FORCE: ${{ inputs.force }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
         run: python3 scripts/reversal_scanner.py
       - name: Save results
         run: |

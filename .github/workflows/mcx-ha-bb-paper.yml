@@ -32,12 +32,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Run engine until 17:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 1700
@@ -68,6 +75,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -78,7 +92,7 @@ jobs:
 
       - name: Run engine until 18:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 1800
@@ -109,6 +123,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -119,7 +140,7 @@ jobs:
 
       - name: Run engine until 19:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 1900
@@ -150,6 +171,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -160,7 +188,7 @@ jobs:
 
       - name: Run engine until 20:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 2000
@@ -191,6 +219,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -201,7 +236,7 @@ jobs:
 
       - name: Run engine until 21:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 2100
@@ -232,6 +267,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -242,7 +284,7 @@ jobs:
 
       - name: Run engine until 22:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 2200
@@ -273,6 +315,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -283,7 +332,7 @@ jobs:
 
       - name: Run engine until 23:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 2300
@@ -314,6 +363,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -324,7 +380,7 @@ jobs:
 
       - name: Run engine until 24:00 IST
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/mcx_ha_bb_paper.py segment 2400

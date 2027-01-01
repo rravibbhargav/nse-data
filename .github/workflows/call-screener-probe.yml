@@ -12,7 +12,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - name: Probe
         env:
-          DHAN_ACCESS_TOKEN: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
         run: python3 scripts/call_screener_probe.py

@@ -8,15 +8,30 @@ on:
     paths:
       - '.github/kick-token-probe'
   workflow_dispatch:
+    inputs:
+      force_generate:
+        description: '1 = make a fresh token from Dhan (TOTP) and share it for today'
+        default: '1'
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v4
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          force_generate: ${{ inputs.force_generate }}
       - name: Check token
         env:
-          T: ${{ secrets.DHAN_ACCESS_TOKEN }}
+          T: ${{ env.DHAN_ACCESS_TOKEN }}
         run: |
           python3 - <<'PY'
           import os, json, base64, urllib.request, urllib.error

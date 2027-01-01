@@ -1,0 +1,36 @@
+name: Dhan access token
+description: >
+  Gives the job a working DHAN_ACCESS_TOKEN without daily manual updates.
+  Order: today's shared token (encrypted in data/dhan_token.enc) -> the
+  DHAN_ACCESS_TOKEN secret -> a fresh token from Dhan (client id + PIN + TOTP).
+  Only one run generates per day (claim via the contents API), because Dhan
+  allows just 5 active tokens. Never fails the job: worst case the old secret is used.
+inputs:
+  client_id:
+    required: false
+  pin:
+    required: false
+  totp_secret:
+    required: false
+  fallback_token:
+    required: false
+  force_generate:
+    description: '1 = skip shared/secret tokens and generate a fresh one (testing)'
+    required: false
+    default: ''
+  github_token:
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Get Dhan token
+      shell: bash
+      env:
+        DT_CLIENT_ID: ${{ inputs.client_id }}
+        DT_PIN: ${{ inputs.pin }}
+        DT_TOTP: ${{ inputs.totp_secret }}
+        DT_FALLBACK: ${{ inputs.fallback_token }}
+        DT_FORCE: ${{ inputs.force_generate }}
+        DT_GH_TOKEN: ${{ inputs.github_token }}
+      run: python3 "$GITHUB_ACTION_PATH/dhan_token.py"
