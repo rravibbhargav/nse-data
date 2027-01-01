@@ -1,188 +1,188 @@
 {
- "date_iso": "2026-12-31",
- "date_disp": "31-12-2026",
+ "date_iso": "2027-01-01",
+ "date_disp": "01-01-2027",
  "trading_day": true,
  "status": "ok",
- "generated_at": "2027-01-01T01:44:59.853431+05:30",
+ "generated_at": "2027-01-02T02:01:02.774104+05:30",
  "mode": "schedule",
  "breadth": {
-  "total": 2837,
-  "adv": 1892,
-  "dec": 917,
-  "unch": 28,
+  "total": 2834,
+  "adv": 1810,
+  "dec": 995,
+  "unch": 29,
   "avg_move": 0.71,
-  "pct_red": 32.3,
-  "ad_ratio": 2.06,
-  "turnover_lakh_cr": 0.91
+  "pct_red": 35.1,
+  "ad_ratio": 1.82,
+  "turnover_lakh_cr": 0.73
  },
  "week52": {
   "ok": true,
   "source": "archive",
-  "highs_count": 43,
-  "lows_count": 368,
+  "highs_count": 53,
+  "lows_count": 144,
   "top_highs": [
    {
-    "symbol": "CAMLIN-RE1",
-    "pChange": 25.0
+    "symbol": "UJINPHARMA",
+    "pChange": 15.52
+   },
+   {
+    "symbol": "BIRLAPREC",
+    "pChange": 9.38
    },
    {
     "symbol": "WCART-RE",
-    "pChange": 10.0
+    "pChange": 9.09
    },
    {
-    "symbol": "SCPL",
-    "pChange": 9.57
+    "symbol": "CGVAK",
+    "pChange": 9.04
    },
    {
-    "symbol": "HALDYNGL",
-    "pChange": 7.24
-   },
-   {
-    "symbol": "KEN",
-    "pChange": 6.98
+    "symbol": "SAAKSHI",
+    "pChange": 8.26
    }
   ],
   "top_lows": [
    {
-    "symbol": "MCLOUD",
-    "pChange": -19.98
+    "symbol": "AONESTEELS",
+    "pChange": -20.0
    },
    {
-    "symbol": "NAVKARURB",
-    "pChange": -14.49
+    "symbol": "MKEXIM",
+    "pChange": -13.86
    },
    {
-    "symbol": "INFOMEDIA",
-    "pChange": -12.04
+    "symbol": "BLSPOLY",
+    "pChange": -10.0
    },
    {
-    "symbol": "BLBLIMITED",
-    "pChange": -11.75
+    "symbol": "YOGIRAJ",
+    "pChange": -10.0
    },
    {
-    "symbol": "AVONMORE",
-    "pChange": -11.61
+    "symbol": "ARCOTECH",
+    "pChange": -9.96
    }
   ],
-  "effective_for": "31-Dec-2026",
+  "effective_for": "01-Jan-2027",
   "prev_day": {
-   "date_iso": "2026-12-30",
-   "highs_count": 56,
-   "lows_count": 464
+   "date_iso": "2026-12-31",
+   "highs_count": 43,
+   "lows_count": 368
   }
  },
  "bulk_deals": {
   "ok": true,
   "source": "archive",
-  "count": 161,
-  "cross_count": 132,
+  "count": 168,
+  "cross_count": 150,
   "items": [
    {
-    "symbol": "KLBRENG-B",
-    "value_cr": 61.98,
-    "client": "CARNELIAN ASSET MANAGEMENT & ADVISORS PRIVATE LIMITED A/C CA",
+    "symbol": "BLUESTONE",
+    "value_cr": 462.11,
+    "client": "MIH INVESTMENTS ONE B.V.",
+    "side": "SELL",
+    "qty": 6080438,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "SHREEJISPG",
+    "value_cr": 119.61,
+    "client": "XL ENERGY LIMITED",
     "side": "BUY",
-    "qty": 1542999,
-    "price": 401.67,
+    "qty": 1804906,
+    "price": 662.67,
     "cross": false
    },
    {
-    "symbol": "AEROPLANE",
-    "value_cr": 30.75,
-    "client": "SSPL SECURITIES PRIVATE LIMITED",
+    "symbol": "BLUESTONE",
+    "value_cr": 98.8,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 1600000,
-    "price": 192.18,
+    "qty": 1300000,
+    "price": 760.0,
     "cross": false
    },
    {
-    "symbol": "KLBRENG-B",
-    "value_cr": 22.48,
-    "client": "KHIVRAJ MOTORS PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 560608,
-    "price": 401.0,
-    "cross": false
-   },
-   {
-    "symbol": "KLBRENG-B",
-    "value_cr": 19.74,
-    "client": "CARNELIAN MUTUAL FUND",
+    "symbol": "BLUESTONE",
+    "value_cr": 70.0,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 484409,
-    "price": 407.52,
+    "qty": 921053,
+    "price": 760.0,
     "cross": false
    },
    {
-    "symbol": "CCAVENUE",
-    "value_cr": 19.25,
-    "client": "ARTHKUMBH VENTURES LLP",
-    "side": "SELL",
-    "qty": 1800000,
-    "price": 106.97,
+    "symbol": "STYLEBAAZA",
+    "value_cr": 43.7,
+    "client": "XL ENERGY LIMITED",
+    "side": "BUY",
+    "qty": 1000000,
+    "price": 436.95,
     "cross": false
    },
    {
-    "symbol": "JSLL",
-    "value_cr": 17.5,
-    "client": "OREGANO LIFE PRIVATE LIMITED",
-    "side": "SELL",
-    "qty": 709000,
-    "price": 246.82,
+    "symbol": "AONESTEELS",
+    "value_cr": 32.24,
+    "client": "HDFC MUTUAL FUND",
+    "side": "BUY",
+    "qty": 1000000,
+    "price": 322.45,
     "cross": false
    },
    {
-    "symbol": "HUBTOWN",
-    "value_cr": 10.85,
-    "client": "SETU SECURITIES PVT LTD",
-    "side": "SELL",
-    "qty": 894050,
-    "price": 121.33,
-    "cross": false
-   },
-   {
-    "symbol": "KLBRENG-B",
-    "value_cr": 10.52,
+    "symbol": "STYLEBAAZA",
+    "value_cr": 19.66,
     "client": "EVERDELIVER LOGISTICS PRIVATE LIMITED",
+    "side": "BUY",
+    "qty": 450000,
+    "price": 436.95,
+    "cross": false
+   },
+   {
+    "symbol": "STYLEBAAZA",
+    "value_cr": 17.48,
+    "client": "INTENSIVE SOFTSHARE PRIVATE LIMITED",
     "side": "SELL",
-    "qty": 262213,
-    "price": 401.13,
+    "qty": 400000,
+    "price": 436.95,
     "cross": false
    },
    {
-    "symbol": "UJINPHARMA",
-    "value_cr": 10.45,
-    "client": "NIRAJ RAJNIKANT SHAH",
-    "side": "BUY",
-    "qty": 550000,
-    "price": 189.92,
-    "cross": false
-   },
-   {
-    "symbol": "SHALPAINTS",
-    "value_cr": 10.17,
-    "client": "SEJALBEN RAKESHKUMAR RATHOD",
-    "side": "BUY",
-    "qty": 880000,
-    "price": 115.61,
-    "cross": false
-   },
-   {
-    "symbol": "PRAKASH",
-    "value_cr": 8.3,
-    "client": "JINDAL INDIA POWER LIMITED",
-    "side": "BUY",
-    "qty": 920303,
-    "price": 90.21,
-    "cross": false
-   },
-   {
-    "symbol": "PRAKASH",
-    "value_cr": 8.3,
-    "client": "JINDAL POLY FILMS LIMITED",
+    "symbol": "TECHNOCRAF",
+    "value_cr": 7.93,
+    "client": "GOVIND JI GUPTA",
     "side": "SELL",
-    "qty": 920303,
-    "price": 90.2,
+    "qty": 229788,
+    "price": 345.23,
+    "cross": false
+   },
+   {
+    "symbol": "JYOTIRES",
+    "value_cr": 6.1,
+    "client": "ARUNA TAPARIA",
+    "side": "SELL",
+    "qty": 69000,
+    "price": 883.94,
+    "cross": false
+   },
+   {
+    "symbol": "MCLOUD",
+    "value_cr": 5.82,
+    "client": "EVELYN MERCHANTS PRIVATE LIMITED",
+    "side": "SELL",
+    "qty": 4000000,
+    "price": 14.56,
+    "cross": false
+   },
+   {
+    "symbol": "JYOTIRES",
+    "value_cr": 5.7,
+    "client": "ASHUTOSH  TAPARIA",
+    "side": "BUY",
+    "qty": 64315,
+    "price": 885.78,
     "cross": false
    }
   ]
@@ -190,245 +190,347 @@
  "block_deals": {
   "ok": true,
   "source": "archive",
-  "count": 5,
+  "count": 17,
   "cross_count": 0,
   "items": [
    {
-    "symbol": "DIVISLAB",
-    "value_cr": 81.74,
-    "client": "SOCIETE GENERALE",
-    "side": "BUY",
-    "qty": 65000,
-    "price": 12575.47,
-    "cross": false
-   },
-   {
-    "symbol": "DIVISLAB",
-    "value_cr": 81.74,
-    "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+    "symbol": "BLUESTONE",
+    "value_cr": 462.11,
+    "client": "MIH INVESTMENTS ONE B.V.",
     "side": "SELL",
-    "qty": 65000,
-    "price": 12575.47,
+    "qty": 6080438,
+    "price": 760.0,
     "cross": false
    },
    {
-    "symbol": "SHADOWFAX",
-    "value_cr": 52.01,
-    "client": "ABHISHEK BANSAL",
-    "side": "SELL",
-    "qty": 1600000,
-    "price": 325.05,
-    "cross": false
-   },
-   {
-    "symbol": "SHADOWFAX",
-    "value_cr": 26.98,
-    "client": "HELIOS MUTUAL FUND",
+    "symbol": "BLUESTONE",
+    "value_cr": 98.8,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 830000,
-    "price": 325.05,
+    "qty": 1300000,
+    "price": 760.0,
     "cross": false
    },
    {
-    "symbol": "SHADOWFAX",
-    "value_cr": 25.03,
-    "client": "AXIS MAX LIFE INSURANCE LIMITED",
+    "symbol": "BLUESTONE",
+    "value_cr": 70.0,
+    "client": "FRANKLIN TEMPLETON MUTUAL FUND",
     "side": "BUY",
-    "qty": 770000,
-    "price": 325.05,
+    "qty": 921053,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 29.25,
+    "client": "MOTILAL OSWAL ASSET MANAGEMENT COMPANY LIMITED",
+    "side": "BUY",
+    "qty": 384885,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL SELECT OPPORTUNITIES FUND SERIES IV",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES I",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES III",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES IV",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES PLUS",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES V",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
+    "cross": false
+   },
+   {
+    "symbol": "BLUESTONE",
+    "value_cr": 25.0,
+    "client": "MOTILAL OSWAL FOUNDERS FUND SERIES VI",
+    "side": "BUY",
+    "qty": 329000,
+    "price": 760.0,
     "cross": false
    }
   ]
  },
  "price_band": {
   "ok": true,
-  "count": 13,
+  "count": 17,
   "first_run": false,
   "changed": [
    {
-    "symbol": "GOLDTECH",
+    "symbol": "AGASTYAEN",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "RAJTV",
+    "old": "5",
+    "new": "2"
+   },
+   {
+    "symbol": "BIRLAPREC",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "HEADSUP",
-    "old": "20",
-    "new": "5"
-   },
-   {
-    "symbol": "LOTUSDEV",
+    "symbol": "GCSL",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "NARMADA",
+    "symbol": "YOGIRAJ",
     "old": "10",
     "new": "5"
    },
    {
-    "symbol": "OSIAHYPER",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "SHIVAUM",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "STYLEBAAZA",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "TGL",
-    "old": "2",
-    "new": "5"
-   },
-   {
-    "symbol": "CYIENTDLM",
+    "symbol": "AONESTEELS",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "MCLOUD",
+    "symbol": "DPEL",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "NAVKARURB",
+    "symbol": "OPTIVALUE",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "PANACHE",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "PRESSTONIC",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "RTSPOWR",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "SBC",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "TFCILTD",
+    "symbol": "TECHNOCRAF",
     "old": "20",
     "new": "10"
    },
    {
-    "symbol": "INOXWIND",
-    "old": "No Band",
+    "symbol": "TNTELE",
+    "old": "5",
+    "new": "10"
+   },
+   {
+    "symbol": "CHAVDA",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "KAYA",
+    "old": "5",
+    "new": "20"
+   },
+   {
+    "symbol": "UGARSUGAR",
+    "old": "5",
     "new": "20"
    }
   ]
  },
  "sector_moves": {},
  "lcuc": {
-  "window": "21 Dec\u201330 Dec",
+  "window": "22 Dec\u201331 Dec",
   "matches": [
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "cat": "b",
-    "symbol": "BODALCHEM",
+    "symbol": "MOMSBELIEF",
     "band": 5.0,
-    "prev_close": 127.47,
-    "open": 128.5,
-    "high": 133.84,
-    "low": 123.2,
-    "close": 133.43,
-    "uc": 133.84,
-    "dist_pct": 0.31,
-    "deliv_pct": 52.6,
-    "qty": 287490,
-    "turnover_lacs": 373.28,
+    "prev_close": 161.4,
+    "open": 162.0,
+    "high": 169.47,
+    "low": 160.97,
+    "close": 169.45,
+    "uc": 169.47,
+    "dist_pct": 0.01,
+    "deliv_pct": 50.21,
+    "qty": 298162,
+    "turnover_lacs": 495.82,
     "lc_days": "30 Dec",
     "lc_count": 1,
-    "window": "21 Dec\u201330 Dec"
+    "window": "22 Dec\u201331 Dec"
    },
    {
-    "date": "2026-12-31",
-    "cat": "b",
-    "symbol": "HLEGLAS",
-    "band": 5.0,
-    "prev_close": 486.6,
-    "open": 499.0,
-    "high": 510.9,
-    "low": 477.05,
-    "close": 507.7,
-    "uc": 510.9,
-    "dist_pct": 0.63,
-    "deliv_pct": 47.81,
-    "qty": 121926,
-    "turnover_lacs": 606.62,
-    "lc_days": "30 Dec",
-    "lc_count": 1,
-    "window": "21 Dec\u201330 Dec"
-   },
-   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "cat": "b",
     "symbol": "EMUDHRA",
     "band": 5.0,
-    "prev_close": 597.45,
-    "open": 614.9,
-    "high": 627.3,
-    "low": 590.0,
-    "close": 619.45,
-    "uc": 627.3,
-    "dist_pct": 1.25,
-    "deliv_pct": 43.99,
-    "qty": 459675,
-    "turnover_lacs": 2814.93,
-    "lc_days": "21 Dec, 23 Dec (lock), 24 Dec (lock), 28 Dec",
-    "lc_count": 4,
-    "window": "21 Dec\u201330 Dec"
+    "prev_close": 619.45,
+    "open": 625.3,
+    "high": 650.4,
+    "low": 625.3,
+    "close": 650.25,
+    "uc": 650.4,
+    "dist_pct": 0.02,
+    "deliv_pct": 49.55,
+    "qty": 453109,
+    "turnover_lacs": 2910.58,
+    "lc_days": "23 Dec (lock), 24 Dec (lock), 28 Dec",
+    "lc_count": 3,
+    "window": "22 Dec\u201331 Dec"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "cat": "b",
-    "symbol": "JSLL",
-    "band": 20.0,
-    "prev_close": 221.4,
-    "open": 228.6,
-    "high": 265.65,
-    "low": 226.6,
-    "close": 261.75,
-    "uc": 265.65,
-    "dist_pct": 1.47,
-    "deliv_pct": 4.57,
-    "qty": 38610798,
-    "turnover_lacs": 96872.85,
+    "symbol": "LOTUSDEV",
+    "band": 5.0,
+    "prev_close": 179.65,
+    "open": 176.3,
+    "high": 188.63,
+    "low": 170.67,
+    "close": 188.42,
+    "uc": 188.63,
+    "dist_pct": 0.11,
+    "deliv_pct": 57.53,
+    "qty": 4026153,
+    "turnover_lacs": 7421.94,
+    "lc_days": "28 Dec, 30 Dec (lock)",
+    "lc_count": 2,
+    "window": "22 Dec\u201331 Dec"
+   },
+   {
+    "date": "2027-01-01",
+    "cat": "b",
+    "symbol": "SETL",
+    "band": 5.0,
+    "prev_close": 502.95,
+    "open": 485.0,
+    "high": 528.05,
+    "low": 480.0,
+    "close": 527.25,
+    "uc": 528.05,
+    "dist_pct": 0.15,
+    "deliv_pct": 45.8,
+    "qty": 353534,
+    "turnover_lacs": 1801.16,
+    "lc_days": "30 Dec (lock), 31 Dec (lock)",
+    "lc_count": 2,
+    "window": "22 Dec\u201331 Dec"
+   },
+   {
+    "date": "2027-01-01",
+    "cat": "b",
+    "symbol": "BODALCHEM",
+    "band": 5.0,
+    "prev_close": 133.43,
+    "open": 132.77,
+    "high": 140.1,
+    "low": 130.19,
+    "close": 137.87,
+    "uc": 140.1,
+    "dist_pct": 1.59,
+    "deliv_pct": 46.92,
+    "qty": 261864,
+    "turnover_lacs": 357.82,
     "lc_days": "30 Dec",
     "lc_count": 1,
-    "window": "21 Dec\u201330 Dec"
+    "window": "22 Dec\u201331 Dec"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "cat": "b",
+    "symbol": "ONIXSOLAR",
+    "band": 5.0,
+    "prev_close": 313.8,
+    "open": 313.9,
+    "high": 329.45,
+    "low": 307.85,
+    "close": 321.1,
+    "uc": 329.45,
+    "dist_pct": 2.53,
+    "deliv_pct": 49.37,
+    "qty": 138490,
+    "turnover_lacs": 448.65,
+    "lc_days": "30 Dec",
+    "lc_count": 1,
+    "window": "22 Dec\u201331 Dec"
+   },
+   {
+    "date": "2027-01-01",
+    "cat": "c",
     "symbol": "AAREYDRUGS",
     "band": 5.0,
-    "prev_close": 111.95,
-    "open": 109.72,
-    "high": 117.54,
-    "low": 108.0,
-    "close": 115.59,
-    "uc": 117.54,
-    "dist_pct": 1.66,
-    "deliv_pct": 66.77,
-    "qty": 170084,
-    "turnover_lacs": 195.0,
+    "prev_close": 115.59,
+    "open": 117.85,
+    "high": 120.0,
+    "low": 112.38,
+    "close": 119.48,
+    "uc": 121.36,
+    "dist_pct": 1.55,
+    "deliv_pct": 62.26,
+    "qty": 136900,
+    "turnover_lacs": 160.95,
     "lc_days": "22 Dec (lock), 23 Dec, 30 Dec",
     "lc_count": 3,
-    "window": "21 Dec\u201330 Dec"
-   },
-   {
-    "date": "2026-12-31",
-    "cat": "c",
-    "symbol": "MOMSBELIEF",
-    "band": 5.0,
-    "prev_close": 154.6,
-    "open": 152.6,
-    "high": 162.3,
-    "low": 148.85,
-    "close": 161.4,
-    "uc": 162.33,
-    "dist_pct": 0.57,
-    "deliv_pct": 32.63,
-    "qty": 275119,
-    "turnover_lacs": 434.59,
-    "lc_days": "30 Dec",
-    "lc_count": 1,
-    "window": "21 Dec\u201330 Dec"
+    "window": "22 Dec\u201331 Dec"
    }
   ]
  }
