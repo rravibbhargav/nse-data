@@ -2,6 +2,8 @@ name: SKT Wed strangle MTM now
 # One-shot, read-only live MTM check of the open Wed strangle paper position.
 on:
   workflow_dispatch:
+    inputs:
+      script: {default: wed_strangle_mtm_now.py}
 permissions:
   contents: read
 jobs:
@@ -23,4 +25,4 @@ jobs:
       - name: Live MTM
         env:
           DHAN_ACCESS_TOKEN: ${{ env.DHAN_ACCESS_TOKEN }}
-        run: python3 scripts/wed_strangle_mtm_now.py
+        run: python3 scripts/${{ inputs.script || 'wed_strangle_mtm_now.py' }}
