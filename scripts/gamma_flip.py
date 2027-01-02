@@ -71,17 +71,22 @@ def bs_gamma(s, k, t, iv, r=0.065):
     return math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) / (s * sig * math.sqrt(t))
 
 
-def run(sym, eq, lots):
-    sid = eq.get(sym)
-    if not sid:
-        return {"symbol": sym, "error": "symbol not found"}
+def get_exps(sid):
     ex = dhan("/optionchain/expirylist", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO"})
     exps = [dt.date.fromisoformat(x) for x in (ex or {}).get("data", [])]
     today = dt.datetime.now(IST).date()
-    exps = [e for e in sorted(exps) if e >= today][:2]
+    return [e for e in sorted(exps) if e >= today][:2]
+
+
+def run(sym, eq, lots, exps=None):
+    sid = eq.get(sym)
+    if not sid:
+        return {"symbol": sym, "error": "symbol not found"}
+    if not exps:
+        exps = get_exps(sid)
     legs, spot, per_exp = [], None, []
     for e in exps:
-        time.sleep(3.5)
+        time.sleep(3.1)
         d = dhan("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO", "Expiry": e.isoformat()})
         data = (d or {}).get("data") or {}
         spot = spot or data.get("last_price")
@@ -152,6 +157,30 @@ def main():
     syms = [s.upper() for s in sys.argv[1:]] or ["POWERGRID"]
     eq, lots = scrip()
     os.makedirs("data/gamma_flip", exist_ok=True)
+    if syms == ["ALL"]:
+        uni = sorted(u for u in lots if u in eq)
+        exps = get_exps(eq[uni[0]]) if uni else []
+        print("universe", len(uni), "expiries", exps, flush=True)
+        rows = []
+        for i, s in enumerate(uni):
+            try:
+                r = run(s, eq, lots, exps)
+            except Exception as e:
+                r = {"symbol": s, "error": type(e).__name__}
+            f = r.get("nearest_flip")
+            sp = r.get("spot")
+            rows.append({"symbol": s, "spot": sp, "flip": f,
+                         "dist_pct": round((sp - f) / f * 100, 2) if (f and sp) else None,
+                         "side": ("ABOVE" if sp > f else "BELOW") if (f and sp) else ("NO FLIP" if sp else "ERROR"),
+                         "regime": r.get("regime"), "gex_cr": r.get("total_gex_now_cr"),
+                         "top_strike": (r.get("top_strikes") or [{}])[0].get("strike"),
+                         "max_call_oi": r.get("max_call_oi_strike"), "max_put_oi": r.get("max_put_oi_strike"),
+                         "error": r.get("error")})
+            print(i + 1, len(uni), rows[-1], flush=True)
+        keys = list(rows[0].keys()) if rows else []
+        with open("data/gamma_flip/ALL_summary.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
+        return
     for s in syms:
         r = run(s, eq, lots)
         with open(f"data/gamma_flip/{s}.json", "w") as f:
