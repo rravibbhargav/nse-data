@@ -3,8 +3,8 @@
  "date_disp": "01-01-2027",
  "trading_day": true,
  "status": "ok",
- "generated_at": "2027-01-02T02:01:02.774104+05:30",
- "mode": "schedule",
+ "generated_at": "2027-01-02T11:43:32.263682+05:30",
+ "mode": "push",
  "breadth": {
   "total": 2834,
   "adv": 1810,
@@ -305,95 +305,9 @@
  },
  "price_band": {
   "ok": true,
-  "count": 17,
+  "count": 0,
   "first_run": false,
-  "changed": [
-   {
-    "symbol": "AGASTYAEN",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "RAJTV",
-    "old": "5",
-    "new": "2"
-   },
-   {
-    "symbol": "BIRLAPREC",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "GCSL",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "YOGIRAJ",
-    "old": "10",
-    "new": "5"
-   },
-   {
-    "symbol": "AONESTEELS",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "DPEL",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "OPTIVALUE",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "PANACHE",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "PRESSTONIC",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "RTSPOWR",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "SBC",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "TECHNOCRAF",
-    "old": "20",
-    "new": "10"
-   },
-   {
-    "symbol": "TNTELE",
-    "old": "5",
-    "new": "10"
-   },
-   {
-    "symbol": "CHAVDA",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "KAYA",
-    "old": "5",
-    "new": "20"
-   },
-   {
-    "symbol": "UGARSUGAR",
-    "old": "5",
-    "new": "20"
-   }
-  ]
+  "changed": []
  },
  "sector_moves": {},
  "lcuc": {
