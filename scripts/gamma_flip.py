@@ -172,34 +172,57 @@ def main():
         uni = sorted(syms[1:]) or sorted(u for u in lots if u in eq)
         exps = get_exps(eq[uni[0]]) if uni else []
         print("universe", len(uni), "expiries", exps, flush=True)
-        rows = []
-        for i, s in enumerate(uni):
-            try:
-                r = run(s, eq, lots, exps)
-            except Exception as e:
-                r = {"symbol": s, "error": type(e).__name__}
+        def row_of(s, r):
             f = r.get("nearest_flip")
             sp = r.get("spot")
-            rows.append({"symbol": s, "spot": sp, "flip": f,
-                         "dist_pct": round((sp - f) / f * 100, 2) if (f and sp) else None,
-                         "side": ("ABOVE" if sp > f else "BELOW") if (f and sp) else ("NO FLIP" if sp else "ERROR"),
-                         "regime": r.get("regime"), "gex_cr": r.get("total_gex_now_cr"),
-                         "top_strike": (r.get("top_strikes") or [{}])[0].get("strike"),
-                         "max_call_oi": r.get("max_call_oi_strike"), "max_put_oi": r.get("max_put_oi_strike"),
-                         "atm_expiry": (r.get("atm") or {}).get("expiry"),
-                         "atm_strike": (r.get("atm") or {}).get("strike"),
-                         "ce_ltp": ((r.get("atm") or {}).get("ce") or {}).get("ltp"),
-                         "ce_oi": ((r.get("atm") or {}).get("ce") or {}).get("oi"),
-                         "ce_iv": ((r.get("atm") or {}).get("ce") or {}).get("iv"),
-                         "pe_ltp": ((r.get("atm") or {}).get("pe") or {}).get("ltp"),
-                         "pe_oi": ((r.get("atm") or {}).get("pe") or {}).get("oi"),
-                         "pe_iv": ((r.get("atm") or {}).get("pe") or {}).get("iv"),
-                         "lot": r.get("lot"),
-                         "error": r.get("error")})
-            print(i + 1, len(uni), rows[-1], flush=True)
+            a = r.get("atm") or {}
+            return {"symbol": s, "spot": sp, "flip": f,
+                    "dist_pct": round((sp - f) / f * 100, 2) if (f and sp) else None,
+                    "side": ("ABOVE" if sp > f else "BELOW") if (f and sp) else ("NO FLIP" if sp else "ERROR"),
+                    "regime": r.get("regime"), "gex_cr": r.get("total_gex_now_cr"),
+                    "top_strike": (r.get("top_strikes") or [{}])[0].get("strike"),
+                    "max_call_oi": r.get("max_call_oi_strike"), "max_put_oi": r.get("max_put_oi_strike"),
+                    "atm_expiry": a.get("expiry"), "atm_strike": a.get("strike"),
+                    "ce_ltp": (a.get("ce") or {}).get("ltp"), "ce_oi": (a.get("ce") or {}).get("oi"),
+                    "ce_iv": (a.get("ce") or {}).get("iv"), "pe_ltp": (a.get("pe") or {}).get("ltp"),
+                    "pe_oi": (a.get("pe") or {}).get("oi"), "pe_iv": (a.get("pe") or {}).get("iv"),
+                    "lot": r.get("lot"), "error": r.get("error")}
+
+        def one(s):
+            try:
+                return row_of(s, run(s, eq, lots, exps))
+            except Exception as e:
+                return row_of(s, {"error": type(e).__name__})
+
+        rows = {}
+        for i, s in enumerate(uni):
+            rows[s] = one(s)
+            print(i + 1, len(uni), rows[s], flush=True)
+        # retry pass: rate-limit failures or missing near-expiry option data
+        for s in [k for k, v in rows.items() if v["side"] == "ERROR" or not v["atm_strike"]]:
+            time.sleep(10)
+            r2 = one(s)
+            if r2["side"] != "ERROR":
+                rows[s] = r2
+            print("retry", rows[s], flush=True)
+        rows = list(rows.values())
+        name = "RETRY" if syms[1:] else "ALL"
         keys = list(rows[0].keys()) if rows else []
-        with open("data/gamma_flip/" + ("WATCH" if syms[1:] else "ALL") + "_summary.csv", "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
+        day = dt.datetime.now(IST).date().isoformat()
+        paths = ["data/gamma_flip/" + name + "_summary.csv"]
+        if name == "ALL":
+            os.makedirs("data/gamma_flip/history", exist_ok=True)
+            paths.append(f"data/gamma_flip/history/ALL_{day}.csv")
+        for pth in paths:
+            with open(pth, "w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
+        if name == "ALL":
+            near = float(os.environ.get("GF_NEAR_PCT", "1.5"))
+            watch = [r for r in rows if r["dist_pct"] is not None and abs(r["dist_pct"]) <= near]
+            watch.sort(key=lambda r: r["dist_pct"])
+            with open("data/gamma_flip/watchlist.json", "w") as fh:
+                json.dump({"asof": day, "near_pct": near, "stocks": watch}, fh, indent=1)
+            print("watchlist", [w["symbol"] for w in watch], flush=True)
         return
     for s in syms:
         r = run(s, eq, lots)

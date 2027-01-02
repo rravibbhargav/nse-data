@@ -1,0 +1,114 @@
+{
+ "asof": "2027-01-02",
+ "near_pct": 1.5,
+ "stocks": [
+  {
+   "symbol": "MAXHEALTH",
+   "spot": 1100.0,
+   "flip": 1114.48,
+   "dist_pct": -1.3
+  },
+  {
+   "symbol": "PETRONET",
+   "spot": 327.7,
+   "flip": 331.6,
+   "dist_pct": -1.18
+  },
+  {
+   "symbol": "LLOYDSME",
+   "spot": 1453.1,
+   "flip": 1468.92,
+   "dist_pct": -1.08
+  },
+  {
+   "symbol": "BRITANNIA",
+   "spot": 4599.0,
+   "flip": 4648.21,
+   "dist_pct": -1.06
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "spot": 2475.0,
+   "flip": 2484.9,
+   "dist_pct": -0.4
+  },
+  {
+   "symbol": "CDSL",
+   "spot": 1341.3,
+   "flip": 1342.02,
+   "dist_pct": -0.05
+  },
+  {
+   "symbol": "WOCKPHARMA",
+   "spot": 2222.0,
+   "flip": 2221.26,
+   "dist_pct": 0.03
+  },
+  {
+   "symbol": "BANKBARODA",
+   "spot": 286.8,
+   "flip": 286.48,
+   "dist_pct": 0.11
+  },
+  {
+   "symbol": "POLYCAB",
+   "spot": 7195.0,
+   "flip": 7181.12,
+   "dist_pct": 0.19
+  },
+  {
+   "symbol": "TIINDIA",
+   "spot": 1969.7,
+   "flip": 1965.14,
+   "dist_pct": 0.23
+  },
+  {
+   "symbol": "TATACONSUM",
+   "spot": 1088.1,
+   "flip": 1082.93,
+   "dist_pct": 0.48
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "spot": 1817.9,
+   "flip": 1802.22,
+   "dist_pct": 0.87
+  },
+  {
+   "symbol": "HDFCAMC",
+   "spot": 2677.0,
+   "flip": 2653.48,
+   "dist_pct": 0.89
+  },
+  {
+   "symbol": "KARURVYSYA",
+   "spot": 305.4,
+   "flip": 302.13,
+   "dist_pct": 1.08
+  },
+  {
+   "symbol": "EICHERMOT",
+   "spot": 8846.0,
+   "flip": 8734.69,
+   "dist_pct": 1.27
+  },
+  {
+   "symbol": "ASIANPAINT",
+   "spot": 2451.0,
+   "flip": 2419.91,
+   "dist_pct": 1.28
+  },
+  {
+   "symbol": "OIL",
+   "spot": 417.6,
+   "flip": 412.09,
+   "dist_pct": 1.34
+  },
+  {
+   "symbol": "ASTRAL",
+   "spot": 1087.6,
+   "flip": 1071.72,
+   "dist_pct": 1.48
+  }
+ ]
+}

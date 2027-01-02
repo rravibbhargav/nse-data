@@ -1,9 +1,15 @@
 name: Gamma flip (GEX) check
 
+concurrency:
+  group: gamma-flip
+  cancel-in-progress: false
+
 # On demand: writes data/gamma_flip/<SYMBOL>.json from Dhan option chain.
 # Symbols are read from .github/kick-gamma-flip (space separated).
 
 on:
+  schedule:
+    - cron: '30 3 * * 6'   # Saturday 09:00 IST: full weekly refresh (ALL)
   push:
     paths:
       - '.github/kick-gamma-flip'
@@ -12,7 +18,7 @@ on:
 jobs:
   gex:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 120
     permissions:
       contents: write
     steps:
@@ -25,7 +31,12 @@ jobs:
           totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
           fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
       - name: Compute GEX
-        run: python3 scripts/gamma_flip.py $(cat .github/kick-gamma-flip 2>/dev/null || echo POWERGRID)
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS=ALL
+          else ARGS=$(cat .github/kick-gamma-flip 2>/dev/null || echo POWERGRID); fi
+          if [ "$ARGS" = "ALL" ] && [ -f data/gamma_flip/history/ALL_$(TZ=Asia/Kolkata date +%F).csv ] && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "${{ github.event_name }}" != "push" ]; then
+            echo "aaj ka weekly run ho chuka"; exit 0; fi
+          python3 scripts/gamma_flip.py $ARGS
       - name: Save
         if: always()
         run: |

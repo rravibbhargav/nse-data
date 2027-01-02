@@ -1,0 +1,58 @@
+name: SKT Gamma Flip Setup (paper)
+
+# Paper alerts only, places NO orders. Daily ~15:20 IST: snapshot of option chain + futures OI
+# for the gamma-flip watchlist (data/gamma_flip/watchlist.json), compared with ~3 trading days
+# earlier to flag setups being built while price is flat. Telegram alert + data/gamma_setup/.
+# Runs once per day (skips if today's snapshot exists). Kick file is pushed by a cloud scheduled task.
+on:
+  schedule:
+    - cron: '50 9 * * 1-5'   # 15:20 IST
+    - cron: '56 9 * * 1-5'   # 15:26 IST backup (GitHub cron is best effort)
+  push:
+    paths:
+      - '.github/kick-gamma-setup'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gamma-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dhan token (auto)
+        uses: ./.github/actions/dhan-token
+        with:
+          client_id: ${{ secrets.DHAN_CLIENT_ID }}
+          pin: ${{ secrets.DHAN_PIN }}
+          totp_secret: ${{ secrets.DHAN_TOTP_SECRET }}
+          fallback_token: ${{ secrets.DHAN_ACCESS_TOKEN }}
+      - name: Scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if grep -q TEST .github/kick-gamma-setup 2>/dev/null && [ "${{ github.event_name }}" = "push" ]; then
+            python3 scripts/gamma_setup.py --force --no-tg; exit 0; fi
+          H=$(TZ=Asia/Kolkata date +%H%M); D=$(TZ=Asia/Kolkata date +%u)
+          if [ "$D" -gt 5 ] || [ "$H" -lt 1500 ] || [ "$H" -gt 1545 ]; then
+            echo "market close window nahi hai ($H), skip"; exit 0; fi
+          python3 scripts/gamma_setup.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "nse-bot"
+          git config user.email "nse-bot@users.noreply.github.com"
+          git add data/gamma_setup 2>/dev/null || true
+          git commit -m "Gamma setup $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
