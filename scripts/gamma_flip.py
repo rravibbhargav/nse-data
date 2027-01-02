@@ -38,7 +38,7 @@ def dhan(path, body):
         if isinstance(d, dict) and d.get("data"):
             return d
         print("retry", path, str(d)[:200], flush=True)
-        time.sleep(4 + 3 * i)
+        time.sleep(8 + 6 * i)
     return None
 
 
@@ -86,7 +86,7 @@ def run(sym, eq, lots, exps=None):
         exps = get_exps(sid)
     legs, spot, per_exp = [], None, []
     for e in exps:
-        time.sleep(3.1)
+        time.sleep(4.5)
         d = dhan("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO", "Expiry": e.isoformat()})
         data = (d or {}).get("data") or {}
         spot = spot or data.get("last_price")
@@ -157,8 +157,8 @@ def main():
     syms = [s.upper() for s in sys.argv[1:]] or ["POWERGRID"]
     eq, lots = scrip()
     os.makedirs("data/gamma_flip", exist_ok=True)
-    if syms == ["ALL"]:
-        uni = sorted(u for u in lots if u in eq)
+    if syms and syms[0] == "ALL":
+        uni = sorted(syms[1:]) or sorted(u for u in lots if u in eq)
         exps = get_exps(eq[uni[0]]) if uni else []
         print("universe", len(uni), "expiries", exps, flush=True)
         rows = []
@@ -178,7 +178,7 @@ def main():
                          "error": r.get("error")})
             print(i + 1, len(uni), rows[-1], flush=True)
         keys = list(rows[0].keys()) if rows else []
-        with open("data/gamma_flip/ALL_summary.csv", "w", newline="") as fh:
+        with open("data/gamma_flip/" + ("RETRY" if syms[1:] else "ALL") + "_summary.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
         return
     for s in syms:
