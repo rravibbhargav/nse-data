@@ -137,7 +137,18 @@ def run(sym, eq, lots, exps=None):
     now_g = total_gex(spot)
     near = min(flips, key=lambda x: abs(x - spot)) if flips else None
     top = sorted(strikes.items(), key=lambda kv: abs(kv[1]["gex"]), reverse=True)[:8]
+    e0 = exps[0].isoformat() if exps else None
+    near_legs = [l for l in legs if l["exp"] == e0]
+    atm = None
+    if near_legs:
+        ks = sorted({l["k"] for l in near_legs})
+        atm_k = min(ks, key=lambda k: abs(k - spot))
+        atm = {"expiry": e0, "strike": atm_k}
+        for l in near_legs:
+            if l["k"] == atm_k:
+                atm[l["side"]] = {"ltp": l["ltp"], "oi": l["oi"], "iv": round(l["iv"], 2)}
     res = {
+        "atm": atm,
         "symbol": sym, "asof": dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M IST"),
         "spot": spot, "lot": lots.get(sym), "expiries": per_exp,
         "total_gex_now_cr": round(now_g / 1e7, 3),
@@ -175,10 +186,19 @@ def main():
                          "regime": r.get("regime"), "gex_cr": r.get("total_gex_now_cr"),
                          "top_strike": (r.get("top_strikes") or [{}])[0].get("strike"),
                          "max_call_oi": r.get("max_call_oi_strike"), "max_put_oi": r.get("max_put_oi_strike"),
+                         "atm_expiry": (r.get("atm") or {}).get("expiry"),
+                         "atm_strike": (r.get("atm") or {}).get("strike"),
+                         "ce_ltp": ((r.get("atm") or {}).get("ce") or {}).get("ltp"),
+                         "ce_oi": ((r.get("atm") or {}).get("ce") or {}).get("oi"),
+                         "ce_iv": ((r.get("atm") or {}).get("ce") or {}).get("iv"),
+                         "pe_ltp": ((r.get("atm") or {}).get("pe") or {}).get("ltp"),
+                         "pe_oi": ((r.get("atm") or {}).get("pe") or {}).get("oi"),
+                         "pe_iv": ((r.get("atm") or {}).get("pe") or {}).get("iv"),
+                         "lot": r.get("lot"),
                          "error": r.get("error")})
             print(i + 1, len(uni), rows[-1], flush=True)
         keys = list(rows[0].keys()) if rows else []
-        with open("data/gamma_flip/" + ("RETRY" if syms[1:] else "ALL") + "_summary.csv", "w", newline="") as fh:
+        with open("data/gamma_flip/" + ("WATCH" if syms[1:] else "ALL") + "_summary.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); w.writerows(rows)
         return
     for s in syms:
