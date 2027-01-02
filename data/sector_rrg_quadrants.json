@@ -1,20 +1,20 @@
 {
- "week": "2026-12-24",
+ "week": "2027-01-01",
  "quadrants": {
   "Bank": "Weakening",
   "FinServ": "Weakening",
-  "IT": "Lagging",
-  "Pharma": "Leading",
-  "Auto": "Improving",
+  "IT": "Improving",
+  "Pharma": "Weakening",
+  "Auto": "Leading",
   "FMCG": "Lagging",
   "Metal": "Improving",
-  "Realty": "Lagging",
+  "Realty": "Improving",
   "Energy": "Improving",
-  "Media": "Improving",
+  "Media": "Lagging",
   "PSU Bank": "Lagging",
   "Pvt Bank": "Weakening",
-  "Cons Dur": "Improving",
+  "Cons Dur": "Lagging",
   "Oil&Gas": "Improving",
-  "Healthcare": "Leading"
+  "Healthcare": "Weakening"
  }
 }
