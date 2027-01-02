@@ -1,0 +1,163 @@
+"""Gamma exposure (GEX) + gamma flip level for one F&O stock from Dhan option chain.
+
+Usage: python3 scripts/gamma_flip.py SYMBOL [SYMBOL ...]
+Writes data/gamma_flip/<SYMBOL>.json and prints a summary.
+Convention (standard GEX): dealers long calls / short puts ->
+call GEX +, put GEX -. GEX per 1% move = gamma * OI * S^2 * 0.01.
+Flip = spot level where total GEX (recomputed with Black-Scholes at each
+hypothetical spot, using each strike's IV) crosses zero.
+"""
+import csv, json, math, os, subprocess, sys, time, base64
+import datetime as dt
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+TOK = os.environ.get("DHAN_ACCESS_TOKEN", "").strip()
+
+
+def _cid(t):
+    try:
+        p = t.split(".")[1]; p += "=" * (-len(p) % 4)
+        return str(json.loads(base64.urlsafe_b64decode(p)).get("dhanClientId", ""))
+    except Exception:
+        return ""
+
+
+CID = os.environ.get("DHAN_CLIENT_ID", "") or _cid(TOK)
+
+
+def dhan(path, body):
+    for i in range(4):
+        r = subprocess.run(["curl", "-s", "-m", "45", "-X", "POST", "https://api.dhan.co/v2" + path,
+                            "-H", "Content-Type: application/json", "-H", "Accept: application/json",
+                            "-H", f"access-token: {TOK}", "-H", f"client-id: {CID}",
+                            "--data-binary", json.dumps(body)], capture_output=True, text=True, timeout=60)
+        try:
+            d = json.loads(r.stdout)
+        except Exception:
+            d = None
+        if isinstance(d, dict) and d.get("data"):
+            return d
+        print("retry", path, str(d)[:200], flush=True)
+        time.sleep(4 + 3 * i)
+    return None
+
+
+def scrip():
+    p = "/tmp/dhan_scrip.csv"
+    if not os.path.exists(p):
+        subprocess.run(["curl", "-s", "-m", "180", "-o", p,
+                        "https://images.dhan.co/api-data/api-scrip-master.csv"], timeout=240)
+    eq, lots = {}, {}
+    with open(p, newline="", encoding="utf-8", errors="ignore") as f:
+        for r in csv.DictReader(f):
+            if r.get("SEM_EXM_EXCH_ID") != "NSE":
+                continue
+            if r.get("SEM_SEGMENT") == "E" and r.get("SEM_SERIES") == "EQ":
+                eq[r["SEM_TRADING_SYMBOL"].strip()] = r["SEM_SMST_SECURITY_ID"]
+            elif r.get("SEM_INSTRUMENT_NAME") == "OPTSTK":
+                u = r.get("SEM_TRADING_SYMBOL", "").split("-")[0].strip()
+                try:
+                    lots[u] = int(float(r.get("SEM_LOT_UNITS") or 0))
+                except Exception:
+                    pass
+    return eq, lots
+
+
+def bs_gamma(s, k, t, iv, r=0.065):
+    if s <= 0 or k <= 0 or t <= 0 or iv <= 0:
+        return 0.0
+    sig = iv / 100.0
+    d1 = (math.log(s / k) + (r + sig * sig / 2) * t) / (sig * math.sqrt(t))
+    return math.exp(-d1 * d1 / 2) / math.sqrt(2 * math.pi) / (s * sig * math.sqrt(t))
+
+
+def run(sym, eq, lots):
+    sid = eq.get(sym)
+    if not sid:
+        return {"symbol": sym, "error": "symbol not found"}
+    ex = dhan("/optionchain/expirylist", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO"})
+    exps = [dt.date.fromisoformat(x) for x in (ex or {}).get("data", [])]
+    today = dt.datetime.now(IST).date()
+    exps = [e for e in sorted(exps) if e >= today][:2]
+    legs, spot, per_exp = [], None, []
+    for e in exps:
+        time.sleep(3.5)
+        d = dhan("/optionchain", {"UnderlyingScrip": int(sid), "UnderlyingSeg": "NSE_FNO", "Expiry": e.isoformat()})
+        data = (d or {}).get("data") or {}
+        spot = spot or data.get("last_price")
+        t = max((dt.datetime.combine(e, dt.time(15, 30), IST) - dt.datetime.now(IST)).total_seconds(), 3600) / (365 * 86400)
+        n = 0
+        for k, v in (data.get("oc") or {}).items():
+            k = float(k)
+            for side, sign in (("ce", 1), ("pe", -1)):
+                o = v.get(side) or {}
+                oi = o.get("oi") or 0
+                iv = o.get("implied_volatility") or 0
+                if oi <= 0:
+                    continue
+                legs.append(dict(exp=e.isoformat(), k=k, side=side, sign=sign, oi=oi, iv=iv, t=t,
+                                 gamma=(o.get("greeks") or {}).get("gamma") or 0, ltp=o.get("last_price")))
+                n += 1
+        per_exp.append({"expiry": e.isoformat(), "legs": n})
+    if not legs or not spot:
+        return {"symbol": sym, "error": "no chain data", "expiries": per_exp}
+
+    # fill missing IV with median IV of legs that have one
+    ivs = sorted(l["iv"] for l in legs if l["iv"] > 0)
+    med = ivs[len(ivs) // 2] if ivs else 25.0
+    for l in legs:
+        if l["iv"] <= 0:
+            l["iv"] = med
+
+    def total_gex(s):
+        return sum(l["sign"] * bs_gamma(s, l["k"], l["t"], l["iv"]) * l["oi"] * s * s * 0.01 for l in legs)
+
+    # per-strike GEX at current spot (Dhan's own gamma where present)
+    strikes = {}
+    for l in legs:
+        g = l["gamma"] or bs_gamma(spot, l["k"], l["t"], l["iv"])
+        strikes.setdefault(l["k"], {"call_oi": 0, "put_oi": 0, "gex": 0.0})
+        strikes[l["k"]]["call_oi" if l["side"] == "ce" else "put_oi"] += l["oi"]
+        strikes[l["k"]]["gex"] += l["sign"] * g * l["oi"] * spot * spot * 0.01
+
+    grid, lo, hi = [], spot * 0.85, spot * 1.15
+    steps = 300
+    for i in range(steps + 1):
+        s = lo + (hi - lo) * i / steps
+        grid.append((s, total_gex(s)))
+    flips = []
+    for (s1, g1), (s2, g2) in zip(grid, grid[1:]):
+        if g1 == 0 or (g1 < 0) != (g2 < 0):
+            flips.append(round(s1 + (s2 - s1) * (-g1) / (g2 - g1) if g2 != g1 else s1, 2))
+    now_g = total_gex(spot)
+    near = min(flips, key=lambda x: abs(x - spot)) if flips else None
+    top = sorted(strikes.items(), key=lambda kv: abs(kv[1]["gex"]), reverse=True)[:8]
+    res = {
+        "symbol": sym, "asof": dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M IST"),
+        "spot": spot, "lot": lots.get(sym), "expiries": per_exp,
+        "total_gex_now_cr": round(now_g / 1e7, 3),
+        "regime": "POSITIVE gamma" if now_g > 0 else "NEGATIVE gamma",
+        "flip_levels": flips, "nearest_flip": near,
+        "top_strikes": [{"strike": k, "gex_cr": round(v["gex"] / 1e7, 3), "call_oi": v["call_oi"], "put_oi": v["put_oi"]}
+                        for k, v in top],
+        "max_call_oi_strike": max(strikes.items(), key=lambda kv: kv[1]["call_oi"])[0],
+        "max_put_oi_strike": max(strikes.items(), key=lambda kv: kv[1]["put_oi"])[0],
+        "strike_270": strikes.get(270.0),
+        "curve": [(round(s, 2), round(g / 1e7, 3)) for s, g in grid[::10]],
+    }
+    return res
+
+
+def main():
+    syms = [s.upper() for s in sys.argv[1:]] or ["POWERGRID"]
+    eq, lots = scrip()
+    os.makedirs("data/gamma_flip", exist_ok=True)
+    for s in syms:
+        r = run(s, eq, lots)
+        with open(f"data/gamma_flip/{s}.json", "w") as f:
+            json.dump(r, f, indent=1)
+        print(json.dumps({k: v for k, v in r.items() if k != "curve"}, indent=1), flush=True)
+
+
+if __name__ == "__main__":
+    main()
